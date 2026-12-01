@@ -63,6 +63,10 @@ constructor(
     const url = `${environment.base_url}/filter-farmer-plots-coffee-deliveries/${id}`;
     return this.http.get<CoffeeDelivery[]>(url, this.mAppContextService.getHttpOptions());
   }
+  filterFarmers(id:any){
+    const url = `${environment.base_url}/filter-farmers-coffee-deliveries/${id}`;
+    return this.http.get<CoffeeDelivery[]>(url, this.mAppContextService.getHttpOptions());
+  }
 
 
 }

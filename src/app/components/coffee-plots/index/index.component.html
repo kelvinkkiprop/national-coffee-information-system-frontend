@@ -15,13 +15,13 @@
                 <button cButton cDropdownToggle class="btn btn-light btn-sm">
                   <i class="fa-solid fa-sync" aria-hidden="true"></i> Plots/Forests
                 </button>
-                <!-- <ul cDropdownMenu class="border-0">
+                <ul cDropdownMenu class="border-0">
                     <li cDropdownItem (click)="onSyncPlotItems('1','1')" class="btn-icon">GPS Surveys > 4ha</li>
                     <li cDropdownItem (click)="onSyncPlotItems('0','1')" class="btn-icon">GPS Surveys < 4ha</li>
                     <li cDropdownItem (click)="onSyncPlotItems('1','2')" class="btn-icon">Remote Sensing > 4ha</li>
                     <li cDropdownItem (click)="onSyncPlotItems('0','2')" class="btn-icon">Remote Sensing < 4ha</li>
-                </ul> -->
-                <ul cDropdownMenu class="border-0">
+                </ul>
+                <!-- <ul cDropdownMenu class="border-0">
                   <li class="dropdown-submenu">
                     <button class="dropdown-item d-flex justify-content-between align-items-center">
                       GPS Surveys <i class="fa fa-chevron-right ms-2"></i>
@@ -39,7 +39,7 @@
                       <li cDropdownItem (click)="onSyncPlotItems('0','2')" class="btn-icon">Centroids</li>
                     </ul>
                   </li>
-                </ul>
+                </ul> -->
               </c-dropdown>
               <a routerLink="/coffee-plots/locations" class="btn btn-dark btn-sm">
                 <i class="fa-solid fa-map-pin" aria-hidden="true"></i> Map
@@ -92,9 +92,10 @@
                   </div>
                 </td> -->
                 <td>
-                  <div class="progress">
+                  <!-- <div class="progress">
                     <div class="progress-bar progress-bar-striped" role="progressbar" [style.width.%]="item.risk_level_percentage" [ngClass]="{'bg-success':item.risk_level_id<=2,'bg-warning':item.risk_level_id===3,'bg-danger':item.risk_level_id >= 4}" [attr.aria-valuenow]="item.risk_level_percentage" aria-valuemin="0" aria-valuemax="100">{{ item.risk_level_percentage }}%</div>
-                  </div>
+                  </div> -->
+                  <span class="badge rounded-pill" [ngClass]="{'bg-success':(item.risk_level_id==1 || item.risk_level_id==2),'bg-warning':item.risk_level_id==3, 'bg-danger':(item.risk_level_id==4 || item.risk_level_id==5)}">{{ item?.risk_level?.name }}</span>
                 </td>
                 <td>{{ item.tree_count }}</td>
                 <td>{{ item.created_at|date }}

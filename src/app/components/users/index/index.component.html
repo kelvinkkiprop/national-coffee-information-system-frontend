@@ -11,9 +11,12 @@
               <a routerLink="/coffee-plots/create" class="btn btn-warning btn-sm text-light1">
                 <i class="fa-solid fa-plus-circle" aria-hidden="true"></i> Add
               </a>
-              <a routerLink="/users/import" class="btn btn-light btn-sm text-light1">
+              <!-- <a routerLink="/users/import" class="btn btn-light btn-sm text-light1">
                 <i class="fa-solid fa-upload" aria-hidden="true"></i> Import
-              </a>
+              </a> -->
+              <button  (click)="onSyncUserItems()" class="btn btn-light btn-sm text-light1">
+                <i class="fa-solid fa-sync" aria-hidden="true"></i> Sync
+              </button>
             </div>
           </div>
           <div>
@@ -44,6 +47,7 @@
                 <th scope="col">Email</th>
                 <th scope="col">Role</th>
                 <th scope="col">Phone</th>
+                <th scope="col">Society/Estate</th>
                 <th scope="col">Status</th>
                 <th scope="col">Created</th>
                 <th scope="col">Action</th>
@@ -56,6 +60,7 @@
                 <td>{{ item.email }}</td>
                 <td>{{ item.role?.name }}</td>
                 <td>{{ item.phone }}</td>
+                <td>{{ item.grower?.name }} {{ item.grower_type?.name }} <span *ngIf="item.farmers.length>0;" class="text-muted">({{ item.farmers.length }} farmers)</span></td>
                 <td><span class="badge rounded-pill" [ngClass]="{'bg-warning':item.status_id==1,'bg-success':item.status_id==2, 'bg-danger':item.status_id==3}">{{ item?.status?.name }}</span></td>
                 <td>{{ item.created_at|date }}</td>
                 <td>

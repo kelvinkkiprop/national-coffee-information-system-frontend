@@ -38,11 +38,13 @@ export function getNavItems(): INavData[] {
           url: '/coffee-deliveries',
           icon: 'nav-icon-bullet'
         },
-        {
-          name: 'Plots',
-          url: '/coffee-plots',
-          icon: 'nav-icon-bullet'
-        }
+        ...(isAdmin ? [
+          {
+            name: 'Plots',
+            url: '/coffee-plots',
+            icon: 'nav-icon-bullet'
+          }
+      ] : []),
       ]
     },
     {

@@ -128,22 +128,22 @@ export class TraceComponent {
               fillColor: '#62a66b',
               fillOpacity: 0.5
             },
-            // onEachFeature: (feature, layer) => {
-            //   const plot = feature.properties;
-            //   layer.bindTooltip(
-            //     `${plot.area_ha} ha`,
-            //     {
-            //       permanent: true,
-            //       direction: 'center',
-            //       className: 'parcel-label'
-            //     }
-            //   );
-            //   layer.bindPopup(`
-            //     <strong>Coffee Plot</strong><br>
-            //     Area: ${plot.area_ha} ha<br>
-            //     Coffee Species: ${plot.coffee_species}
-            //   `);
-            // }
+            onEachFeature: (feature, layer) => {
+              const plot = feature.properties;
+              layer.bindTooltip(
+                `${plot.area_ha} ha`,
+                {
+                  permanent: true,
+                  direction: 'center',
+                  className: 'parcel-label'
+                }
+              );
+              // layer.bindPopup(`
+              //   <strong>Coffee Plot</strong><br>
+              //   Area: ${plot.area_ha} ha<br>
+              //   Coffee Species: ${plot.coffee_species}
+              // `);
+            }
           }).addTo(this.map);
 
           if (parcels.getBounds().isValid()) {

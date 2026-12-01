@@ -177,6 +177,28 @@ export class IndexComponent {
     })
   }
 
+  // onSyncUserItems
+  onSyncUserItems(){
+    this.mProgress.set(true)
+    this.mUserService.syncUserItems().subscribe({
+      next: (response) => {
+        if(response){
+          if((response as any).status=="success"){
+            this.mToastrService.success((response as any).message)
+          }else{
+            this.mToastrService.warning((response as any).message)
+          }
+          this.mProgress.set(false)
+        }
+      },
+      error: (error) => {
+        if(error.error.message){
+          this.mToastrService.error(error.error.message)
+        }
+        this.mProgress.set(false)
+      }
+    })
+  }
 
 }
 

@@ -82,5 +82,9 @@ constructor(
     const url = `${environment.base_url}/import-farmer-items-users`;
     return this.http.post<User[]>(url, item);
   }
+  syncUserItems():Observable<User[]>{
+    const url = `${environment.base_url}/sync-users`;
+    return this.http.get<User[]>(url, this.mAppContextService.getHttpOptions());
+  }
 
 }

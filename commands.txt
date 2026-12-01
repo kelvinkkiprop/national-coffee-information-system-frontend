@@ -565,6 +565,7 @@ https://laravel.com/docs/6.x/queues#supervisor-configuration
 
 
 =================================================Leaflet =================================================
+A. BASIC
 1. Installation
 npm install leaflet
 npm install --save-dev @types/leaflet
@@ -672,6 +673,27 @@ export class ParcelMapComponent implements AfterViewInit, OnDestroy {
 
   <div id="map"></div>
 </div>
+
+B. Leaflet + MarkerCluster
+1. Installation
+npm install leaflet leaflet.markercluster
+npm install --save-dev @types/leaflet @types/leaflet.markercluster
+
+2.Angular.json
+"styles": [
+  "node_modules/leaflet/dist/leaflet.css",
+  "node_modules/leaflet.markercluster/dist/MarkerCluster.css",
+  "node_modules/leaflet.markercluster/dist/MarkerCluster.Default.css",
+  "src/styles.scss"
+]
+
+"scripts": [
+  "node_modules/leaflet.markercluster/dist/leaflet.markercluster.js",
+],
+
+3. App.ts
+import * as L from 'leaflet';
+import { MarkerClusterGroup } from 'leaflet.markercluster';
 =================================================./Leaflet=================================================
 
 
