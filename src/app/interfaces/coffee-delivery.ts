@@ -12,10 +12,10 @@ export interface CoffeeDelivery {
   harvest_season?:any,
   delivery_date?:any,
   number_of_bags?:any,
-  quantity?:any,
+  weight?:any,
   price_per_kg?:any,
 
-  lot_id?:any,
+  batch_id?:any,
   recorded_by?:any,
   status_id?:any,
 

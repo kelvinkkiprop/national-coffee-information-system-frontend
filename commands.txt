@@ -76,6 +76,13 @@ ng generate component components/users/show
 ng generate module components/users/user
 ng generate module components/users/userRouting
 
+ng generate component components/farmers/index
+ng generate component components/farmers/create
+ng generate component components/farmers/edit
+ng generate component components/farmers/show
+ng generate module components/farmers/farmer
+ng generate module components/farmers/farmerRouting
+
 ng generate component components/reports/index
 ng generate component components/reports/show
 ng generate component components/reports/edit
@@ -149,12 +156,15 @@ ng generate component components/coffeeDeliveries/show
 ng generate module components/coffeeDeliveries/coffeeDelivery
 ng generate module components/coffeeDeliveries/coffeeDeliveryRouting
 
-ng generate component components/coffeeTransactions/index
-ng generate component components/coffeeTransactions/create
-ng generate component components/coffeeTransactions/edit
-ng generate component components/coffeeTransactions/show
-ng generate module components/coffeeTransactions/coffeeTransaction
-ng generate module components/coffeeTransactions/coffeeTransactionRouting
+ng generate component components/coffeeOperations/index
+ng generate component components/coffeeOperations/create
+ng generate component components/coffeeOperations/edit
+ng generate component components/coffeeOperations/show
+ng generate module components/coffeeOperations/coffeeOperation
+ng generate module components/coffeeOperations/coffeeOperationRouting
+ng generate component components/coffeeOperations/process
+ng generate component components/coffeeOperations/process/inc/processing
+ng generate component components/coffeeOperations/process/inc/milling
 
 ng generate component components/formsAndResources/index
 ng generate component components/formsAndResources/show
@@ -195,7 +205,8 @@ ng generate service services/license
 ng generate service services/committee
 ng generate service services/coffeePlot
 ng generate service services/coffeeDelivery
-ng generate service services/coffeeTransaction
+ng generate service services/coffeeOperation
+ng generate service services/farmer
 
 8. Core
 ng generate service core/app-info
@@ -212,7 +223,8 @@ ng generate interface interfaces/license
 ng generate interface interfaces/committee
 ng generate interface interfaces/coffeePlot
 ng generate interface interfaces/coffeeDelivery
-ng generate interface interfaces/coffeeTransaction
+ng generate interface interfaces/coffeeOperation
+ng generate interface interfaces/farmer
 
 10. Guards
 ng generate guard guards/auth

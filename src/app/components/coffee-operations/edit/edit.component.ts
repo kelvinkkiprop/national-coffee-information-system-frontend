@@ -5,7 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from '@iqx-limited/ngx-toastr';
 import { AppContextService } from '../../../core/app-context.service';
 import { Role } from '../../../interfaces/role';
-import { CoffeeTransactionService } from '../../../services/coffee-transaction.service';
+import { CoffeeOperationService } from '../../../services/coffee-operation.service';
 
 @Component({
   selector: 'app-edit',
@@ -26,7 +26,7 @@ export class EditComponent {
   item:Role = {}
 
   constructor(
-    private mCoffeeTransactionService: CoffeeTransactionService,
+    private mCoffeeOperationService: CoffeeOperationService,
     private mToastrService: ToastrService,
     public mAppContextService: AppContextService,
     private router: Router,
@@ -52,7 +52,7 @@ export class EditComponent {
   getItem(): void{
     this.id = this.route.snapshot.paramMap.get('id')
     this.mProgress.set(true);
-    this.mCoffeeTransactionService.getOneItem(this.id).subscribe({
+    this.mCoffeeOperationService.getOneItem(this.id).subscribe({
       next: (response) => {
         if(response){
           this.item = response as any
@@ -77,11 +77,11 @@ export class EditComponent {
     }
 
     this.mProgress.set(true);
-    this.mCoffeeTransactionService.updateItem(item).subscribe({
+    this.mCoffeeOperationService.updateItem(item).subscribe({
       next: (response) => {
         if(response){
           this.mToastrService.success((response as any).message)
-          this.router.navigateByUrl('/coffee-transactions')
+          this.router.navigateByUrl('/coffee-operations')
           this.mProgress.set(false)
         }
       },
@@ -98,7 +98,7 @@ export class EditComponent {
   // loadUnpaginatedItems
   loadUnpaginatedItems(){
     this.mProgress.set(true);
-    this.mCoffeeTransactionService.unpaginatedItems().subscribe({
+    this.mCoffeeOperationService.unpaginatedItems().subscribe({
       next: (response) => {
         if(response){
           this.mRoleTypes = (response as any).data.role_types

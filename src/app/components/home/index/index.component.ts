@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from '@iqx-limited/ngx-toastr';
-import { CoffeeTransactionService } from '../../../services/coffee-transaction.service';
+import { CoffeeOperationService } from '../../../services/coffee-operation.service';
 
 @Component({
   selector: 'app-index',
@@ -22,7 +22,7 @@ export class IndexComponent {
   itemForm:any
 
   constructor(
-    private mCoffeeTransactionService: CoffeeTransactionService,
+    private mCoffeeOperationService: CoffeeOperationService,
     public mToastrService: ToastrService,
     private router: Router
   ) { }
@@ -38,7 +38,7 @@ export class IndexComponent {
   // onChange
   onSearch(formValues: any){
     this.mProgress.set(true)
-    this.mCoffeeTransactionService.traceItem(formValues).subscribe({
+    this.mCoffeeOperationService.traceItem(formValues).subscribe({
       next: (response) => {
         if(response){
           if((response as any).status === 'success'){

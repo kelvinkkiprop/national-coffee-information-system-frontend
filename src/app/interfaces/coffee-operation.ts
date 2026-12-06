@@ -1,10 +1,10 @@
-export interface CoffeeTransaction {
+export interface CoffeeOperation {
   id?: string,
   user_id?:any
   traceability_mark?:any
 
   grade?:any
-  quantity?:any
+  weight?:any
   processed_at?:any
   shipment_ref?:any
   buyer_name?:any

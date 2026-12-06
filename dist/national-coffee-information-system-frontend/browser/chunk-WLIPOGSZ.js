@@ -145,7 +145,7 @@ import{a as We}from"./chunk-D5MIKHAE.js";import{b as Fe,c as O,d as Me,e as Ne,f
                           `),n(107,"thead",29),e(108,`
                             `),n(109,"tr"),e(110,`
                               `),n(111,"th",30),e(112,"Item"),i(),e(113,`
-                              `),n(114,"th",31),e(115,"Quantity"),i(),e(116,`
+                              `),n(114,"th",31),e(115,"Weight"),i(),e(116,`
                               `),n(117,"th",31),e(118,"Unit Price"),i(),e(119,`
                               `),n(120,"th",31),e(121,"Total"),i(),e(122,`
                             `),i(),e(123,`

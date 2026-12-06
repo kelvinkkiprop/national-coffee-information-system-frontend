@@ -18,28 +18,28 @@ const routes: Routes = [
     path: 'index',
     component: IndexComponent,
     data: {
-      title: 'Coffee Transactions'
+      title: 'Farmers'
     }
   },
   {
     path: 'create',
     component: CreateComponent,
     data: {
-      title: 'Coffee Transactions / Create'
+      title: 'Farmers / Create'
     }
   },
   {
     path: 'edit/:id',
     component: EditComponent,
     data: {
-      title: 'Coffee Transactions / Edit'
+      title: 'Farmers / Edit'
     }
   },
   {
     path: 'show/:id',
     component: ShowComponent,
     data: {
-      title: 'Coffee Transactions / Show'
+      title: 'Farmers / Show'
     }
   },
 ];
@@ -55,4 +55,4 @@ const routes: Routes = [
   // Add
   exports: [RouterModule]
 })
-export class CoffeeTransactionRoutingModule { }
+export class FarmerRoutingModule { }

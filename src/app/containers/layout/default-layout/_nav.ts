@@ -29,8 +29,8 @@ export function getNavItems(): INavData[] {
       icon: 'fa-solid fa-route',
       children: [
         {
-          name: 'Transactions',
-          url: '/coffee-transactions',
+          name: 'Operations',
+          url: '/coffee-operations',
           icon: 'nav-icon-bullet'
         },
         {
@@ -43,6 +43,15 @@ export function getNavItems(): INavData[] {
             name: 'Plots',
             url: '/coffee-plots',
             icon: 'nav-icon-bullet'
+          },
+          {
+            name: 'Farmers',
+            url: '/farmers',
+            icon: 'nav-icon-bullet',
+            badge: {
+              color: 'success',
+              text: 'UPDATED'
+            }
           }
       ] : []),
       ]

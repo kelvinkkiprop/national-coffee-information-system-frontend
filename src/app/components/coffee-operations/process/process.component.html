@@ -1,0 +1,51 @@
+
+<app-progress *ngIf="mProgress()" />
+
+<c-row ngPreserveWhitespaces>
+  <c-col xs="12">
+    <c-card class="mb-4 shadow-sm border-0">
+      <c-card-body>
+
+        <div>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="investor_id">Traceability Mark:</label>
+                <div *ngIf="item.traceability_mark" class="text-muted">{{ item.traceability_mark }}</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="investor_id">Grower:</label>
+                <div *ngIf="item.user" class="text-muted">{{ item.user?.name }}</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="investor_id">Weight:</label>
+                <div *ngIf="item.batch?.input_weight" class="text-muted">{{ item.batch?.input_weight }} kg</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="investor_id">Stage:</label>
+                <div *ngIf="item.stage" class="text-muted">{{ item.stage?.alias }}</div>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <section class="mb-3">
+                <div *ngIf="item.stage_id==2">
+                  <app-processing/>
+                </div>
+                <div *ngIf="item.stage_id==4">
+                  <app-milling/>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+      </c-card-body>
+    </c-card>
+  </c-col>
+</c-row>

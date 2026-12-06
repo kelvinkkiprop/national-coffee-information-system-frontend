@@ -4,7 +4,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from '@iqx-limited/ngx-toastr';
 import swal from 'sweetalert2';
 import { AppContextService } from '../../../core/app-context.service';
-import { CoffeeTransactionService } from '../../../services/coffee-transaction.service';
+import { CoffeeOperationService } from '../../../services/coffee-operation.service';
 
 @Component({
   selector: 'app-index',
@@ -27,7 +27,7 @@ export class IndexComponent {
   itemForm:any
 
   constructor(
-    private mCoffeeTransactionService: CoffeeTransactionService,
+    private mCoffeeOperationService: CoffeeOperationService,
     public mToastrService: ToastrService,
     public mAppContextService: AppContextService
   ) { }
@@ -47,7 +47,7 @@ export class IndexComponent {
   // index
   index(){
     this.mProgress.set(true)
-    this.mCoffeeTransactionService.allItems().subscribe({
+    this.mCoffeeOperationService.allItems().subscribe({
       next: (response) => {
         if(response){
           this.mPageFrom = (response as any).from
@@ -70,7 +70,7 @@ export class IndexComponent {
   onChangePage(item:any){
 
     this.mProgress.set(true)
-    this.mCoffeeTransactionService.paginateItems(item).subscribe({
+    this.mCoffeeOperationService.paginateItems(item).subscribe({
       next: (response) => {
         if(response){
           this.mPageFrom = (response as any).from
@@ -102,7 +102,7 @@ export class IndexComponent {
     // Show
     // swal.fire({
     swalWithBootstrapButtons.fire({
-      title: 'Remove "'+item.delivery_number+'"?',
+      title: 'Remove "'+item.traceability_mark+'"?',
       text: "You won't be able to revert this!",
       icon: 'error',
       showCancelButton: true,
@@ -115,7 +115,7 @@ export class IndexComponent {
           //Delete
           if (result.isConfirmed) {
             this.mProgress.set(true)
-            this.mCoffeeTransactionService.deleteItem(item).subscribe({
+            this.mCoffeeOperationService.deleteItem(item).subscribe({
               next: (response) => {
                 if(response){
                   // console.log(response)
@@ -141,7 +141,7 @@ export class IndexComponent {
   // onSubmit
   onSubmit(formValues: any){
     this.mProgress.set(true)
-    this.mCoffeeTransactionService.searchItems(formValues).subscribe({
+    this.mCoffeeOperationService.searchItems(formValues).subscribe({
       next: (response) => {
         if(response){
           this.mTransactions = (response as any).salutations
@@ -161,7 +161,7 @@ export class IndexComponent {
   // onSearch
   onSearch(formValues: any){
     this.mProgress.set(true)
-    this.mCoffeeTransactionService.searchItems(formValues).subscribe({
+    this.mCoffeeOperationService.searchItems(formValues).subscribe({
       next: (response) => {
         if(response){
           this.mTransactions = (response as any).data

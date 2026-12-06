@@ -1,17 +1,16 @@
 import { Component, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ToastrService } from '@iqx-limited/ngx-toastr';
-import { AppContextService } from '../../../core/app-context.service';
-import { CoffeeTransactionService } from '../../../services/coffee-transaction.service';
+import { CoffeeOperationService } from '../../../services/coffee-operation.service';
 
 @Component({
-  selector: 'app-show',
+  selector: 'app-process',
   // imports: [],
   standalone: false,
-  templateUrl: './show.component.html',
-  styleUrl: './show.component.scss',
+  templateUrl: './process.component.html',
+  styleUrl: './process.component.scss',
 })
-export class ShowComponent {
+export class ProcessComponent {
 
   // variables
   mProgress = signal(false)
@@ -20,9 +19,8 @@ export class ShowComponent {
   id:any
 
   constructor(
-    private mCoffeeTransactionService: CoffeeTransactionService,
+    private mCoffeeOperationService: CoffeeOperationService,
     private mToastrService: ToastrService,
-    public mAppContextService: AppContextService,
     private route: ActivatedRoute,
   ) {  }
 
@@ -35,7 +33,7 @@ export class ShowComponent {
   getItem(): void{
     this.id = this.route.snapshot.paramMap.get('id')
     this.mProgress.set(true);
-    this.mCoffeeTransactionService.getOneItem(this.id).subscribe({
+    this.mCoffeeOperationService.getOneItem(this.id).subscribe({
       next: (response) => {
         if(response){
           this.item = response as any;
@@ -53,5 +51,3 @@ export class ShowComponent {
 
 
 }
-
-

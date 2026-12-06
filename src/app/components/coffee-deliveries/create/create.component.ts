@@ -20,7 +20,7 @@ export class CreateComponent {
   itemForm:any
   mProgress = signal(false)
 
-  mUsers:any
+  mGrowers:any
   mFarmers:any
   mPlots:any
   // mCoffeeSpecies:any
@@ -28,6 +28,7 @@ export class CreateComponent {
 
   mDeliveries?:any=[]
   mItemForm?:any
+  mEditingItem?:any
 
   constructor(
     private mCoffeeDeliveryService: CoffeeDeliveryService,
@@ -40,8 +41,6 @@ export class CreateComponent {
     this.itemForm = this.fb.group({
       user_id:['', Validators.required],
       farmer_id:['', Validators.required],
-      // cooperative_society_id:['', Validators.required],
-      // collection_centre_id:['', Validators.required],
       delivery_date:['', Validators.required],
     });
 
@@ -49,7 +48,7 @@ export class CreateComponent {
     this.mItemForm = this.fb.group({
       plot_id:['', Validators.required],
       coffee_form:['', Validators.required],
-      quantity: ['', Validators.required],
+      weight: ['', Validators.required],
     });
   }
 
@@ -87,7 +86,7 @@ export class CreateComponent {
     this.mCoffeeDeliveryService.unpaginatedItems().subscribe({
       next: (response) => {
         if(response){
-          this.mUsers = (response as any).data.users
+          this.mGrowers = (response as any).data.growers
           // this.mFarmers = (response as any).data.growers
           this.mPlots = (response as any).data.plots
           // this.mCoffeeSpecies = (response as any).data.coffee_species
@@ -101,7 +100,6 @@ export class CreateComponent {
       }
     });
   }
-
 
   // onFarmerChange
   onFarmerChange($event: any){
@@ -144,27 +142,44 @@ export class CreateComponent {
   }
 
   // addItem
-  addItem(){
+  addItem() {
     const newItem = this.mItemForm.value;
     const exists = this.mDeliveries.some((item: any) =>
-      item.coffee_form === newItem.coffee_form
+      item !== this.mEditingItem && item.coffee_form === newItem.coffee_form
     );
-    if(!exists) {
-      this.mDeliveries.push(newItem)
-      this.mItemForm.reset()
-    }else {
-      this.mToastrService.error(newItem.coffee_form+' already exists')
+    if(exists){
+      this.mToastrService.warning(newItem.coffee_form + ' already exists')
+      return
     }
+    if(this.mEditingItem) {
+      Object.assign(this.mEditingItem, newItem)
+      this.mEditingItem = null
+      // this.mToastrService.warning(newItem.coffee_form + ' updated')
+    }else{
+      this.mDeliveries.push(newItem)
+      // this.mToastrService.success(newItem.coffee_form + ' added')
+    }
+    this.mItemForm.reset()
   }
   // resetForm
   resetForm(){
     this.mItemForm.reset()
+  }
+  // editItem
+  editItem(element: any) {
+    this.mEditingItem = element
+    this.mItemForm.patchValue({
+      plot_id: element.plot_id,
+      coffee_form: element.coffee_form,
+      weight: element.weight
+    });
   }
   // removeItem
   removeItem(element:any){
     this.mDeliveries.forEach((value:any, index:any)=>{
       if(value===element){
         this.mDeliveries.splice(index, 1)
+        // this.mToastrService.error(element.coffee_form + ' removed')
       }
     });
   }

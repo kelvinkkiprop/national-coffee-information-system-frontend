@@ -3,7 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { ToastrService } from '@iqx-limited/ngx-toastr';
 import * as L from 'leaflet';
 import { AppContextService } from '../../../../../core/app-context.service';
-import { CoffeeTransactionService } from '../../../../../services/coffee-transaction.service';
+import { CoffeeOperationService } from '../../../../../services/coffee-operation.service';
 
 @Component({
   selector: 'app-trace',
@@ -23,10 +23,10 @@ export class TraceComponent {
 
   mTraceabilityMark:any
   mPlots: any = {}
-  mLots:any
+  mBatches:any
 
   constructor(
-    private mCoffeeTransactionService: CoffeeTransactionService,
+    private mCoffeeOperationService: CoffeeOperationService,
     private mToastrService: ToastrService,
     public mAppContextService: AppContextService,
     private route: ActivatedRoute,
@@ -50,52 +50,73 @@ export class TraceComponent {
       traceability_mark: this.mTraceabilityMark,
     }
     this.mProgress.set(true);
-    this.mCoffeeTransactionService.traceItem(item).subscribe({
+    this.mCoffeeOperationService.traceItem(item).subscribe({
       next: (response) => {
         if(response){
-          this.mLots = null
-          const mStageId = (response as any).data.stage_id
-          if (mStageId === 1) {
-            this.mLots = (response as any).data.lot
-            // this.mLots = (response as any).data.lot ? [(response as any).data] : [];
-          }else if (mStageId === 2) {
-            this.mLots = (response as any).data.lot?.parent_lots
-          // }else if (mStageId === 3) {
-          //    this.mLots = (response as any).data.lot?.parent_lots?.flatMap(
-          //     (parent: any) => parent.parent_lots ?? []
-          //   ) ?? []
-          // }else if (mStageId === 4) {
-          //   this.mLots = (response as any).data.lot?.parent_lots?.flatMap(
-          //     (parent: any) => parent.parent_lots?.flatMap(
-          //       (child: any) => child.parent_lots ?? []
-          //     ) ?? []
-          //   ) ?? [];
+          // this.mBatches = null
+          // const mStageId = (response as any).data.stage_id
+          // if (mStageId === 1) {
+          //   this.mBatches = (response as any).data.batch
+          //   // this.mBatches = (response as any).data.batch ? [(response as any).data] : [];
+          // }else if (mStageId === 2) {
+          //   this.mBatches = (response as any).data.batch?.parent_batches
+          // // }else if (mStageId === 3) {
+          // //    this.mBatches = (response as any).data.batch?.parent_batches?.flatMap(
+          // //     (parent: any) => parent.parent_batches ?? []
+          // //   ) ?? []
+          // // }else if (mStageId === 4) {
+          // //   this.mBatches = (response as any).data.batch?.parent_batches?.flatMap(
+          // //     (parent: any) => parent.parent_batches?.flatMap(
+          // //       (child: any) => child.parent_batches ?? []
+          // //     ) ?? []
+          // //   ) ?? [];
+          // // }
+          //   }else{
+          //     // Recursive
+          //     const getNestedBatches = (lots: any[]): any[] => {
+          //       return lots.flatMap((batch: any) => [
+          //         ...(batch.parent_batches ?? []),
+          //         ...getNestedBatches(batch.parent_batches ?? [])
+          //       ])
+          //     }
+          //     this.mBatches = getNestedBatches((response as any).data.batch?.parent_batches ?? [])
           // }
-            }else{
-              // Recursive
-              const getNestedLots = (lots: any[]): any[] => {
-                return lots.flatMap((lot: any) => [
-                  ...(lot.parent_lots ?? []),
-                  ...getNestedLots(lot.parent_lots ?? [])
-                ])
-              }
-              this.mLots = getNestedLots((response as any).data.lot?.parent_lots ?? [])
-          }
 
-          // console.log(this.mLots)
-          // console.log((response as any).data.lot)
-          // const mLots = (response as any).data.lot.parent_lots
-          if(mStageId===1){
-            this.mPlots = this.mLots.deliveries
-          }else{
-            this.mPlots = this.mLots.map((lot: any) => {
-              return lot.deliveries
-            });
-          }
+          // // console.log(this.mBatches)
+          // // console.log((response as any).data.batch)
+          // // const mBatches = (response as any).data.batch.parent_batches
+          // if(mStageId===1){
+          //   this.mPlots = this.mBatches.deliveries
+          // }else{
+          //   this.mPlots = this.mBatches.map((batch: any) => {
+          //     return batch.deliveries
+          //   });
+          // }
+
+          const mData = (response as any).data;
+          const mStageId = mData.stage_id;
+          const mBatch = mData.batch;
+          // Recursively collect all batches and their parent batches
+          const getNestedBatches = (batch: any): any[] => {
+            if(!batch) return [];
+            return [
+              batch,
+              ...(batch.parent_batches ?? []).flatMap(
+                (parent: any) => getNestedBatches(parent)
+              )
+            ];
+          };
+          // Get all batches
+          this.mBatches = getNestedBatches(mBatch);
+
+          // Collect deliveries from all batches
+          this.mPlots = this.mBatches.flatMap(
+            (batch: any) => batch.deliveries ?? []
+          );
           const features = this.mPlots
           // console.log('mPlots:', mPlots)
-          //  let mPlots = this.mLots.map((lot: any) => {
-          //   return lot.deliveries
+          //  let mPlots = this.mBatches.map((batch: any) => {
+          //   return batch.deliveries
           // });
           // const features = mPlots
             .flat()

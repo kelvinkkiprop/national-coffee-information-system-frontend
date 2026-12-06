@@ -18,17 +18,17 @@
           <div class="row">
             <div class="col-md-12">
               <div class="form-group mb-3">
-                <label for="user_id" class="col-form-label required">User:</label>
+                <label for="user_id" class="col-form-label required">Dealer/Grower:</label>
                 <select (change)="onDealerChange($event.target)" formControlName="user_id" [ngClass]="{'is-invalid': itemForm.get('user_id')?.invalid && (itemForm.get('user_id')?.dirty || itemForm.get('user_id')?.touched)}" type="text" class="form-control">
-                  <option value="" disabled="true" selected="true">--- Select user ---</option>
-                  <option *ngFor="let item of mUsers" value="{{item.id}}">{{item.name}}</option>
+                  <option value="" disabled="true" selected="true">--- Select facility ---</option>
+                  <option *ngFor="let item of mGrowers" value="{{item.id}}">{{item.name}}</option>
                 </select>
                 <div *ngIf="itemForm.get('user_id')?.invalid && (itemForm.get('user_id')?.dirty || itemForm.get('user_id')?.touched)" class="invalid-feedback" role="alert">
                   <div *ngIf="itemForm.get('user_id')?.errors?.['required']">This field is required.</div>
                 </div>
               </div>
             </div>
-            <div class="col-md-6">
+            <div class="col-md-12">
               <div class="form-group mb-3">
                 <label for="farmer_id" class="col-form-label required">Farmer:</label>
                 <select (change)="onFarmerChange($event.target)" formControlName="farmer_id" [ngClass]="{'is-invalid': itemForm.get('farmer_id')?.invalid && (itemForm.get('farmer_id')?.dirty || itemForm.get('farmer_id')?.touched)}" type="text" class="form-control">
@@ -60,7 +60,7 @@
                       </div>
                       <div class="col-md-4">
                         <div class="form-group mb-3">
-                          <label for="quantity" class="col-form-label required">Coffee Form:</label>
+                          <label for="weight" class="col-form-label required">Coffee Form:</label>
                           <select formControlName="coffee_form" [ngClass]="{'is-invalid': mItemForm.get('coffee_form')?.invalid && (mItemForm.get('coffee_form')?.dirty || mItemForm.get('coffee_form')?.touched)}" type="text" class="form-control">
                             <option value="" disabled="true" selected="true">--- Select form ---</option>
                             <option *ngFor="let item of mCoffeeForms" value="{{item.name}}">{{item.name}}</option>
@@ -72,10 +72,10 @@
                       </div>
                       <div class="col-md-4">
                         <div class="form-group">
-                          <label for="quantity" class="col-form-label required">Weight (Kg):</label>
-                          <input formControlName="quantity" [ngClass]="{'is-invalid': mItemForm.get('quantity').invalid && (mItemForm.get('quantity').dirty || mItemForm.get('quantity').touched)}" type="number" class="form-control"/>
-                          <div *ngIf="mItemForm.get('quantity').invalid && (mItemForm.get('quantity').dirty || mItemForm.get('quantity').touched)" class="invalid-feedback" role="alert">
-                            <div *ngIf="mItemForm.get('quantity').errors?.['required']">This field is required.</div>
+                          <label for="weight" class="col-form-label required">Weight (Kg):</label>
+                          <input formControlName="weight" [ngClass]="{'is-invalid': mItemForm.get('weight').invalid && (mItemForm.get('weight').dirty || mItemForm.get('weight').touched)}" type="number" class="form-control"/>
+                          <div *ngIf="mItemForm.get('weight').invalid && (mItemForm.get('weight').dirty || mItemForm.get('weight').touched)" class="invalid-feedback" role="alert">
+                            <div *ngIf="mItemForm.get('weight').errors?.['required']">This field is required.</div>
                           </div>
                         </div>
                       </div>
@@ -83,7 +83,7 @@
                     <div class="text-end">
                       <div class="text-nowrap">
                         <button (click)="resetForm()" type="button" class="btn btn-outline-warning btn-sm me-1"><i class="fa-solid fa-minus" aria-hidden="true"></i>Reset</button>
-                        <button (click)="addItem()" [disabled]="mItemForm.invalid" type="button" class="btn btn-outline-success btn-sm"><i class="fa-solid fa-plus" aria-hidden="true"></i>Add</button>
+                        <button (click)="addItem()" [disabled]="mItemForm.invalid" type="button" class="btn btn-outline-success btn-sm"><i class="fa-solid fa-plus" aria-hidden="true"></i>{{ mEditingItem ? 'Update' : 'Add' }}</button>
                       </div>
                     </div>
                   </form>
@@ -93,7 +93,7 @@
                         <tr>
                           <th scope="col">#</th>
                           <th scope="col">Form</th>
-                          <th scope="col">Quantity</th>
+                          <th scope="col">Weight</th>
                           <th scope="col">Action</th>
                         </tr>
                       </thead>
@@ -101,9 +101,10 @@
                         <tr *ngFor="let mItem of mDeliveries; index as i">
                           <td>{{ i+1 }}.</td>
                           <td>{{ mItem.coffee_form }}</td>
-                          <td>{{ mItem.quantity }} kg</td>
+                          <td>{{ mItem.weight }} kg</td>
                           <td>
                             <div class="text-nowrap">
+                              <button (click)="editItem(mItem)" type="button" class="btn btn-outline-dark btn-sm"><i class="fa-solid fa-pencil" aria-hidden="true"></i></button>
                               <button (click)="removeItem(mItem)" type="button" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
                             </div>
                           </td>
@@ -116,7 +117,7 @@
             </div>
             <div class="col-md-12">
               <div class="form-group mb-3">
-                <label for="delivery_date" class="col-form-label required1">Delivery Date:</label>
+                <label for="delivery_date" class="col-form-label required">Delivery Date:</label>
                 <input formControlName="delivery_date" [ngClass]="{'is-invalid': itemForm.get('delivery_date').invalid && (itemForm.get('delivery_date').dirty || itemForm.get('delivery_date').touched)}" type="date" class="form-control"/>
                 <div *ngIf="itemForm.get('delivery_date').invalid && (itemForm.get('delivery_date').dirty || itemForm.get('delivery_date').touched)" class="invalid-feedback" role="alert">
                   <div *ngIf="itemForm.get('delivery_date').errors?.['required']">This field is required.</div>

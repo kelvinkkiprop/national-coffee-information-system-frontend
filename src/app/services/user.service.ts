@@ -83,7 +83,7 @@ constructor(
     return this.http.post<User[]>(url, item);
   }
   syncUserItems():Observable<User[]>{
-    const url = `${environment.base_url}/sync-users`;
+    const url = `${environment.base_url}/sync-farmer-related-dealers`;
     return this.http.get<User[]>(url, this.mAppContextService.getHttpOptions());
   }
 

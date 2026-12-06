@@ -75,8 +75,8 @@ export const routes: Routes = [
         canActivate: [WithProfileGuard],
       },
       {
-        path: 'coffee-transactions',
-        loadChildren: () => import('./components/coffee-transactions/coffee-transaction.module').then((m) => m.CoffeeTransactionModule),
+        path: 'coffee-operations',
+        loadChildren: () => import('./components/coffee-operations/coffee-operation.module').then((m) => m.CoffeeOperationModule),
         canActivate: [WithProfileGuard],
       },
       {
@@ -87,6 +87,11 @@ export const routes: Routes = [
       {
         path: 'coffee-plots',
         loadChildren: () => import('./components/coffee-plots/coffee-plot.module').then((m) => m.CoffeePlotModule),
+        canActivate: [WithProfileGuard],
+      },
+      {
+        path: 'farmers',
+        loadChildren: () => import('./components/farmers/farmer.module').then((m) => m.FarmerModule),
         canActivate: [WithProfileGuard],
       },
       {

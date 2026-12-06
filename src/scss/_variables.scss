@@ -185,15 +185,12 @@ body {
     content: " *";
     color: $red;
   }
-  // input[readonly] {
-  //   background-color: $gray !important;
-  //   opacity: 1;
-  //   pointer-events: none;
-  // }
-  // // input[readonly] {
-  // //   background-color: var(--cui-gray-200); // Adjust_based_on_CoreUI_color_variables
-  // //   pointer-events: none;
-  // // }
+  input[readonly] {
+    // background-color: #e9ecef;
+    // cursor: not-allowed;
+    background-color: var(--cui-gray-200); // Adjust_based_on_CoreUI_color_variables
+    pointer-events: none;
+  }
   .form-check-input:checked {
     background-color: var(--cui-form-check-input-checked-bg-color, var(--cui-success)) !important;
     border-color: var(--cui-form-check-input-checked-border-color, var(--cui-success)) !important;

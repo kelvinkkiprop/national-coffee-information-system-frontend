@@ -78,7 +78,7 @@ commits.
 
 **Please ask first** before embarking on any significant pull request (e.g.
 implementing features, refactoring code, porting to a different language),
-otherwise you risk spending a lot of time working on something that the
+otherwise you risk spending a batch of time working on something that the
 project's developers might not want to merge into the project.
 
 Adhering to the following process is the best way to get your work

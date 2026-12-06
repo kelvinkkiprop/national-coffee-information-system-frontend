@@ -10,7 +10,7 @@
           <div class="row">
             <div class="col-md-6">
               <div class="mb-3">
-                <label for="investor_id">User:</label>
+                <label for="investor_id">Delivered To:</label>
                 <div *ngIf="item.user" class="text-muted">{{ item.user?.name }}</div>
               </div>
             </div>
@@ -20,29 +20,38 @@
                 <div *ngIf="item.farmer" class="text-muted">{{ item.farmer?.name }}</div>
               </div>
             </div>
-            <div class="col-md-6">
-              <div class="mb-3">
-                <label for="investor_id">Plot:</label>
-                <div *ngIf="item.plot" class="text-muted">{{ item.plot?.size }} ha</div>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="mb-3">
-                <label for="investor_id">Delivery Date:</label>
-                <div *ngIf="item.delivery_date" class="text-muted">{{ item.delivery_date | date }}</div>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="mb-3">
-                <label for="investor_id">Quantity:</label>
-                <div *ngIf="item.quantity" class="text-muted">{{ item.quantity }} kg</div>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="mb-3">
-                <label for="investor_id">Lot:</label>
-                <div *ngIf="item.lot" class="text-muted">{{ item.lot?.lot_number }}</div>
-              </div>
+            <div class="col-md-12">
+              <fieldset class="border p-4 mb-4">
+                <legend class="float-none w-auto border"><h6 class="fw-bold">&nbsp;{{ item.delivery_number }}&nbsp;</h6></legend>
+                <div>
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="mb-3">
+                        <label for="investor_id">Plot:</label>
+                        <div *ngIf="item.plot" class="text-muted">{{ item.plot?.size }} ha</div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="mb-3">
+                        <label for="investor_id">Weight:</label>
+                        <div *ngIf="item.weight" class="text-muted">{{ item.weight }} kg</div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="mb-3">
+                        <label for="investor_id">Form:</label>
+                        <div *ngIf="item.coffee_form" class="text-muted">{{ item.coffee_form?.name }}</div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="mb-3">
+                        <label for="investor_id">Delivery Date:</label>
+                        <div *ngIf="item.delivery_date" class="text-muted">{{ item.delivery_date | date }}</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
             </div>
             <div class="col-md-6">
               <div class="mb-3">
