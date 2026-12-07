@@ -56,8 +56,7 @@ export class CreateComponent {
       miller_id:['', Validators.nullValidator],
       // Warehouse
       warehouse_id:['', Validators.nullValidator],
-      // booking_slip_number:['', Validators.nullValidator],
-      // movement_permit_id:['', Validators.nullValidator],
+      movement_permit_id:['', Validators.nullValidator],
     });
   }
 

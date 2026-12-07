@@ -165,6 +165,8 @@ ng generate module components/coffeeOperations/coffeeOperationRouting
 ng generate component components/coffeeOperations/process
 ng generate component components/coffeeOperations/process/inc/processing
 ng generate component components/coffeeOperations/process/inc/milling
+ng generate component components/coffeeOperations/process/inc/warehousing
+ng generate component components/coffeeOperations/process/inc/dispatching
 
 ng generate component components/formsAndResources/index
 ng generate component components/formsAndResources/show

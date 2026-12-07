@@ -7,13 +7,11 @@
       <c-card-body>
 
         <form [formGroup]="itemForm" (ngSubmit)="onSubmit(itemForm.value)">
-          <fieldset class="border p-4 mb-4">
-            <legend class="float-none w-auto"><h6 class="text-bold1">Coffee Processing</h6></legend>
             <div class="row">
               <div class="col-md-12">
                 <div class="form-group mb-3">
                   <label for="milling_type_id" class="col-form-label required">Milling Type:</label>
-                  <select (change)="onMillingTypeChange($event.target)" formControlName="milling_type_id" [ngClass]="{'is-invalid': itemForm.get('milling_type_id')?.invalid && (itemForm.get('milling_type_id')?.dirty || itemForm.get('milling_type_id')?.touched)}" type="text" class="form-control">
+                  <select [(ngModel)]="item.batch.milling_type_id" (change)="onMillingTypeChange($event.target)" formControlName="milling_type_id" [ngClass]="{'is-invalid': itemForm.get('milling_type_id')?.invalid && (itemForm.get('milling_type_id')?.dirty || itemForm.get('milling_type_id')?.touched)}" type="text" class="form-control">
                     <option value="" disabled="true" selected="true">--- Select type ---</option>
                     <option *ngFor="let item of mMillingTypes" value="{{item.id}}">{{item.name}}</option>
                   </select>
@@ -25,7 +23,7 @@
               <div class="col-md-12">
                 <div class="form-group mb-3">
                   <label for="outturn_number" class="col-form-label required">Outurn Number:</label>
-                  <input formControlName="outturn_number" [ngClass]="{'is-invalid': itemForm.get('outturn_number').invalid && (itemForm.get('outturn_number').dirty || itemForm.get('outturn_number').touched)}" type="text" class="form-control"/>
+                  <input [(ngModel)]="item.batch.outturn_number" formControlName="outturn_number" [ngClass]="{'is-invalid': itemForm.get('outturn_number').invalid && (itemForm.get('outturn_number').dirty || itemForm.get('outturn_number').touched)}" type="text" class="form-control"/>
                   <div *ngIf="itemForm.get('outturn_number').invalid && (itemForm.get('outturn_number').dirty || itemForm.get('outturn_number').touched)" class="invalid-feedback" role="alert">
                     <div *ngIf="itemForm.get('outturn_number').errors?.['required']">This field is required.</div>
                   </div>
@@ -34,7 +32,7 @@
               <div *ngIf="itemForm.get('milling_type_id')?.value==2" class="col-md-12">
                 <div class="form-group mb-3">
                   <label for="bulk_outturn_number" class="col-form-label required">Bulk Outurn Number:</label>
-                  <input formControlName="bulk_outturn_number" [ngClass]="{'is-invalid': itemForm.get('bulk_outturn_number').invalid && (itemForm.get('bulk_outturn_number').dirty || itemForm.get('bulk_outturn_number').touched)}" type="text" class="form-control"/>
+                  <input [(ngModel)]="item.batch.bulk_outturn_number" formControlName="bulk_outturn_number" [ngClass]="{'is-invalid': itemForm.get('bulk_outturn_number').invalid && (itemForm.get('bulk_outturn_number').dirty || itemForm.get('bulk_outturn_number').touched)}" type="text" class="form-control"/>
                   <div *ngIf="itemForm.get('bulk_outturn_number').invalid && (itemForm.get('bulk_outturn_number').dirty || itemForm.get('bulk_outturn_number').touched)" class="invalid-feedback" role="alert">
                     <div *ngIf="itemForm.get('bulk_outturn_number').errors?.['required']">This field is required.</div>
                   </div>
@@ -61,336 +59,279 @@
                       </thead>
                       <tbody>
                         <tr>
-                          <th scope="row">Unit(Kg)</th>
+                          <th scope="row">Weight (Kg)</th>
                           <td>
-                            <input (change)="onGradeChange($event.target)" formControlName="AA_weight" [ngClass]="{'is-invalid': itemForm.get('AA_weight')?.invalid && (itemForm.get('AA_weight')?.dirty || itemForm.get('AA_weight')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('AA_weight')?.invalid && (itemForm.get('AA_weight')?.dirty || itemForm.get('AA_weight')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('AA_weight')?.errors?.['required']">This field is required.</div>
+                            <input [(ngModel)]="item.batch.AA_total_weight" (change)="onGradeTotalWeightsChange($event.target)" formControlName="AA_total_weight" [ngClass]="{'is-invalid': itemForm.get('AA_total_weight')?.invalid && (itemForm.get('AA_total_weight')?.dirty || itemForm.get('AA_total_weight')?.touched)}" type="number" class="form-control"/>
+                            <div *ngIf="itemForm.get('AA_total_weight')?.invalid && (itemForm.get('AA_total_weight')?.dirty || itemForm.get('AA_total_weight')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('AA_total_weight')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input (change)="onGradeChange($event.target)" formControlName="AB_weight" [ngClass]="{'is-invalid': itemForm.get('AB_weight')?.invalid && (itemForm.get('AB_weight')?.dirty || itemForm.get('AB_weight')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('AB_weight')?.invalid && (itemForm.get('AB_weight')?.dirty || itemForm.get('AB_weight')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('AB_weight')?.errors?.['required']">This field is required.</div>
+                            <input [(ngModel)]="item.batch.AB_total_weight" (change)="onGradeTotalWeightsChange($event.target)" formControlName="AB_total_weight" [ngClass]="{'is-invalid': itemForm.get('AB_total_weight')?.invalid && (itemForm.get('AB_total_weight')?.dirty || itemForm.get('AB_total_weight')?.touched)}" type="number" class="form-control"/>
+                            <div *ngIf="itemForm.get('AB_total_weight')?.invalid && (itemForm.get('AB_total_weight')?.dirty || itemForm.get('AB_total_weight')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('AB_total_weight')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input (change)="onGradeChange($event.target)" formControlName="MH_weight" [ngClass]="{'is-invalid': itemForm.get('MH_weight')?.invalid && (itemForm.get('MH_weight')?.dirty || itemForm.get('MH_weight')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('MH_weight')?.invalid && (itemForm.get('MH_weight')?.dirty || itemForm.get('MH_weight')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('MH_weight')?.errors?.['required']">This field is required.</div>
+                            <input [(ngModel)]="item.batch.PB_total_weight" (change)="onGradeTotalWeightsChange($event.target)" formControlName="PB_total_weight" [ngClass]="{'is-invalid': itemForm.get('PB_total_weight')?.invalid && (itemForm.get('PB_total_weight')?.dirty || itemForm.get('PB_total_weight')?.touched)}" type="number" class="form-control"/>
+                            <div *ngIf="itemForm.get('PB_total_weight')?.invalid && (itemForm.get('PB_total_weight')?.dirty || itemForm.get('PB_total_weight')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('PB_total_weight')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input (change)="onGradeChange($event.target)" formControlName="MH_weight" [ngClass]="{'is-invalid': itemForm.get('MH_weight')?.invalid && (itemForm.get('MH_weight')?.dirty || itemForm.get('MH_weight')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('MH_weight')?.invalid && (itemForm.get('MH_weight')?.dirty || itemForm.get('MH_weight')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('MH_weight')?.errors?.['required']">This field is required.</div>
+                            <input [(ngModel)]="item.batch.MH_total_weight" (change)="onGradeTotalWeightsChange($event.target)" formControlName="MH_total_weight" [ngClass]="{'is-invalid': itemForm.get('MH_total_weight')?.invalid && (itemForm.get('MH_total_weight')?.dirty || itemForm.get('MH_total_weight')?.touched)}" type="number" class="form-control"/>
+                            <div *ngIf="itemForm.get('MH_total_weight')?.invalid && (itemForm.get('MH_total_weight')?.dirty || itemForm.get('MH_total_weight')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('MH_total_weight')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input (change)="onGradeChange($event.target)" formControlName="ML_weight" [ngClass]="{'is-invalid': itemForm.get('ML_weight')?.invalid && (itemForm.get('ML_weight')?.dirty || itemForm.get('ML_weight')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('ML_weight')?.invalid && (itemForm.get('ML_weight')?.dirty || itemForm.get('ML_weight')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('ML_weight')?.errors?.['required']">This field is required.</div>
+                            <input [(ngModel)]="item.batch.ML_total_weight" (change)="onGradeTotalWeightsChange($event.target)" formControlName="ML_total_weight" [ngClass]="{'is-invalid': itemForm.get('ML_total_weight')?.invalid && (itemForm.get('ML_total_weight')?.dirty || itemForm.get('ML_total_weight')?.touched)}" type="number" class="form-control"/>
+                            <div *ngIf="itemForm.get('ML_total_weight')?.invalid && (itemForm.get('ML_total_weight')?.dirty || itemForm.get('ML_total_weight')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('ML_total_weight')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input (change)="onGradeChange($event.target)" formControlName="NH_weight" [ngClass]="{'is-invalid': itemForm.get('NH_weight')?.invalid && (itemForm.get('NH_weight')?.dirty || itemForm.get('NH_weight')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('NH_weight')?.invalid && (itemForm.get('NH_weight')?.dirty || itemForm.get('NH_weight')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('NH_weight')?.errors?.['required']">This field is required.</div>
+                            <input [(ngModel)]="item.batch.NH_total_weight" (change)="onGradeTotalWeightsChange($event.target)" formControlName="NH_total_weight" [ngClass]="{'is-invalid': itemForm.get('NH_total_weight')?.invalid && (itemForm.get('NH_total_weight')?.dirty || itemForm.get('NH_total_weight')?.touched)}" type="number" class="form-control"/>
+                            <div *ngIf="itemForm.get('NH_total_weight')?.invalid && (itemForm.get('NH_total_weight')?.dirty || itemForm.get('NH_total_weight')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('NH_total_weight')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input (change)="onGradeChange($event.target)" formControlName="NL_weight" [ngClass]="{'is-invalid': itemForm.get('NL_weight')?.invalid && (itemForm.get('NL_weight')?.dirty || itemForm.get('NL_weight')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('NL_weight')?.invalid && (itemForm.get('NL_weight')?.dirty || itemForm.get('NL_weight')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('NL_weight')?.errors?.['required']">This field is required.</div>
+                            <input [(ngModel)]="item.batch.NL_total_weight" (change)="onGradeTotalWeightsChange($event.target)" formControlName="NL_total_weight" [ngClass]="{'is-invalid': itemForm.get('NL_total_weight')?.invalid && (itemForm.get('NL_total_weight')?.dirty || itemForm.get('NL_total_weight')?.touched)}" type="number" class="form-control"/>
+                            <div *ngIf="itemForm.get('NL_total_weight')?.invalid && (itemForm.get('NL_total_weight')?.dirty || itemForm.get('NL_total_weight')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('NL_total_weight')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input (change)="onGradeChange($event.target)" formControlName="RH_weight" [ngClass]="{'is-invalid': itemForm.get('RH_weight')?.invalid && (itemForm.get('RH_weight')?.dirty || itemForm.get('RH_weight')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('RH_weight')?.invalid && (itemForm.get('RH_weight')?.dirty || itemForm.get('RH_weight')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('RH_weight')?.errors?.['required']">This field is required.</div>
+                            <input [(ngModel)]="item.batch.RH_total_weight" (change)="onGradeTotalWeightsChange($event.target)" formControlName="RH_total_weight" [ngClass]="{'is-invalid': itemForm.get('RH_total_weight')?.invalid && (itemForm.get('RH_total_weight')?.dirty || itemForm.get('RH_total_weight')?.touched)}" type="number" class="form-control"/>
+                            <div *ngIf="itemForm.get('RH_total_weight')?.invalid && (itemForm.get('RH_total_weight')?.dirty || itemForm.get('RH_total_weight')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('RH_total_weight')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input (change)="onGradeChange($event.target)" formControlName="total_milled_weight" [ngClass]="{'is-invalid': itemForm.get('total_milled_weight')?.invalid && (itemForm.get('total_milled_weight')?.dirty || itemForm.get('total_milled_weight')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('total_milled_weight')?.invalid && (itemForm.get('total_milled_weight')?.dirty || itemForm.get('total_milled_weight')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('total_milled_weight')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                        </tr>
-                        <tr>
-                          <th scope="row">Bags</th>
-                          <td>
-                            <input (change)="onBagChange($event.target)" formControlName="AA_bags" [ngClass]="{'is-invalid': itemForm.get('AA_bags')?.invalid && (itemForm.get('AA_bags')?.dirty || itemForm.get('AA_bags')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('AA_bags')?.invalid && (itemForm.get('AA_bags')?.dirty || itemForm.get('AA_bags')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('AA_bags')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onBagChange($event.target)" formControlName="AB_bags" [ngClass]="{'is-invalid': itemForm.get('AB_bags')?.invalid && (itemForm.get('AB_bags')?.dirty || itemForm.get('AB_bags')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('AB_bags')?.invalid && (itemForm.get('AB_bags')?.dirty || itemForm.get('AB_bags')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('AB_bags')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onBagChange($event.target)" formControlName="MH_bags" [ngClass]="{'is-invalid': itemForm.get('MH_bags')?.invalid && (itemForm.get('MH_bags')?.dirty || itemForm.get('MH_bags')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('MH_bags')?.invalid && (itemForm.get('MH_bags')?.dirty || itemForm.get('MH_bags')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('MH_bags')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onBagChange($event.target)" formControlName="MH_bags" [ngClass]="{'is-invalid': itemForm.get('MH_bags')?.invalid && (itemForm.get('MH_bags')?.dirty || itemForm.get('MH_bags')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('MH_bags')?.invalid && (itemForm.get('MH_bags')?.dirty || itemForm.get('MH_bags')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('MH_bags')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onBagChange($event.target)" formControlName="ML_bags" [ngClass]="{'is-invalid': itemForm.get('ML_bags')?.invalid && (itemForm.get('ML_bags')?.dirty || itemForm.get('ML_bags')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('ML_bags')?.invalid && (itemForm.get('ML_bags')?.dirty || itemForm.get('ML_bags')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('ML_bags')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onBagChange($event.target)" formControlName="NH_bags" [ngClass]="{'is-invalid': itemForm.get('NH_bags')?.invalid && (itemForm.get('NH_bags')?.dirty || itemForm.get('NH_bags')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('NH_bags')?.invalid && (itemForm.get('NH_bags')?.dirty || itemForm.get('NH_bags')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('NH_bags')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onBagChange($event.target)" formControlName="NL_bags" [ngClass]="{'is-invalid': itemForm.get('NL_bags')?.invalid && (itemForm.get('NL_bags')?.dirty || itemForm.get('NL_bags')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('NL_bags')?.invalid && (itemForm.get('NL_bags')?.dirty || itemForm.get('NL_bags')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('NL_bags')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onBagChange($event.target)" formControlName="RH_bags" [ngClass]="{'is-invalid': itemForm.get('RH_bags')?.invalid && (itemForm.get('RH_bags')?.dirty || itemForm.get('RH_bags')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('RH_bags')?.invalid && (itemForm.get('RH_bags')?.dirty || itemForm.get('RH_bags')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('RH_bags')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onBagChange($event.target)" formControlName="total_milled_bags" [ngClass]="{'is-invalid': itemForm.get('total_milled_bags')?.invalid && (itemForm.get('total_milled_bags')?.dirty || itemForm.get('total_milled_bags')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('total_milled_bags')?.invalid && (itemForm.get('total_milled_bags')?.dirty || itemForm.get('total_milled_bags')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('total_milled_bags')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                        </tr>
-                        <tr>
-                          <th scope="row">Pockets</th>
-                          <td>
-                            <input (change)="onPocketChange($event.target)" formControlName="AA_pockets" [ngClass]="{'is-invalid': itemForm.get('AA_pockets')?.invalid && (itemForm.get('AA_pockets')?.dirty || itemForm.get('AA_pockets')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('AA_pockets')?.invalid && (itemForm.get('AA_pockets')?.dirty || itemForm.get('AA_pockets')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('AA_pockets')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onPocketChange($event.target)" formControlName="AB_pockets" [ngClass]="{'is-invalid': itemForm.get('AB_pockets')?.invalid && (itemForm.get('AB_pockets')?.dirty || itemForm.get('AB_pockets')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('AB_pockets')?.invalid && (itemForm.get('AB_pockets')?.dirty || itemForm.get('AB_pockets')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('AB_pockets')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onPocketChange($event.target)" formControlName="MH_pockets" [ngClass]="{'is-invalid': itemForm.get('MH_pockets')?.invalid && (itemForm.get('MH_pockets')?.dirty || itemForm.get('MH_pockets')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('MH_pockets')?.invalid && (itemForm.get('MH_pockets')?.dirty || itemForm.get('MH_pockets')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('MH_pockets')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onPocketChange($event.target)" formControlName="MH_pockets" [ngClass]="{'is-invalid': itemForm.get('MH_pockets')?.invalid && (itemForm.get('MH_pockets')?.dirty || itemForm.get('MH_pockets')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('MH_pockets')?.invalid && (itemForm.get('MH_pockets')?.dirty || itemForm.get('MH_pockets')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('MH_pockets')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onPocketChange($event.target)" formControlName="ML_pockets" [ngClass]="{'is-invalid': itemForm.get('ML_pockets')?.invalid && (itemForm.get('ML_pockets')?.dirty || itemForm.get('ML_pockets')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('ML_pockets')?.invalid && (itemForm.get('ML_pockets')?.dirty || itemForm.get('ML_pockets')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('ML_pockets')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onPocketChange($event.target)" formControlName="NH_pockets" [ngClass]="{'is-invalid': itemForm.get('NH_pockets')?.invalid && (itemForm.get('NH_pockets')?.dirty || itemForm.get('NH_pockets')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('NH_pockets')?.invalid && (itemForm.get('NH_pockets')?.dirty || itemForm.get('NH_pockets')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('NH_pockets')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onPocketChange($event.target)" formControlName="NL_pockets" [ngClass]="{'is-invalid': itemForm.get('NL_pockets')?.invalid && (itemForm.get('NL_pockets')?.dirty || itemForm.get('NL_pockets')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('NL_pockets')?.invalid && (itemForm.get('NL_pockets')?.dirty || itemForm.get('NL_pockets')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('NL_pockets')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onPocketChange($event.target)" formControlName="RH_pockets" [ngClass]="{'is-invalid': itemForm.get('RH_pockets')?.invalid && (itemForm.get('RH_pockets')?.dirty || itemForm.get('RH_pockets')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('RH_pockets')?.invalid && (itemForm.get('RH_pockets')?.dirty || itemForm.get('RH_pockets')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('RH_pockets')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onPocketChange($event.target)" formControlName="total_milled_pockets" [ngClass]="{'is-invalid': itemForm.get('total_milled_pockets')?.invalid && (itemForm.get('total_milled_pockets')?.dirty || itemForm.get('total_milled_pockets')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('total_milled_pockets')?.invalid && (itemForm.get('total_milled_pockets')?.dirty || itemForm.get('total_milled_pockets')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('total_milled_pockets')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                        </tr>
-                        <tr>
-                          <th scope="row">Totals</th>
-                          <td>
-                            <input (change)="onTotalsChange($event.target)" formControlName="AA_total" [ngClass]="{'is-invalid': itemForm.get('AA_total')?.invalid && (itemForm.get('AA_total')?.dirty || itemForm.get('AA_total')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('AA_total')?.invalid && (itemForm.get('AA_total')?.dirty || itemForm.get('AA_total')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('AA_total')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onTotalsChange($event.target)" formControlName="AB_total" [ngClass]="{'is-invalid': itemForm.get('AB_total')?.invalid && (itemForm.get('AB_total')?.dirty || itemForm.get('AB_total')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('AB_total')?.invalid && (itemForm.get('AB_total')?.dirty || itemForm.get('AB_total')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('AB_total')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onTotalsChange($event.target)" formControlName="MH_total" [ngClass]="{'is-invalid': itemForm.get('MH_total')?.invalid && (itemForm.get('MH_total')?.dirty || itemForm.get('MH_total')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('MH_total')?.invalid && (itemForm.get('MH_total')?.dirty || itemForm.get('MH_total')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('MH_total')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onTotalsChange($event.target)" formControlName="MH_total" [ngClass]="{'is-invalid': itemForm.get('MH_total')?.invalid && (itemForm.get('MH_total')?.dirty || itemForm.get('MH_total')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('MH_total')?.invalid && (itemForm.get('MH_total')?.dirty || itemForm.get('MH_total')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('MH_total')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onTotalsChange($event.target)" formControlName="ML_total" [ngClass]="{'is-invalid': itemForm.get('ML_total')?.invalid && (itemForm.get('ML_total')?.dirty || itemForm.get('ML_total')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('ML_total')?.invalid && (itemForm.get('ML_total')?.dirty || itemForm.get('ML_total')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('ML_total')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onTotalsChange($event.target)" formControlName="NH_total" [ngClass]="{'is-invalid': itemForm.get('NH_total')?.invalid && (itemForm.get('NH_total')?.dirty || itemForm.get('NH_total')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('NH_total')?.invalid && (itemForm.get('NH_total')?.dirty || itemForm.get('NH_total')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('NH_total')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onTotalsChange($event.target)" formControlName="NL_total" [ngClass]="{'is-invalid': itemForm.get('NL_total')?.invalid && (itemForm.get('NL_total')?.dirty || itemForm.get('NL_total')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('NL_total')?.invalid && (itemForm.get('NL_total')?.dirty || itemForm.get('NL_total')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('NL_total')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onTotalsChange($event.target)" formControlName="RH_total" [ngClass]="{'is-invalid': itemForm.get('RH_total')?.invalid && (itemForm.get('RH_total')?.dirty || itemForm.get('RH_total')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('RH_total')?.invalid && (itemForm.get('RH_total')?.dirty || itemForm.get('RH_total')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('RH_total')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input (change)="onTotalsChange($event.target)" formControlName="grade_total_milled" [ngClass]="{'is-invalid': itemForm.get('grade_total_milled')?.invalid && (itemForm.get('grade_total_milled')?.dirty || itemForm.get('grade_total_milled')?.touched)}" type="number" class="form-control"/>
-                            <div *ngIf="itemForm.get('grade_total_milled')?.invalid && (itemForm.get('total_milled_total')?.dirty || itemForm.get('grade_total_milled')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('grade_total_milled')?.errors?.['required']">This field is required.</div>
+                            <input [(ngModel)]="item.batch.total_weight_milled" (change)="onGradeTotalWeightsChange($event.target)" formControlName="total_weight_milled" [ngClass]="{'is-invalid': itemForm.get('total_weight_milled')?.invalid && (itemForm.get('total_weight_milled')?.dirty || itemForm.get('total_weight_milled')?.touched)}" type="number" class="form-control"/>
+                            <div *ngIf="itemForm.get('total_weight_milled')?.invalid && (itemForm.get('total_milled_total_weight')?.dirty || itemForm.get('total_weight_milled')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('total_weight_milled')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                         </tr>
                         <tr>
                           <th scope="row">% of Total</th>
                           <td>
-                            <input formControlName="AA_percentage_of_total" [ngClass]="{'is-invalid': itemForm.get('AA_percentage_of_total')?.invalid && (itemForm.get('AA_percentage_of_total')?.dirty || itemForm.get('AA_percentage_of_total')?.touched)}" type="number"class="form-control" readonly/>
+                            <input [(ngModel)]="item.batch.AA_percentage_of_total" formControlName="AA_percentage_of_total" [ngClass]="{'is-invalid': itemForm.get('AA_percentage_of_total')?.invalid && (itemForm.get('AA_percentage_of_total')?.dirty || itemForm.get('AA_percentage_of_total')?.touched)}" type="number" class="form-control" readonly/>
                             <div *ngIf="itemForm.get('AA_percentage_of_total')?.invalid && (itemForm.get('AA_percentage_of_total')?.dirty || itemForm.get('AA_percentage_of_total')?.touched)" class="invalid-feedback" role="alert">
                               <div *ngIf="itemForm.get('AA_percentage_of_total')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input formControlName="AB_percentage_of_total" [ngClass]="{'is-invalid': itemForm.get('AB_percentage_of_total')?.invalid && (itemForm.get('AB_percentage_of_total')?.dirty || itemForm.get('AB_percentage_of_total')?.touched)}" type="number"class="form-control" readonly/>
+                            <input [(ngModel)]="item.batch.AB_percentage_of_total" formControlName="AB_percentage_of_total" [ngClass]="{'is-invalid': itemForm.get('AB_percentage_of_total')?.invalid && (itemForm.get('AB_percentage_of_total')?.dirty || itemForm.get('AB_percentage_of_total')?.touched)}" type="number" class="form-control" readonly/>
                             <div *ngIf="itemForm.get('AB_percentage_of_total')?.invalid && (itemForm.get('AB_percentage_of_total')?.dirty || itemForm.get('AB_percentage_of_total')?.touched)" class="invalid-feedback" role="alert">
                               <div *ngIf="itemForm.get('AB_percentage_of_total')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input formControlName="MH_percentage_of_total" [ngClass]="{'is-invalid': itemForm.get('MH_percentage_of_total')?.invalid && (itemForm.get('MH_percentage_of_total')?.dirty || itemForm.get('MH_percentage_of_total')?.touched)}" type="number"class="form-control" readonly/>
+                            <input [(ngModel)]="item.batch.PB_percentage_of_total" formControlName="PB_percentage_of_total" [ngClass]="{'is-invalid': itemForm.get('PB_percentage_of_total')?.invalid && (itemForm.get('PB_percentage_of_total')?.dirty || itemForm.get('PB_percentage_of_total')?.touched)}" type="number" class="form-control" readonly/>
+                            <div *ngIf="itemForm.get('PB_percentage_of_total')?.invalid && (itemForm.get('PB_percentage_of_total')?.dirty || itemForm.get('PB_percentage_of_total')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('PB_percentage_of_total')?.errors?.['required']">This field is required.</div>
+                            </div>
+                          </td>
+                          <td>
+                            <input [(ngModel)]="item.batch.MH_percentage_of_total" formControlName="MH_percentage_of_total" [ngClass]="{'is-invalid': itemForm.get('MH_percentage_of_total')?.invalid && (itemForm.get('MH_percentage_of_total')?.dirty || itemForm.get('MH_percentage_of_total')?.touched)}" type="number" class="form-control" readonly/>
                             <div *ngIf="itemForm.get('MH_percentage_of_total')?.invalid && (itemForm.get('MH_percentage_of_total')?.dirty || itemForm.get('MH_percentage_of_total')?.touched)" class="invalid-feedback" role="alert">
                               <div *ngIf="itemForm.get('MH_percentage_of_total')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input formControlName="MH_percentage_of_total" [ngClass]="{'is-invalid': itemForm.get('MH_percentage_of_total')?.invalid && (itemForm.get('MH_percentage_of_total')?.dirty || itemForm.get('MH_percentage_of_total')?.touched)}" type="number"class="form-control" readonly/>
-                            <div *ngIf="itemForm.get('MH_percentage_of_total')?.invalid && (itemForm.get('MH_percentage_of_total')?.dirty || itemForm.get('MH_percentage_of_total')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('MH_percentage_of_total')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input formControlName="ML_percentage_of_total" [ngClass]="{'is-invalid': itemForm.get('ML_percentage_of_total')?.invalid && (itemForm.get('ML_percentage_of_total')?.dirty || itemForm.get('ML_percentage_of_total')?.touched)}" type="number"class="form-control" readonly/>
+                            <input [(ngModel)]="item.batch.ML_percentage_of_total" formControlName="ML_percentage_of_total" [ngClass]="{'is-invalid': itemForm.get('ML_percentage_of_total')?.invalid && (itemForm.get('ML_percentage_of_total')?.dirty || itemForm.get('ML_percentage_of_total')?.touched)}" type="number" class="form-control" readonly/>
                             <div *ngIf="itemForm.get('ML_percentage_of_total')?.invalid && (itemForm.get('ML_percentage_of_total')?.dirty || itemForm.get('ML_percentage_of_total')?.touched)" class="invalid-feedback" role="alert">
                               <div *ngIf="itemForm.get('ML_percentage_of_total')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input formControlName="NH_percentage_of_total" [ngClass]="{'is-invalid': itemForm.get('NH_percentage_of_total')?.invalid && (itemForm.get('NH_percentage_of_total')?.dirty || itemForm.get('NH_percentage_of_total')?.touched)}" type="number"class="form-control" readonly/>
+                            <input [(ngModel)]="item.batch.NH_percentage_of_total" formControlName="NH_percentage_of_total" [ngClass]="{'is-invalid': itemForm.get('NH_percentage_of_total')?.invalid && (itemForm.get('NH_percentage_of_total')?.dirty || itemForm.get('NH_percentage_of_total')?.touched)}" type="number" class="form-control" readonly/>
                             <div *ngIf="itemForm.get('NH_percentage_of_total')?.invalid && (itemForm.get('NH_percentage_of_total')?.dirty || itemForm.get('NH_percentage_of_total')?.touched)" class="invalid-feedback" role="alert">
                               <div *ngIf="itemForm.get('NH_percentage_of_total')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input formControlName="NL_percentage_of_total" [ngClass]="{'is-invalid': itemForm.get('NL_percentage_of_total')?.invalid && (itemForm.get('NL_percentage_of_total')?.dirty || itemForm.get('NL_percentage_of_total')?.touched)}" type="number"class="form-control" readonly/>
+                            <input [(ngModel)]="item.batch.NL_percentage_of_total" formControlName="NL_percentage_of_total" [ngClass]="{'is-invalid': itemForm.get('NL_percentage_of_total')?.invalid && (itemForm.get('NL_percentage_of_total')?.dirty || itemForm.get('NL_percentage_of_total')?.touched)}" type="number" class="form-control" readonly/>
                             <div *ngIf="itemForm.get('NL_percentage_of_total')?.invalid && (itemForm.get('NL_percentage_of_total')?.dirty || itemForm.get('NL_percentage_of_total')?.touched)" class="invalid-feedback" role="alert">
                               <div *ngIf="itemForm.get('NL_percentage_of_total')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input formControlName="RH_percentage_of_total" [ngClass]="{'is-invalid': itemForm.get('RH_percentage_of_total')?.invalid && (itemForm.get('RH_percentage_of_total')?.dirty || itemForm.get('RH_percentage_of_total')?.touched)}" type="number"class="form-control" readonly/>
+                            <input [(ngModel)]="item.batch.RH_percentage_of_total" formControlName="RH_percentage_of_total" [ngClass]="{'is-invalid': itemForm.get('RH_percentage_of_total')?.invalid && (itemForm.get('RH_percentage_of_total')?.dirty || itemForm.get('RH_percentage_of_total')?.touched)}" type="number" class="form-control" readonly/>
                             <div *ngIf="itemForm.get('RH_percentage_of_total')?.invalid && (itemForm.get('RH_percentage_of_total')?.dirty || itemForm.get('RH_percentage_of_total')?.touched)" class="invalid-feedback" role="alert">
                               <div *ngIf="itemForm.get('RH_percentage_of_total')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input formControlName="grade_percentage_of_total_milled" [ngClass]="{'is-invalid': itemForm.get('grade_percentage_of_total_milled')?.invalid && (itemForm.get('grade_percentage_of_total_milled')?.dirty || itemForm.get('grade_percentage_of_total_milled')?.touched)}" type="number"class="form-control" readonly/>
-                            <div *ngIf="itemForm.get('grade_percentage_of_total_milled')?.invalid && (itemForm.get('grade_percentage_of_total_milled')?.dirty || itemForm.get('grade_percentage_of_total_milled')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('grade_percentage_of_total_milled')?.errors?.['required']">This field is required.</div>
+                            <input [(ngModel)]="item.batch.total_percentage_of_total_milled" formControlName="total_percentage_of_total_milled" [ngClass]="{'is-invalid': itemForm.get('total_percentage_of_total_milled')?.invalid && (itemForm.get('total_percentage_of_total_milled')?.dirty || itemForm.get('total_percentage_of_total_milled')?.touched)}" type="number" class="form-control" readonly/>
+                            <div *ngIf="itemForm.get('total_percentage_of_total_milled')?.invalid && (itemForm.get('total_percentage_of_total_milled')?.dirty || itemForm.get('total_percentage_of_total_milled')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('total_percentage_of_total_milled')?.errors?.['required']">This field is required.</div>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Bags</th>
+                          <td>
+                            <input [(ngModel)]="item.batch.AA_bags" formControlName="AA_bags" [ngClass]="{'is-invalid': itemForm.get('AA_bags')?.invalid && (itemForm.get('AA_bags')?.dirty || itemForm.get('AA_bags')?.touched)}" type="number" class="form-control" readonly/>
+                            <div *ngIf="itemForm.get('AA_bags')?.invalid && (itemForm.get('AA_bags')?.dirty || itemForm.get('AA_bags')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('AA_bags')?.errors?.['required']">This field is required.</div>
+                            </div>
+                          </td>
+                          <td>
+                            <input [(ngModel)]="item.batch.AB_bags" formControlName="AB_bags" [ngClass]="{'is-invalid': itemForm.get('AB_bags')?.invalid && (itemForm.get('AB_bags')?.dirty || itemForm.get('AB_bags')?.touched)}" type="number" class="form-control" readonly/>
+                            <div *ngIf="itemForm.get('AB_bags')?.invalid && (itemForm.get('AB_bags')?.dirty || itemForm.get('AB_bags')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('AB_bags')?.errors?.['required']">This field is required.</div>
+                            </div>
+                          </td>
+                          <td>
+                            <input [(ngModel)]="item.batch.PB_bags" formControlName="PB_bags" [ngClass]="{'is-invalid': itemForm.get('PB_bags')?.invalid && (itemForm.get('PB_bags')?.dirty || itemForm.get('PB_bags')?.touched)}" type="number" class="form-control" readonly/>
+                            <div *ngIf="itemForm.get('PB_bags')?.invalid && (itemForm.get('PB_bags')?.dirty || itemForm.get('PB_bags')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('PB_bags')?.errors?.['required']">This field is required.</div>
+                            </div>
+                          </td>
+                          <td>
+                            <input [(ngModel)]="item.batch.MH_bags" formControlName="MH_bags" [ngClass]="{'is-invalid': itemForm.get('MH_bags')?.invalid && (itemForm.get('MH_bags')?.dirty || itemForm.get('MH_bags')?.touched)}" type="number" class="form-control" readonly/>
+                            <div *ngIf="itemForm.get('MH_bags')?.invalid && (itemForm.get('MH_bags')?.dirty || itemForm.get('MH_bags')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('MH_bags')?.errors?.['required']">This field is required.</div>
+                            </div>
+                          </td>
+                          <td>
+                            <input [(ngModel)]="item.batch.ML_bags" formControlName="ML_bags" [ngClass]="{'is-invalid': itemForm.get('ML_bags')?.invalid && (itemForm.get('ML_bags')?.dirty || itemForm.get('ML_bags')?.touched)}" type="number" class="form-control" readonly/>
+                            <div *ngIf="itemForm.get('ML_bags')?.invalid && (itemForm.get('ML_bags')?.dirty || itemForm.get('ML_bags')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('ML_bags')?.errors?.['required']">This field is required.</div>
+                            </div>
+                          </td>
+                          <td>
+                            <input [(ngModel)]="item.batch.NH_bags" formControlName="NH_bags" [ngClass]="{'is-invalid': itemForm.get('NH_bags')?.invalid && (itemForm.get('NH_bags')?.dirty || itemForm.get('NH_bags')?.touched)}" type="number" class="form-control" readonly/>
+                            <div *ngIf="itemForm.get('NH_bags')?.invalid && (itemForm.get('NH_bags')?.dirty || itemForm.get('NH_bags')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('NH_bags')?.errors?.['required']">This field is required.</div>
+                            </div>
+                          </td>
+                          <td>
+                            <input [(ngModel)]="item.batch.NL_bags" formControlName="NL_bags" [ngClass]="{'is-invalid': itemForm.get('NL_bags')?.invalid && (itemForm.get('NL_bags')?.dirty || itemForm.get('NL_bags')?.touched)}" type="number" class="form-control" readonly/>
+                            <div *ngIf="itemForm.get('NL_bags')?.invalid && (itemForm.get('NL_bags')?.dirty || itemForm.get('NL_bags')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('NL_bags')?.errors?.['required']">This field is required.</div>
+                            </div>
+                          </td>
+                          <td>
+                            <input [(ngModel)]="item.batch.RH_bags" formControlName="RH_bags" [ngClass]="{'is-invalid': itemForm.get('RH_bags')?.invalid && (itemForm.get('RH_bags')?.dirty || itemForm.get('RH_bags')?.touched)}" type="number" class="form-control" readonly/>
+                            <div *ngIf="itemForm.get('RH_bags')?.invalid && (itemForm.get('RH_bags')?.dirty || itemForm.get('RH_bags')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('RH_bags')?.errors?.['required']">This field is required.</div>
+                            </div>
+                          </td>
+                          <td>
+                            <input [(ngModel)]="item.batch.total_bags_milled" formControlName="total_bags_milled" [ngClass]="{'is-invalid': itemForm.get('total_bags_milled')?.invalid && (itemForm.get('total_bags_milled')?.dirty || itemForm.get('total_bags_milled')?.touched)}" type="number" class="form-control" readonly/>
+                            <div *ngIf="itemForm.get('total_bags_milled')?.invalid && (itemForm.get('total_bags_milled')?.dirty || itemForm.get('total_bags_milled')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('total_bags_milled')?.errors?.['required']">This field is required.</div>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Pockets</th>
+                          <td>
+                            <input [(ngModel)]="item.batch.AA_pockets" formControlName="AA_pockets" [ngClass]="{'is-invalid': itemForm.get('AA_pockets')?.invalid && (itemForm.get('AA_pockets')?.dirty || itemForm.get('AA_pockets')?.touched)}" type="number" class="form-control" readonly/>
+                            <div *ngIf="itemForm.get('AA_pockets')?.invalid && (itemForm.get('AA_pockets')?.dirty || itemForm.get('AA_pockets')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('AA_pockets')?.errors?.['required']">This field is required.</div>
+                            </div>
+                          </td>
+                          <td>
+                            <input [(ngModel)]="item.batch.AB_pockets" formControlName="AB_pockets" [ngClass]="{'is-invalid': itemForm.get('AB_pockets')?.invalid && (itemForm.get('AB_pockets')?.dirty || itemForm.get('AB_pockets')?.touched)}" type="number" class="form-control" readonly/>
+                            <div *ngIf="itemForm.get('AB_pockets')?.invalid && (itemForm.get('AB_pockets')?.dirty || itemForm.get('AB_pockets')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('AB_pockets')?.errors?.['required']">This field is required.</div>
+                            </div>
+                          </td>
+                          <td>
+                            <input [(ngModel)]="item.batch.PB_pockets" formControlName="PB_pockets" [ngClass]="{'is-invalid': itemForm.get('PB_pockets')?.invalid && (itemForm.get('PB_pockets')?.dirty || itemForm.get('PB_pockets')?.touched)}" type="number" class="form-control" readonly/>
+                            <div *ngIf="itemForm.get('PB_pockets')?.invalid && (itemForm.get('PB_pockets')?.dirty || itemForm.get('PB_pockets')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('PB_pockets')?.errors?.['required']">This field is required.</div>
+                            </div>
+                          </td>
+                          <td>
+                            <input [(ngModel)]="item.batch.MH_pockets" formControlName="MH_pockets" [ngClass]="{'is-invalid': itemForm.get('MH_pockets')?.invalid && (itemForm.get('MH_pockets')?.dirty || itemForm.get('MH_pockets')?.touched)}" type="number" class="form-control" readonly/>
+                            <div *ngIf="itemForm.get('MH_pockets')?.invalid && (itemForm.get('MH_pockets')?.dirty || itemForm.get('MH_pockets')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('MH_pockets')?.errors?.['required']">This field is required.</div>
+                            </div>
+                          </td>
+                          <td>
+                            <input [(ngModel)]="item.batch.ML_pockets" formControlName="ML_pockets" [ngClass]="{'is-invalid': itemForm.get('ML_pockets')?.invalid && (itemForm.get('ML_pockets')?.dirty || itemForm.get('ML_pockets')?.touched)}" type="number" class="form-control" readonly/>
+                            <div *ngIf="itemForm.get('ML_pockets')?.invalid && (itemForm.get('ML_pockets')?.dirty || itemForm.get('ML_pockets')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('ML_pockets')?.errors?.['required']">This field is required.</div>
+                            </div>
+                          </td>
+                          <td>
+                            <input [(ngModel)]="item.batch.NH_pockets" formControlName="NH_pockets" [ngClass]="{'is-invalid': itemForm.get('NH_pockets')?.invalid && (itemForm.get('NH_pockets')?.dirty || itemForm.get('NH_pockets')?.touched)}" type="number" class="form-control" readonly/>
+                            <div *ngIf="itemForm.get('NH_pockets')?.invalid && (itemForm.get('NH_pockets')?.dirty || itemForm.get('NH_pockets')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('NH_pockets')?.errors?.['required']">This field is required.</div>
+                            </div>
+                          </td>
+                          <td>
+                            <input [(ngModel)]="item.batch.NL_pockets" formControlName="NL_pockets" [ngClass]="{'is-invalid': itemForm.get('NL_pockets')?.invalid && (itemForm.get('NL_pockets')?.dirty || itemForm.get('NL_pockets')?.touched)}" type="number" class="form-control" readonly/>
+                            <div *ngIf="itemForm.get('NL_pockets')?.invalid && (itemForm.get('NL_pockets')?.dirty || itemForm.get('NL_pockets')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('NL_pockets')?.errors?.['required']">This field is required.</div>
+                            </div>
+                          </td>
+                          <td>
+                            <input [(ngModel)]="item.batch.RH_pockets" formControlName="RH_pockets" [ngClass]="{'is-invalid': itemForm.get('RH_pockets')?.invalid && (itemForm.get('RH_pockets')?.dirty || itemForm.get('RH_pockets')?.touched)}" type="number" class="form-control" readonly/>
+                            <div *ngIf="itemForm.get('RH_pockets')?.invalid && (itemForm.get('RH_pockets')?.dirty || itemForm.get('RH_pockets')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('RH_pockets')?.errors?.['required']">This field is required.</div>
+                            </div>
+                          </td>
+                          <td>
+                            <input [(ngModel)]="item.batch.total_pockets_milled" formControlName="total_pockets_milled" [ngClass]="{'is-invalid': itemForm.get('total_pockets_milled')?.invalid && (itemForm.get('total_pockets_milled')?.dirty || itemForm.get('total_pockets_milled')?.touched)}" type="number" class="form-control" readonly/>
+                            <div *ngIf="itemForm.get('total_pockets_milled')?.invalid && (itemForm.get('total_pockets_milled')?.dirty || itemForm.get('total_pockets_milled')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('total_pockets_milled')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                         </tr>
                         <tr>
                           <th scope="row">Class</th>
                           <td>
-                            <input formControlName="AA_class" [ngClass]="{'is-invalid': itemForm.get('AA_class')?.invalid && (itemForm.get('AA_class')?.dirty || itemForm.get('AA_class')?.touched)}" type="text" class="form-control"/>
+                            <input [(ngModel)]="item.batch.AA_class" formControlName="AA_class" [ngClass]="{'is-invalid': itemForm.get('AA_class')?.invalid && (itemForm.get('AA_class')?.dirty || itemForm.get('AA_class')?.touched)}" type="text" class="form-control"/>
                             <div *ngIf="itemForm.get('AA_class')?.invalid && (itemForm.get('AA_class')?.dirty || itemForm.get('AA_class')?.touched)" class="invalid-feedback" role="alert">
                               <div *ngIf="itemForm.get('AA_class')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input formControlName="AB_class" [ngClass]="{'is-invalid': itemForm.get('AB_class')?.invalid && (itemForm.get('AB_class')?.dirty || itemForm.get('AB_class')?.touched)}" type="text" class="form-control"/>
+                            <input [(ngModel)]="item.batch.AB_class" formControlName="AB_class" [ngClass]="{'is-invalid': itemForm.get('AB_class')?.invalid && (itemForm.get('AB_class')?.dirty || itemForm.get('AB_class')?.touched)}" type="text" class="form-control"/>
                             <div *ngIf="itemForm.get('AB_class')?.invalid && (itemForm.get('AB_class')?.dirty || itemForm.get('AB_class')?.touched)" class="invalid-feedback" role="alert">
                               <div *ngIf="itemForm.get('AB_class')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input formControlName="MH_class" [ngClass]="{'is-invalid': itemForm.get('MH_class')?.invalid && (itemForm.get('MH_class')?.dirty || itemForm.get('MH_class')?.touched)}" type="text" class="form-control"/>
+                            <input [(ngModel)]="item.batch.PB_class" formControlName="PB_class" [ngClass]="{'is-invalid': itemForm.get('PB_class')?.invalid && (itemForm.get('PB_class')?.dirty || itemForm.get('PB_class')?.touched)}" type="text" class="form-control"/>
+                            <div *ngIf="itemForm.get('PB_class')?.invalid && (itemForm.get('PB_class')?.dirty || itemForm.get('PB_class')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('PB_class')?.errors?.['required']">This field is required.</div>
+                            </div>
+                          </td>
+                          <td>
+                            <input [(ngModel)]="item.batch.MH_class" formControlName="MH_class" [ngClass]="{'is-invalid': itemForm.get('MH_class')?.invalid && (itemForm.get('MH_class')?.dirty || itemForm.get('MH_class')?.touched)}" type="text" class="form-control"/>
                             <div *ngIf="itemForm.get('MH_class')?.invalid && (itemForm.get('MH_class')?.dirty || itemForm.get('MH_class')?.touched)" class="invalid-feedback" role="alert">
                               <div *ngIf="itemForm.get('MH_class')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input formControlName="MH_class" [ngClass]="{'is-invalid': itemForm.get('MH_class')?.invalid && (itemForm.get('MH_class')?.dirty || itemForm.get('MH_class')?.touched)}" type="text" class="form-control"/>
-                            <div *ngIf="itemForm.get('MH_class')?.invalid && (itemForm.get('MH_class')?.dirty || itemForm.get('MH_class')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('MH_class')?.errors?.['required']">This field is required.</div>
-                            </div>
-                          </td>
-                          <td>
-                            <input formControlName="ML_class" [ngClass]="{'is-invalid': itemForm.get('ML_class')?.invalid && (itemForm.get('ML_class')?.dirty || itemForm.get('ML_class')?.touched)}" type="text" class="form-control"/>
+                            <input [(ngModel)]="item.batch.ML_class" formControlName="ML_class" [ngClass]="{'is-invalid': itemForm.get('ML_class')?.invalid && (itemForm.get('ML_class')?.dirty || itemForm.get('ML_class')?.touched)}" type="text" class="form-control"/>
                             <div *ngIf="itemForm.get('ML_class')?.invalid && (itemForm.get('ML_class')?.dirty || itemForm.get('ML_class')?.touched)" class="invalid-feedback" role="alert">
                               <div *ngIf="itemForm.get('ML_class')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input formControlName="NH_class" [ngClass]="{'is-invalid': itemForm.get('NH_class')?.invalid && (itemForm.get('NH_class')?.dirty || itemForm.get('NH_class')?.touched)}" type="text" class="form-control"/>
+                            <input [(ngModel)]="item.batch.NH_class" formControlName="NH_class" [ngClass]="{'is-invalid': itemForm.get('NH_class')?.invalid && (itemForm.get('NH_class')?.dirty || itemForm.get('NH_class')?.touched)}" type="text" class="form-control"/>
                             <div *ngIf="itemForm.get('NH_class')?.invalid && (itemForm.get('NH_class')?.dirty || itemForm.get('NH_class')?.touched)" class="invalid-feedback" role="alert">
                               <div *ngIf="itemForm.get('NH_class')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input formControlName="NL_class" [ngClass]="{'is-invalid': itemForm.get('NL_class')?.invalid && (itemForm.get('NL_class')?.dirty || itemForm.get('NL_class')?.touched)}" type="text" class="form-control"/>
+                            <input [(ngModel)]="item.batch.NL_class" formControlName="NL_class" [ngClass]="{'is-invalid': itemForm.get('NL_class')?.invalid && (itemForm.get('NL_class')?.dirty || itemForm.get('NL_class')?.touched)}" type="text" class="form-control"/>
                             <div *ngIf="itemForm.get('NL_class')?.invalid && (itemForm.get('NL_class')?.dirty || itemForm.get('NL_class')?.touched)" class="invalid-feedback" role="alert">
                               <div *ngIf="itemForm.get('NL_class')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input formControlName="RH_class" [ngClass]="{'is-invalid': itemForm.get('RH_class')?.invalid && (itemForm.get('RH_class')?.dirty || itemForm.get('RH_class')?.touched)}" type="text" class="form-control"/>
+                            <input [(ngModel)]="item.batch.RH_class" formControlName="RH_class" [ngClass]="{'is-invalid': itemForm.get('RH_class')?.invalid && (itemForm.get('RH_class')?.dirty || itemForm.get('RH_class')?.touched)}" type="text" class="form-control"/>
                             <div *ngIf="itemForm.get('RH_class')?.invalid && (itemForm.get('RH_class')?.dirty || itemForm.get('RH_class')?.touched)" class="invalid-feedback" role="alert">
                               <div *ngIf="itemForm.get('RH_class')?.errors?.['required']">This field is required.</div>
                             </div>
@@ -405,7 +346,7 @@
               <div class="col-md-12">
                 <div class="form-group mb-3">
                   <label for="milled_at" class="col-form-label required">Milled At:</label>
-                  <input formControlName="milled_at" [ngClass]="{'is-invalid': itemForm.get('milled_at').invalid && (itemForm.get('milled_at').dirty || itemForm.get('milled_at').touched)}" type="datetime-local" class="form-control"/>
+                  <input [(ngModel)]="item.batch.milled_at" formControlName="milled_at" [ngClass]="{'is-invalid': itemForm.get('milled_at').invalid && (itemForm.get('milled_at').dirty || itemForm.get('milled_at').touched)}" type="datetime-local" class="form-control"/>
                   <div *ngIf="itemForm.get('milled_at').invalid && (itemForm.get('milled_at').dirty || itemForm.get('milled_at').touched)" class="invalid-feedback" role="alert">
                     <div *ngIf="itemForm.get('milled_at').errors?.['required']">This field is required.</div>
                   </div>
@@ -413,7 +354,6 @@
               </div>
 
             </div>
-          </fieldset>
           <div class="mt-3 text-end">
             <button routerLink="/coffee-operations" type="button" class="btn btn-light">Cancel</button>
             <button [disabled]="itemForm.invalid" type="submit" class="btn btn-warning">Submit</button>

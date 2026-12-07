@@ -79,7 +79,7 @@
                     </div>
                   </div>
                   <!-- Milling -->
-                  <div *ngIf="itemForm.get('stage_id')?.value==4" class="row">
+                  <div *ngIf="itemForm.get('stage_id')?.value==3" class="row">
                     <div class="col-md-12">
                       <div class="form-group mb-3">
                         <label for="miller_id" class="col-form-label required">Miller:</label>
@@ -93,9 +93,8 @@
                       </div>
                     </div>
                   </div>
-
                   <!-- Warehouse -->
-                  <div *ngIf="itemForm.get('stage_id')?.value==6" class="row">
+                  <div *ngIf="itemForm.get('stage_id')?.value==4" class="row">
                     <div class="col-md-6">
                       <div class="form-group mb-3">
                         <label for="warehouse_id" class="col-form-label required">Warehouse:</label>
@@ -109,15 +108,6 @@
                       </div>
                     </div>
                     <div class="col-md-6">
-                      <div class="form-group mb-3">
-                        <label for="booking_slip_number" class="col-form-label required">Booking Slip Number:</label>
-                        <input formControlName="booking_slip_number" [ngClass]="{'is-invalid': itemForm.get('booking_slip_number').invalid && (itemForm.get('booking_slip_number').dirty || itemForm.get('booking_slip_number').touched)}" type="text" class="form-control"/>
-                        <div *ngIf="itemForm.get('booking_slip_number').invalid && (itemForm.get('booking_slip_number').dirty || itemForm.get('booking_slip_number').touched)" class="invalid-feedback" role="alert">
-                          <div *ngIf="itemForm.get('booking_slip_number').errors?.['required']">This field is required.</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-12">
                       <div class="form-group mb-3">
                         <label for="movement_permit_id" class="col-form-label required">Movement Permit:</label>
                         <select formControlName="movement_permit_id" [ngClass]="{'is-invalid': itemForm.get('movement_permit_id')?.invalid && (itemForm.get('movement_permit_id')?.dirty || itemForm.get('movement_permit_id')?.touched)}" type="text" class="form-control">

@@ -29,18 +29,25 @@
             <div class="col-md-6">
               <div class="mb-3">
                 <label for="investor_id">Stage:</label>
-                <div *ngIf="item.stage" class="text-muted">{{ item.stage?.alias }}</div>
+                <div *ngIf="item.stage" class="text-muted">{{ item.stage?.name }}</div>
               </div>
             </div>
             <div class="col-md-12">
-              <section class="mb-3">
-                <div *ngIf="item.stage_id==2">
-                  <app-processing/>
-                </div>
-                <div *ngIf="item.stage_id==4">
-                  <app-milling/>
-                </div>
-              </section>
+              <fieldset class="border p-4 mb-3">
+                <legend class="float-none w-auto"><h6 class="text-bold1">{{ item.stage?.name }} Details</h6></legend>
+                  <div *ngIf="item.stage_id==2">
+                    <app-processing/>
+                  </div>
+                  <div *ngIf="item.stage_id==3">
+                    <app-milling/>
+                  </div>
+                  <div *ngIf="item.stage_id==4">
+                    <app-warehousing/>
+                  </div>
+                  <div *ngIf="item.stage_id==5">
+                    <app-dispatching/>
+                  </div>
+              </fieldset>
             </div>
           </div>
         </div>

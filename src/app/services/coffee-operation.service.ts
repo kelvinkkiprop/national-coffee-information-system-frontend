@@ -75,6 +75,14 @@ constructor(
     const url = `${environment.base_url}/milling-coffee-operations/${id}`;
     return this.http.post<CoffeeOperation[]>(url, item, this.mAppContextService.getHttpOptions());
   }
+  warehousingItem(item:any, id:any){
+    const url = `${environment.base_url}/warehousing-coffee-operations/${id}`;
+    return this.http.post<CoffeeOperation[]>(url, item, this.mAppContextService.getHttpOptions());
+  }
+  dispatchingItem(item:any, id:any){
+    const url = `${environment.base_url}/dispatching-coffee-operations/${id}`;
+    return this.http.post<CoffeeOperation[]>(url, item, this.mAppContextService.getHttpOptions());
+  }
 
   traceItem(item:any){
     const url = `${environment.base_url}/trace-coffee-operations`;

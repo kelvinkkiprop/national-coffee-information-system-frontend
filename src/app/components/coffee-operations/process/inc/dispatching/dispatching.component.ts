@@ -1,0 +1,105 @@
+import { Component, signal } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ToastrService } from '@iqx-limited/ngx-toastr';
+import { CoffeeOperationService } from '../../../../../services/coffee-operation.service';
+import { FormBuilder, Validators } from '@angular/forms';
+
+
+@Component({
+  selector: 'app-dispatching',
+  // imports: [],
+  standalone: false,
+  templateUrl: './dispatching.component.html',
+  styleUrl: './dispatching.component.scss',
+})
+export class DispatchingComponent {
+
+  // variables
+  itemForm:any
+  mProgress = signal(false)
+
+  item:any ={}
+  id:any
+
+  mTradingMethods:any
+
+  constructor(
+    private mCoffeeOperationService: CoffeeOperationService,
+    private mToastrService: ToastrService,
+    private router: Router,
+    private fb: FormBuilder,
+    private route: ActivatedRoute,
+  ) {
+    // validation
+    this.itemForm = this.fb.group({
+      // Warehouse
+      trading_method_id:['', Validators.required],
+      dispatched_at:['', Validators.required],
+    });
+  }
+
+  ngOnInit(): void {
+    // Call
+    this.getItem()
+    this.loadUnpaginatedItems()
+  }
+
+  // getItem
+  getItem(): void{
+    this.id = this.route.snapshot.paramMap.get('id')
+    this.mProgress.set(true);
+    this.mCoffeeOperationService.getOneItem(this.id).subscribe({
+      next: (response) => {
+        if(response){
+          this.item = response as any;
+          this.mProgress.set(false);
+        }
+      },
+      error: (error) => {
+        if(error.error.message){
+          this.mToastrService.warning(error.error.message)
+        }
+        this.mProgress.set(false);
+      }
+    });
+  }
+
+  // onSubmit
+  onSubmit(formValues: any){
+    this.mProgress.set(true)
+    this.mCoffeeOperationService.dispatchingItem(formValues, this.id).subscribe({
+      next: (response) => {
+        if(response){
+          this.mToastrService.success((response as any).message)
+          this.router.navigateByUrl('/coffee-operations')
+          this.mProgress.set(false)
+        }
+      },
+      error: (error) => {
+        if(error.error.message){
+          this.mToastrService.warning(error.error.message)
+        }
+        this.mProgress.set(false)
+      }
+    });
+  }
+
+  // loadUnpaginatedItems
+  loadUnpaginatedItems(){
+    this.mProgress.set(true);
+    this.mCoffeeOperationService.unpaginatedItems().subscribe({
+      next: (response) => {
+        if(response){
+          this.mTradingMethods = (response as any).data.coffee_trading_methods
+          this.mProgress.set(false)
+        }
+      },
+      error: (error) => {
+        this.mToastrService.warning(error.error.message)
+        this.mProgress.set(false)
+      }
+    });
+  }
+
+}
+

@@ -36,10 +36,11 @@
               <tr>
                 <th scope="col">#</th>
                 <th scope="col">Traceability Mark</th>
+                <th scope="col">Stage</th>
                 <th scope="col">Dealer</th>
                 <th scope="col">Batch No.</th>
                 <th scope="col">Form</th>
-                <th scope="col">Stage</th>
+                <th scope="col">Status</th>
                 <th scope="col">Created</th>
                 <th scope="col">Action</th>
               </tr>
@@ -48,10 +49,11 @@
               <tr *ngFor="let item of mTransactions; index as i">
                 <td>{{ this.mPageFrom+i }}.</td>
                 <td><a routerLink="/coffee-operations/show/{{item.id}}" class="small fw-bold">{{ item.traceability_mark }}</a></td>
+                <td><span class="chip chip-sm" [ngClass]="{'chip-dark':item.stage_id==1,'chip-warning':item.stage_id==2, 'chip-info':item.stage_id==3, 'chip-secondary':item.stage_id==4, 'chip-success':item.stage_id==5}">{{ item.stage?.name }}</span></td>
                 <td>{{ item.user?.name }}</td>
                 <td>{{ item.transaction_number }}</td>
                 <td>{{ item.coffee_form?.name }}</td>
-                <td><span routerLink="/coffee-operations/process/{{item.id}}" class=" badge rounded-pill" [ngClass]="{'bg-primary':item.stage_id==1,'bg-secondary':item.stage_id==2, 'bg-success':item.stage_id==3, 'bg-danger':item.stage_id==4, 'bg-warning':item.stage_id==5, 'bg-info':item.stage_id==6, 'bg-light':item.stage_id==7, 'bg-dark':item.stage_id==8}">{{ item.stage?.alias }}</span></td>
+                <td><span routerLink="/coffee-operations/process/{{item.id}}" class="badge rounded-pill" [ngClass]="{'bg-warning':item.batch?.status_id==1,'bg-success':item.batch?.status_id==2}">{{ item.batch?.status?.name }}</span></td>
                 <td>{{ item.created_at|date }}</td>
                 <td>
                   <div class="text-nowrap">

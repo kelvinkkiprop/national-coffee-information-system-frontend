@@ -104,6 +104,7 @@ export class ProcessingComponent {
       next: (response) => {
         if(response){
           this.mProcessingMethods = (response as any).data.processing_methods
+          this.mProcessingTypes = (response as any).data.processing_types
           this.mProgress.set(false)
         }
       },

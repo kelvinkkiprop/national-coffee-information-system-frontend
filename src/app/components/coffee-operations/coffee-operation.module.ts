@@ -12,6 +12,8 @@ import { CoffeeOperationRoutingModule } from './coffee-operation-routing.module'
 import { ProcessComponent } from './process/process.component';
 import { MillingComponent } from './process/inc/milling/milling.component';
 import { ProcessingComponent } from './process/inc/processing/processing.component';
+import { WarehousingComponent } from './process/inc/warehousing/warehousing.component';
+import { DispatchingComponent } from './process/inc/dispatching/dispatching.component';
 
 
 
@@ -25,6 +27,8 @@ import { ProcessingComponent } from './process/inc/processing/processing.compone
     ProcessComponent,
     MillingComponent,
     ProcessingComponent,
+    WarehousingComponent,
+    DispatchingComponent,
   ],
   imports: [
     CommonModule,
