@@ -67,8 +67,12 @@ constructor(
     return this.http.get<CoffeeOperation[]>(url, this.mAppContextService.getHttpOptions());
   }
 
-  processItem(item:any, id:any){
+  processingItem(item:any, id:any){
     const url = `${environment.base_url}/processing-coffee-operations/${id}`;
+    return this.http.post<CoffeeOperation[]>(url, item, this.mAppContextService.getHttpOptions());
+  }
+  millingItem(item:any, id:any){
+    const url = `${environment.base_url}/milling-coffee-operations/${id}`;
     return this.http.post<CoffeeOperation[]>(url, item, this.mAppContextService.getHttpOptions());
   }
 

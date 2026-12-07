@@ -80,7 +80,7 @@ export class ProcessingComponent {
   // onSubmit
   onSubmit(formValues: any){
     this.mProgress.set(true)
-    this.mCoffeeOperationService.processItem(formValues, this.id).subscribe({
+    this.mCoffeeOperationService.processingItem(formValues, this.id).subscribe({
       next: (response) => {
         if(response){
           this.mToastrService.success((response as any).message)
