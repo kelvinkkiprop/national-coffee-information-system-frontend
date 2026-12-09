@@ -10,6 +10,7 @@ import { EditComponent } from './edit/edit.component';
 import { ShowComponent } from './show/show.component';
 import { CoffeeOperationRoutingModule } from './coffee-operation-routing.module';
 import { ProcessComponent } from './process/process.component';
+import { AggregationComponent } from './process/inc/aggregation/aggregation.component';
 import { MillingComponent } from './process/inc/milling/milling.component';
 import { ProcessingComponent } from './process/inc/processing/processing.component';
 import { WarehousingComponent } from './process/inc/warehousing/warehousing.component';
@@ -24,6 +25,7 @@ import { DispatchingComponent } from './process/inc/dispatching/dispatching.comp
     EditComponent,
     ShowComponent,
     // Add
+    AggregationComponent,
     ProcessComponent,
     MillingComponent,
     ProcessingComponent,

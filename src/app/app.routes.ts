@@ -70,8 +70,8 @@ export const routes: Routes = [
         canActivate: [WithProfileGuard],
       },
       {
-        path: 'permits',
-        loadChildren: () => import('./components/permits/permit.module').then((m) => m.PermitModule),
+        path: 'movement-permits',
+        loadChildren: () => import('./components/movement-permits/permit.module').then((m) => m.PermitModule),
         canActivate: [WithProfileGuard],
       },
       {

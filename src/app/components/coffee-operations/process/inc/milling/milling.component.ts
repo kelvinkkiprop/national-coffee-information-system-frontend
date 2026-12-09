@@ -22,8 +22,15 @@ export class MillingComponent {
   item:any ={}
   id:any
 
-  mMillingTypes:any
+  mCoffeeMillers:any
+  mCoffeeMillingTypes:any
+  mCoffeeMillingClasses:any
   mTotals:any
+
+  mBatches:any
+  mSelectedBatches:any[] = []
+
+  bulk_milling_consent_file:any
 
   constructor(
     private mCoffeeOperationService: CoffeeOperationService,
@@ -35,9 +42,13 @@ export class MillingComponent {
     // validation
     this.itemForm = this.fb.group({
       // Milling
+      miller_id:['', Validators.required],
       milling_type_id:['', Validators.required],
       outturn_number:['', Validators.required],
+      batches: [[]],
       bulk_outturn_number:['', Validators.nullValidator],
+      bulk_milling_consent:['', Validators.nullValidator],
+
       // Totals
       AA_total_weight:['', Validators.required],
       AB_total_weight:['', Validators.required],
@@ -58,7 +69,7 @@ export class MillingComponent {
       NL_bags:['', Validators.required],
       RH_bags:['', Validators.required],
       total_bags_milled:['', Validators.required],
-      // pockets
+      // Pockets
       AA_pockets:['', Validators.required],
       AB_pockets:['', Validators.required],
       PB_pockets:['', Validators.required],
@@ -79,14 +90,14 @@ export class MillingComponent {
       RH_percentage_of_total:['', Validators.required],
       total_percentage_of_total_milled:['', Validators.required],
       // PercentageOfTotals
-      AA_class:['', Validators.required],
-      AB_class:['', Validators.required],
-      PB_class:['', Validators.required],
-      MH_class:['', Validators.required],
-      ML_class:['', Validators.required],
-      NH_class:['', Validators.required],
-      NL_class:['', Validators.required],
-      RH_class:['', Validators.required],
+      AA_class_id:['', Validators.required],
+      AB_class_id:['', Validators.required],
+      PB_class_id:['', Validators.required],
+      MH_class_id:['', Validators.required],
+      ML_class_id:['', Validators.required],
+      NH_class_id:['', Validators.required],
+      NL_class_id:['', Validators.required],
+      RH_class_id:['', Validators.required],
       // Others
       milled_at:['', Validators.required],
     });
@@ -120,8 +131,75 @@ export class MillingComponent {
 
   // onSubmit
   onSubmit(formValues: any){
+    let formData:any = new FormData()
+    formData.append('milling_type_id', formValues.milling_type_id)
+    formData.append('miller_id', formValues.miller_id)
+    formData.append('outturn_number', formValues.outturn_number)
+    formData.append('milled_at', formValues.milled_at)
+    // formData.append('batches', this.mSelectedBatches)
+    formData.append('batches', JSON.stringify(this.mSelectedBatches))
+    formData.append('bulk_outturn_number', formValues.bulk_outturn_number)
+    // formData.append('bulk_milling_consent', this.bulk_milling_consent_file, this.bulk_milling_consent_file.name)
+    if(this.bulk_milling_consent_file) {
+      formData.append('bulk_milling_consent', this.bulk_milling_consent_file)
+    }else {
+      formData.append('bulk_milling_consent', '')
+    }
+    // Weights
+    formData.append('AA_total_weight', formValues.AA_total_weight)
+    formData.append('AB_total_weight', formValues.AB_total_weight)
+    formData.append('PB_total_weight', formValues.PB_total_weight)
+    formData.append('MH_total_weight', formValues.MH_total_weight)
+    formData.append('ML_total_weight', formValues.ML_total_weight)
+    formData.append('NH_total_weight', formValues.NH_total_weight)
+    formData.append('NL_total_weight', formValues.NL_total_weight)
+    formData.append('RH_total_weight', formValues.RH_total_weight)
+    formData.append('total_weight_milled', formValues.total_weight_milled)
+    // Bags
+    formData.append('AA_bags', formValues.AA_bags)
+    formData.append('AB_bags', formValues.AB_bags)
+    formData.append('PB_bags', formValues.PB_bags)
+    formData.append('MH_bags', formValues.MH_bags)
+    formData.append('ML_bags', formValues.ML_bags)
+    formData.append('NH_bags', formValues.NH_bags)
+    formData.append('NL_bags', formValues.NL_bags)
+    formData.append('RH_bags', formValues.RH_bags)
+    formData.append('total_bags_milled', formValues.total_bags_milled)
+    // Pockets
+    formData.append('AA_pockets', formValues.AA_pockets)
+    formData.append('AB_pockets', formValues.AB_pockets)
+    formData.append('PB_pockets', formValues.PB_pockets)
+    formData.append('MH_pockets', formValues.MH_pockets)
+    formData.append('ML_pockets', formValues.ML_pockets)
+    formData.append('NH_pockets', formValues.NH_pockets)
+    formData.append('NL_pockets', formValues.NL_pockets)
+    formData.append('RH_pockets', formValues.RH_pockets)
+    formData.append('total_pockets_milled', formValues.total_pockets_milled)
+     // PercentageOfTotals
+    formData.append('AA_percentage_of_total', formValues.AA_percentage_of_total)
+    formData.append('AB_percentage_of_total', formValues.AB_percentage_of_total)
+    formData.append('PB_percentage_of_total', formValues.PB_percentage_of_total)
+    formData.append('MH_percentage_of_total', formValues.MH_percentage_of_total)
+    formData.append('ML_percentage_of_total', formValues.ML_percentage_of_total)
+    formData.append('NH_percentage_of_total', formValues.NH_percentage_of_total)
+    formData.append('NL_percentage_of_total', formValues.NL_percentage_of_total)
+    formData.append('RH_percentage_of_total', formValues.RH_percentage_of_total)
+    formData.append('total_percentage_of_total_milled', formValues.total_percentage_of_total_milled)
+    // PercentageOfTotals
+    formData.append('AA_class_id', formValues.AA_class_id)
+    formData.append('AB_class_id', formValues.AB_class_id)
+    formData.append('PB_class_id', formValues.PB_class_id)
+    formData.append('MH_class_id', formValues.MH_class_id)
+    formData.append('ML_class_id', formValues.ML_class_id)
+    formData.append('NH_class_id', formValues.NH_class_id)
+    formData.append('NL_class_id', formValues.NL_class_id)
+    formData.append('RH_class_id', formValues.RH_class_id)
+    // Others
+    // formData.append('batches', this.mSelectedBatches)
+    formData.append('_method', 'POST')
+
     this.mProgress.set(true)
-    this.mCoffeeOperationService.millingItem(formValues, this.id).subscribe({
+    this.mCoffeeOperationService.millingItem(formData, this.id).subscribe({
       next: (response) => {
         if(response){
           this.mToastrService.success((response as any).message)
@@ -144,7 +222,9 @@ export class MillingComponent {
     this.mCoffeeOperationService.unpaginatedItems().subscribe({
       next: (response) => {
         if(response){
-          this.mMillingTypes = (response as any).data.milling_types
+          this.mCoffeeMillers = (response as any).data.coffee_millers
+          this.mCoffeeMillingTypes = (response as any).data.coffee_milling_types
+          this.mCoffeeMillingClasses = (response as any).data.coffee_milling_classes
           this.mProgress.set(false)
         }
       },
@@ -155,16 +235,29 @@ export class MillingComponent {
     });
   }
 
-  // onMillingTypeChange
-  onMillingTypeChange($event: any){
-    let id = $event.value
+  // onMillerAndMillingTypeChange
+  onMillerAndMillingTypeChange(millingTypeId:any,millerId:any){
+    if(millingTypeId==1){
+      return;
+    }
+    const item: any = {
+      id: this.item.id,
+      miller_id: millerId,
+      // milling_type_id: millingTypeId
+    }
+
+    console.log(item)
+
     this.mProgress.set(true)
-    this.mCoffeeOperationService.filterProcessingMethodTypes(id).subscribe({
+    this.mCoffeeOperationService.filterBulkingMillingBatches(item).subscribe({
       next: (response) => {
-        if(response){
-          // this.mProcessingTypes = (response as any)
-          this.mProgress.set(false)
+        if((response as any).status=="failed"){
+          this.mToastrService.warning((response as any).message)
+          this.mBatches = []
+        }else{
+          this.mBatches = (response as any)
         }
+          this.mProgress.set(false)
       },
       error: (error) => {
         if(error.error.message){
@@ -173,6 +266,37 @@ export class MillingComponent {
         this.mProgress.set(false)
       }
     });
+  }
+
+  // onBatchChange
+  onBatchChange(item: any, event: Event): void {
+    const checked = (event.target as HTMLInputElement).checked;
+    if(checked) {
+      if(!this.mSelectedBatches.some(batch => batch.id === item.id)) {
+        this.mSelectedBatches.push(item);
+      }
+    }else{
+      this.mSelectedBatches = this.mSelectedBatches.filter(
+        batch => batch.id !== item.id
+      );
+    }
+    // Sum selected weights
+    const mTotalWeight = this.mSelectedBatches.reduce(
+      (total, batch) => total + Number(batch.input_weight || 0), 0
+    );
+    this.itemForm.patchValue({
+      input_weight: mTotalWeight,
+      coffee_form_id: this.mSelectedBatches[0].coffee_form?.id ?? null
+    });
+    // console.log(this.mSelectedBatches);
+  }
+
+  // onMillingConsentChange
+  onMillingConsentChange(event:any) {
+    if (event.target.value) {
+      const file = event.target.files[0]
+      this.bulk_milling_consent_file = file
+    }
   }
 
   // onGradeTotalWeightsChange

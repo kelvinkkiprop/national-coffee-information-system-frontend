@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ToastrService } from '@iqx-limited/ngx-toastr';
 import { AppContextService } from '../../../core/app-context.service';
-import { PermitService } from 'src/app/services/permit.service';
+import { MovementPermitService } from '../../../services/movement-permit.service';
 
 @Component({
   selector: 'app-process',
@@ -20,7 +20,7 @@ export class ProcessComponent {
   id:any
 
   constructor(
-    private mPermitService: PermitService,
+    private mMovementPermitService: MovementPermitService,
     private mToastrService: ToastrService,
     public mAppContextService: AppContextService,
     private route: ActivatedRoute,
@@ -35,7 +35,7 @@ export class ProcessComponent {
   getItem(): void{
     this.id = this.route.snapshot.paramMap.get('id')
     this.mProgress.set(true);
-    this.mPermitService.getOneItem(this.id).subscribe({
+    this.mMovementPermitService.getOneItem(this.id).subscribe({
       next: (response) => {
         if(response){
           this.item = response as any

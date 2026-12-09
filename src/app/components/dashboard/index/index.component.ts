@@ -17,15 +17,15 @@ export class IndexComponent {
   // variables
   mUsers:any
   mLicenses:any
-  mPermits:any
+  mMovementPermits:any
   mRevenues:any
   mRecentUsers?:any[] = []
 
   myLicenses:any
-  myPermits:any
+  myMovementPermits:any
   myPayments:any
   myExams:any
-  myRecentPermits?:any[] = []
+  myRecentMovementPermits?:any[] = []
 
   mCurrentUser:any
   mProgress = signal(false)
@@ -53,15 +53,15 @@ export class IndexComponent {
         if(response){
           this.mUsers = (response as any).data.users
           this.mLicenses = (response as any).data.licenses
-          this.mPermits = (response as any).data.permits
+          this.mMovementPermits = (response as any).data.movement_permits
           this.mRevenues = (response as any).data.revenues
           this.mRecentUsers = (response as any).data.recent_users
 
           this.myLicenses = (response as any).data.my_licenses
-          this.myPermits = (response as any).data.my_permits
+          this.myMovementPermits = (response as any).data.my_movement_permits
           this.myPayments = (response as any).data.my_payments
           this.myExams = (response as any).data.my_exams
-          this.myRecentPermits = (response as any).data.my_recent_permits
+          this.myRecentMovementPermits = (response as any).data.my_recent_movement_permits
         }
         this.mProgress.set(false);
       },

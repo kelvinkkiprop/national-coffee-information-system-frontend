@@ -8,15 +8,27 @@
 
         <form [formGroup]="itemForm" (ngSubmit)="onSubmit(itemForm.value)">
             <div class="row">
-              <div class="col-md-12">
+              <div class="col-md-6">
                 <div class="form-group mb-3">
                   <label for="milling_type_id" class="col-form-label required">Milling Type:</label>
-                  <select [(ngModel)]="item.batch.milling_type_id" (change)="onMillingTypeChange($event.target)" formControlName="milling_type_id" [ngClass]="{'is-invalid': itemForm.get('milling_type_id')?.invalid && (itemForm.get('milling_type_id')?.dirty || itemForm.get('milling_type_id')?.touched)}" type="text" class="form-control">
+                  <select [(ngModel)]="item.batch.milling_type_id" (change)="onMillerAndMillingTypeChange(itemForm.get('milling_type_id')?.value,itemForm.get('miller_id')?.value)" formControlName="milling_type_id" [ngClass]="{'is-invalid': itemForm.get('milling_type_id')?.invalid && (itemForm.get('milling_type_id')?.dirty || itemForm.get('milling_type_id')?.touched)}" type="text" class="form-control">
                     <option value="" disabled="true" selected="true">--- Select type ---</option>
-                    <option *ngFor="let item of mMillingTypes" value="{{item.id}}">{{item.name}}</option>
+                    <option *ngFor="let item of mCoffeeMillingTypes" value="{{item.id}}">{{item.name}}</option>
                   </select>
                   <div *ngIf="itemForm.get('milling_type_id')?.invalid && (itemForm.get('milling_type_id')?.dirty || itemForm.get('milling_type_id')?.touched)" class="invalid-feedback" role="alert">
                     <div *ngIf="itemForm.get('milling_type_id')?.errors?.['required']">This field is required.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group mb-3">
+                  <label for="miller_id" class="col-form-label required">Registered Miller:</label>
+                  <select [(ngModel)]="item.batch.miller_id" (change)="onMillerAndMillingTypeChange(itemForm.get('milling_type_id')?.value,itemForm.get('miller_id')?.value)" formControlName="miller_id" [ngClass]="{'is-invalid': itemForm.get('miller_id')?.invalid && (itemForm.get('miller_id')?.dirty || itemForm.get('miller_id')?.touched)}" type="text" class="form-control">
+                    <option value="" disabled="true" selected="true">--- Select miller ---</option>
+                    <option *ngFor="let item of mCoffeeMillers" value="{{item.id}}">{{item.name}}</option>
+                  </select>
+                  <div *ngIf="itemForm.get('miller_id')?.invalid && (itemForm.get('miller_id')?.dirty || itemForm.get('miller_id')?.touched)" class="invalid-feedback" role="alert">
+                    <div *ngIf="itemForm.get('miller_id')?.errors?.['required']">This field is required.</div>
                   </div>
                 </div>
               </div>
@@ -29,12 +41,34 @@
                   </div>
                 </div>
               </div>
-              <div *ngIf="itemForm.get('milling_type_id')?.value==2" class="col-md-12">
-                <div class="form-group mb-3">
-                  <label for="bulk_outturn_number" class="col-form-label required">Bulk Outurn Number:</label>
-                  <input [(ngModel)]="item.batch.bulk_outturn_number" formControlName="bulk_outturn_number" [ngClass]="{'is-invalid': itemForm.get('bulk_outturn_number').invalid && (itemForm.get('bulk_outturn_number').dirty || itemForm.get('bulk_outturn_number').touched)}" type="text" class="form-control"/>
-                  <div *ngIf="itemForm.get('bulk_outturn_number').invalid && (itemForm.get('bulk_outturn_number').dirty || itemForm.get('bulk_outturn_number').touched)" class="invalid-feedback" role="alert">
-                    <div *ngIf="itemForm.get('bulk_outturn_number').errors?.['required']">This field is required.</div>
+              <div *ngIf="itemForm.get('milling_type_id')?.value==2" class="col-md-12 row">
+                <div class="col-md-12">
+                  <div class="form-group mb-3">
+                    <label class="col-form-label required">Bulking Coffee Batches:</label>
+                    <div class="row container">
+                      <div *ngFor="let item of mBatches" class="col-md-4 form-check">
+                        <input class="form-check-input" type="checkbox" [id]="'batch_'+item.id" [checked]="mSelectedBatches.some(batch => batch.id === item.id)" (change)="onBatchChange(item, $event)"/>
+                        <label class="form-check-label" [for]="'batch_'+item.id">{{ item.batch_number }} <span *ngIf="item.user" class="text-muted">({{ item.user?.name }})</span></label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group mb-3">
+                    <label for="bulk_outturn_number" class="col-form-label required">Bulk Outurn Number:</label>
+                    <input [(ngModel)]="item.batch.bulk_outturn_number" formControlName="bulk_outturn_number" [ngClass]="{'is-invalid': itemForm.get('bulk_outturn_number').invalid && (itemForm.get('bulk_outturn_number').dirty || itemForm.get('bulk_outturn_number').touched)}" type="text" class="form-control"/>
+                    <div *ngIf="itemForm.get('bulk_outturn_number').invalid && (itemForm.get('bulk_outturn_number').dirty || itemForm.get('bulk_outturn_number').touched)" class="invalid-feedback" role="alert">
+                      <div *ngIf="itemForm.get('bulk_outturn_number').errors?.['required']">This field is required.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group mb-3">
+                    <label for="bulk_milling_consent" class="col-form-label required">Bulk Milling Consent (Evidence):</label>
+                    <input [(ngModel)]="item.batch.bulk_milling_consent" (change)="onMillingConsentChange($event)" formControlName="bulk_milling_consent" [ngClass]="{'is-invalid': itemForm.get('bulk_milling_consent').invalid && (itemForm.get('bulk_milling_consent').dirty || itemForm.get('bulk_milling_consent').touched)}" type="file" class="form-control"/>
+                    <div *ngIf="itemForm.get('bulk_milling_consent').invalid && (itemForm.get('bulk_milling_consent').dirty || itemForm.get('bulk_milling_consent').touched)" class="invalid-feedback" role="alert">
+                      <div *ngIf="itemForm.get('bulk_milling_consent').errors?.['required']">This field is required.</div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -289,51 +323,75 @@
                         <tr>
                           <th scope="row">Class</th>
                           <td>
-                            <input [(ngModel)]="item.batch.AA_class" formControlName="AA_class" [ngClass]="{'is-invalid': itemForm.get('AA_class')?.invalid && (itemForm.get('AA_class')?.dirty || itemForm.get('AA_class')?.touched)}" type="text" class="form-control"/>
-                            <div *ngIf="itemForm.get('AA_class')?.invalid && (itemForm.get('AA_class')?.dirty || itemForm.get('AA_class')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('AA_class')?.errors?.['required']">This field is required.</div>
+                            <select [(ngModel)]="item.batch.AA_class_id" formControlName="AA_class_id" [ngClass]="{'is-invalid': itemForm.get('AA_class_id')?.invalid && (itemForm.get('AA_class_id')?.dirty || itemForm.get('AA_class_id')?.touched)}" type="text" class="form-control">
+                              <option value="" disabled="true" selected="true">--- Select class ---</option>
+                              <option *ngFor="let item of mCoffeeMillingClasses" value="{{item.id}}">{{item.name}}</option>
+                            </select>
+                            <div *ngIf="itemForm.get('AA_class_id')?.invalid && (itemForm.get('AA_class_id')?.dirty || itemForm.get('AA_class_id')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('AA_class_id')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input [(ngModel)]="item.batch.AB_class" formControlName="AB_class" [ngClass]="{'is-invalid': itemForm.get('AB_class')?.invalid && (itemForm.get('AB_class')?.dirty || itemForm.get('AB_class')?.touched)}" type="text" class="form-control"/>
-                            <div *ngIf="itemForm.get('AB_class')?.invalid && (itemForm.get('AB_class')?.dirty || itemForm.get('AB_class')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('AB_class')?.errors?.['required']">This field is required.</div>
+                            <select [(ngModel)]="item.batch.AB_class_id" formControlName="AB_class_id" [ngClass]="{'is-invalid': itemForm.get('AB_class_id')?.invalid && (itemForm.get('AB_class_id')?.dirty || itemForm.get('AB_class_id')?.touched)}" type="text" class="form-control">
+                              <option value="" disabled="true" selected="true">--- Select class ---</option>
+                              <option *ngFor="let item of mCoffeeMillingClasses" value="{{item.id}}">{{item.name}}</option>
+                            </select>
+                            <div *ngIf="itemForm.get('AB_class_id')?.invalid && (itemForm.get('AB_class_id')?.dirty || itemForm.get('AB_class_id')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('AB_class_id')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input [(ngModel)]="item.batch.PB_class" formControlName="PB_class" [ngClass]="{'is-invalid': itemForm.get('PB_class')?.invalid && (itemForm.get('PB_class')?.dirty || itemForm.get('PB_class')?.touched)}" type="text" class="form-control"/>
-                            <div *ngIf="itemForm.get('PB_class')?.invalid && (itemForm.get('PB_class')?.dirty || itemForm.get('PB_class')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('PB_class')?.errors?.['required']">This field is required.</div>
+                            <select [(ngModel)]="item.batch.PB_class_id" formControlName="PB_class_id" [ngClass]="{'is-invalid': itemForm.get('PB_class_id')?.invalid && (itemForm.get('PB_class_id')?.dirty || itemForm.get('PB_class_id')?.touched)}" type="text" class="form-control">
+                              <option value="" disabled="true" selected="true">--- Select class ---</option>
+                              <option *ngFor="let item of mCoffeeMillingClasses" value="{{item.id}}">{{item.name}}</option>
+                            </select>
+                            <div *ngIf="itemForm.get('PB_class_id')?.invalid && (itemForm.get('PB_class_id')?.dirty || itemForm.get('PB_class_id')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('PB_class_id')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input [(ngModel)]="item.batch.MH_class" formControlName="MH_class" [ngClass]="{'is-invalid': itemForm.get('MH_class')?.invalid && (itemForm.get('MH_class')?.dirty || itemForm.get('MH_class')?.touched)}" type="text" class="form-control"/>
-                            <div *ngIf="itemForm.get('MH_class')?.invalid && (itemForm.get('MH_class')?.dirty || itemForm.get('MH_class')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('MH_class')?.errors?.['required']">This field is required.</div>
+                            <select [(ngModel)]="item.batch.MH_class_id" formControlName="MH_class_id" [ngClass]="{'is-invalid': itemForm.get('MH_class_id')?.invalid && (itemForm.get('MH_class_id')?.dirty || itemForm.get('MH_class_id')?.touched)}" type="text" class="form-control">
+                              <option value="" disabled="true" selected="true">--- Select class ---</option>
+                              <option *ngFor="let item of mCoffeeMillingClasses" value="{{item.id}}">{{item.name}}</option>
+                            </select>
+                            <div *ngIf="itemForm.get('MH_class_id')?.invalid && (itemForm.get('MH_class_id')?.dirty || itemForm.get('MH_class_id')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('MH_class_id')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input [(ngModel)]="item.batch.ML_class" formControlName="ML_class" [ngClass]="{'is-invalid': itemForm.get('ML_class')?.invalid && (itemForm.get('ML_class')?.dirty || itemForm.get('ML_class')?.touched)}" type="text" class="form-control"/>
-                            <div *ngIf="itemForm.get('ML_class')?.invalid && (itemForm.get('ML_class')?.dirty || itemForm.get('ML_class')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('ML_class')?.errors?.['required']">This field is required.</div>
+                            <select [(ngModel)]="item.batch.ML_class_id" formControlName="ML_class_id" [ngClass]="{'is-invalid': itemForm.get('ML_class_id')?.invalid && (itemForm.get('ML_class_id')?.dirty || itemForm.get('ML_class_id')?.touched)}" type="text" class="form-control">
+                              <option value="" disabled="true" selected="true">--- Select class ---</option>
+                              <option *ngFor="let item of mCoffeeMillingClasses" value="{{item.id}}">{{item.name}}</option>
+                            </select>
+                            <div *ngIf="itemForm.get('ML_class_id')?.invalid && (itemForm.get('ML_class_id')?.dirty || itemForm.get('ML_class_id')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('ML_class_id')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input [(ngModel)]="item.batch.NH_class" formControlName="NH_class" [ngClass]="{'is-invalid': itemForm.get('NH_class')?.invalid && (itemForm.get('NH_class')?.dirty || itemForm.get('NH_class')?.touched)}" type="text" class="form-control"/>
-                            <div *ngIf="itemForm.get('NH_class')?.invalid && (itemForm.get('NH_class')?.dirty || itemForm.get('NH_class')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('NH_class')?.errors?.['required']">This field is required.</div>
+                            <select [(ngModel)]="item.batch.NH_class_id" formControlName="NH_class_id" [ngClass]="{'is-invalid': itemForm.get('NH_class_id')?.invalid && (itemForm.get('NH_class_id')?.dirty || itemForm.get('NH_class_id')?.touched)}" type="text" class="form-control">
+                              <option value="" disabled="true" selected="true">--- Select class ---</option>
+                              <option *ngFor="let item of mCoffeeMillingClasses" value="{{item.id}}">{{item.name}}</option>
+                            </select>
+                            <div *ngIf="itemForm.get('NH_class_id')?.invalid && (itemForm.get('NH_class_id')?.dirty || itemForm.get('NH_class_id')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('NH_class_id')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input [(ngModel)]="item.batch.NL_class" formControlName="NL_class" [ngClass]="{'is-invalid': itemForm.get('NL_class')?.invalid && (itemForm.get('NL_class')?.dirty || itemForm.get('NL_class')?.touched)}" type="text" class="form-control"/>
-                            <div *ngIf="itemForm.get('NL_class')?.invalid && (itemForm.get('NL_class')?.dirty || itemForm.get('NL_class')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('NL_class')?.errors?.['required']">This field is required.</div>
+                            <select [(ngModel)]="item.batch.NL_class_id" formControlName="NL_class_id" [ngClass]="{'is-invalid': itemForm.get('NL_class_id')?.invalid && (itemForm.get('NL_class_id')?.dirty || itemForm.get('NL_class_id')?.touched)}" type="text" class="form-control">
+                              <option value="" disabled="true" selected="true">--- Select class ---</option>
+                              <option *ngFor="let item of mCoffeeMillingClasses" value="{{item.id}}">{{item.name}}</option>
+                            </select>
+                            <div *ngIf="itemForm.get('NL_class_id')?.invalid && (itemForm.get('NL_class_id')?.dirty || itemForm.get('NL_class_id')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('NL_class_id')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td>
-                            <input [(ngModel)]="item.batch.RH_class" formControlName="RH_class" [ngClass]="{'is-invalid': itemForm.get('RH_class')?.invalid && (itemForm.get('RH_class')?.dirty || itemForm.get('RH_class')?.touched)}" type="text" class="form-control"/>
-                            <div *ngIf="itemForm.get('RH_class')?.invalid && (itemForm.get('RH_class')?.dirty || itemForm.get('RH_class')?.touched)" class="invalid-feedback" role="alert">
-                              <div *ngIf="itemForm.get('RH_class')?.errors?.['required']">This field is required.</div>
+                            <select [(ngModel)]="item.batch.RH_class_id" formControlName="RH_class_id" [ngClass]="{'is-invalid': itemForm.get('RH_class_id')?.invalid && (itemForm.get('RH_class_id')?.dirty || itemForm.get('RH_class_id')?.touched)}" type="text" class="form-control">
+                              <option value="" disabled="true" selected="true">--- Select class ---</option>
+                              <option *ngFor="let item of mCoffeeMillingClasses" value="{{item.id}}">{{item.name}}</option>
+                            </select>
+                            <div *ngIf="itemForm.get('RH_class_id')?.invalid && (itemForm.get('RH_class_id')?.dirty || itemForm.get('RH_class_id')?.touched)" class="invalid-feedback" role="alert">
+                              <div *ngIf="itemForm.get('RH_class_id')?.errors?.['required']">This field is required.</div>
                             </div>
                           </td>
                           <td></td>

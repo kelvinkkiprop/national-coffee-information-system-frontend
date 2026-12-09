@@ -24,8 +24,14 @@
             </div>
             <div class="col-md-6">
               <div class="form-group mb-3">
-                <label for="type_id">Permit Type:</label>
-                <div *ngIf="item.type" class="text-muted">{{ item.type?.name }}</div>
+                <label for="type_id">Movement Permit Type:</label>
+                <div *ngIf="item.type_id" class="text-muted">{{ item.type?.name }}</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group mb-3">
+                <label for="type_id">County:</label>
+                <div *ngIf="item.county" class="text-muted">{{ item.county?.name }}</div>
               </div>
             </div>
             <div class="col-md-6">
@@ -90,11 +96,19 @@
             </div>
             <div class="col-md-6">
               <div class="form-group mb-3">
-                <label for="warehouse_receipt_number">Warehouse Receipt Number:</label>
-                <div *ngIf="item.warehouse_receipt_number" class="text-muted">{{ item.driver_id_number }}</div>
+                <label for="booking_slip">Booking Slip:</label>
+                <div *ngIf="item.booking_slip" class="text-muted1">
+                  <a href="{{item.booking_slip_url}}" target="_blank" class="btn btn-link btn-sm">File</a>
+                </div>
               </div>
             </div>
             <div class="col-md-6">
+              <div class="form-group mb-3">
+                <label for="booking_slip">Booking Slip Number:</label>
+                <div *ngIf="item.booking_slip_number" class="text-muted">{{item.booking_slip_number}}</div>
+              </div>
+            </div>
+            <div *ngIf="item.type_id!=3" class="col-md-6">
               <div class="form-group mb-3">
                 <label for="payment">Payment:</label>
                 <div *ngIf="item.payment" class="text-muted">
@@ -104,8 +118,8 @@
             </div>
           </div>
           <div class="mt-3 text-end">
-            <button routerLink="/permits" class="btn btn-light">Cancel</button>
-            <button [routerLink]="mAppContextService.hasTypes([1]) ? ['/permits/process', item.id] : null" class="btn btn-warning">Process</button>
+            <button routerLink="/movement-permits" class="btn btn-light">Cancel</button>
+            <button [routerLink]="mAppContextService.hasTypes([1]) ? ['/movement-permits/process', item.id] : null" class="btn btn-warning">Process</button>
           </div>
         </div>
 

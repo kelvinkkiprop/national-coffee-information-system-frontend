@@ -1,0 +1,104 @@
+import { Component, signal } from '@angular/core';
+import { FormBuilder, Validators } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ToastrService } from '@iqx-limited/ngx-toastr';
+import { CoffeeOperationService } from '../../../../../services/coffee-operation.service';
+
+@Component({
+  selector: 'app-aggregation',
+  // imports: [],
+  standalone: false,
+  templateUrl: './aggregation.component.html',
+  styleUrl: './aggregation.component.scss',
+})
+export class AggregationComponent {
+
+  // variables
+  itemForm:any
+  mProgress = signal(false)
+
+  item:any ={}
+  id:any
+
+  mCoffeeHarvestSeasons:any
+
+  constructor(
+    private mCoffeeOperationService: CoffeeOperationService,
+    private mToastrService: ToastrService,
+    private router: Router,
+    private fb: FormBuilder,
+    private route: ActivatedRoute,
+  ) {
+    // validation
+    this.itemForm = this.fb.group({
+      // Aggregation
+      harvest_season_id:['', Validators.required],
+    });
+  }
+
+  ngOnInit(): void {
+    // Call
+    this.getItem()
+    this.loadUnpaginatedItems()
+  }
+
+  // getItem
+  getItem(): void{
+    this.id = this.route.snapshot.paramMap.get('id')
+    this.mProgress.set(true);
+    this.mCoffeeOperationService.getOneItem(this.id).subscribe({
+      next: (response) => {
+        if(response){
+          this.item = response as any;
+          this.mProgress.set(false);
+        }
+      },
+      error: (error) => {
+        if(error.error.message){
+          this.mToastrService.warning(error.error.message)
+        }
+        this.mProgress.set(false);
+      }
+    });
+  }
+
+  // onSubmit
+  onSubmit(formValues: any){
+    this.mProgress.set(true)
+    this.mCoffeeOperationService.aggregationItem(formValues, this.id).subscribe({
+      next: (response) => {
+        if(response){
+          this.mToastrService.success((response as any).message)
+          this.router.navigateByUrl('/coffee-operations')
+          this.mProgress.set(false)
+        }
+      },
+      error: (error) => {
+        if(error.error.message){
+          this.mToastrService.warning(error.error.message)
+        }
+        this.mProgress.set(false)
+      }
+    });
+  }
+
+
+  // loadUnpaginatedItems
+  loadUnpaginatedItems(){
+    this.mProgress.set(true);
+    this.mCoffeeOperationService.unpaginatedItems().subscribe({
+      next: (response) => {
+        if(response){
+          this.mCoffeeHarvestSeasons = (response as any).data.coffee_harvest_seasons
+          this.mProgress.set(false)
+        }
+      },
+      error: (error) => {
+        this.mToastrService.warning(error.error.message)
+        this.mProgress.set(false)
+      }
+    });
+  }
+
+}
+

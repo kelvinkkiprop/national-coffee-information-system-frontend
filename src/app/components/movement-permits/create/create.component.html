@@ -8,22 +8,46 @@
 
         <form [formGroup]="itemForm" (ngSubmit)="onSubmit(itemForm.value)">
           <div class="row">
-            <div class="col-md-6">
+            <div class="col-md-12">
               <div class="form-group mb-3">
-                <label for="type_id" class="col-form-label required">Permit Type:</label>
-                <select [(ngModel)]="item.type_id" formControlName="type_id" [ngClass]="{'is-invalid': itemForm.get('type_id')?.invalid && (itemForm.get('type_id')?.dirty || itemForm.get('type_id')?.touched)}" type="text" class="form-control">
+                <label for="issuing_body_id" class="col-form-label required1">Issuing Body:</label>
+                <select (change)="onIssuingBodyChange($event.target)" formControlName="issuing_body_id" [ngClass]="{'is-invalid': itemForm.get('issuing_body_id')?.invalid && (itemForm.get('issuing_body_id')?.dirty || itemForm.get('issuing_body_id')?.touched)}" type="text" class="form-control">
+                  <option value="" disabled="true" selected="true">--- Select body ---</option>
+                  <option *ngFor="let item of mIssuingBodies" value="{{item.id}}">{{item.name}} ({{item.alias}})</option>
+                </select>
+                <div *ngIf="itemForm.get('issuing_body_id')?.invalid && (itemForm.get('issuing_body_id')?.dirty || itemForm.get('issuing_body_id')?.touched)" class="invalid-feedback" role="alert">
+                  <div *ngIf="itemForm.get('issuing_body_id')?.errors?.['required']">This field is required.</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="form-group mb-3">
+                <label for="type_id" class="col-form-label required">Movement Permit Type:</label>
+                <select formControlName="type_id" [ngClass]="{'is-invalid': itemForm.get('type_id')?.invalid && (itemForm.get('type_id')?.dirty || itemForm.get('type_id')?.touched)}" type="text" class="form-control">
                   <option value="" disabled="true" selected="true">--- Select type ---</option>
-                  <option *ngFor="let item of mPermitTypes" value="{{item.id}}">{{item.name}}</option>
+                  <option *ngFor="let item of mMovementPermitTypes" value="{{item.id}}">{{item.name}}</option>
                 </select>
                 <div *ngIf="itemForm.get('type_id')?.invalid && (itemForm.get('type_id')?.dirty || itemForm.get('type_id')?.touched)" class="invalid-feedback" role="alert">
                   <div *ngIf="itemForm.get('type_id')?.errors?.['required']">This field is required.</div>
                 </div>
               </div>
             </div>
+            <div *ngIf="itemForm.get('issuing_body_id')?.value==2" class="col-md-12">
+              <div class="form-group mb-3">
+                <label for="county_id" class="col-form-label required">County:</label>
+                <select formControlName="county_id" [ngClass]="{'is-invalid': itemForm.get('county_id')?.invalid && (itemForm.get('county_id')?.dirty || itemForm.get('county_id')?.touched)}" type="text" class="form-control">
+                  <option value="" disabled="true" selected="true">--- Select county ---</option>
+                  <option *ngFor="let item of mCounties" value="{{item.id}}">{{item.name}}</option>
+                </select>
+                <div *ngIf="itemForm.get('county_id')?.invalid && (itemForm.get('county_id')?.dirty || itemForm.get('county_id')?.touched)" class="invalid-feedback" role="alert">
+                  <div *ngIf="itemForm.get('county_id')?.errors?.['required']">This field is required.</div>
+                </div>
+              </div>
+            </div>
             <div class="col-md-6">
               <div class="form-group mb-3">
                 <label for="mark" class="col-form-label required1">Mark:</label>
-                <input [(ngModel)]="item.mark" formControlName="mark" [ngClass]="{'is-invalid': itemForm.get('mark').invalid && (itemForm.get('mark').dirty || itemForm.get('mark').touched)}" type="text" class="form-control"/>
+                <input formControlName="mark" [ngClass]="{'is-invalid': itemForm.get('mark').invalid && (itemForm.get('mark').dirty || itemForm.get('mark').touched)}" type="text" class="form-control"/>
                 <div *ngIf="itemForm.get('mark').invalid && (itemForm.get('mark').dirty || itemForm.get('mark').touched)" class="invalid-feedback" role="alert">
                   <div *ngIf="itemForm.get('mark').errors?.['required']">This field is required.</div>
                 </div>
@@ -32,7 +56,7 @@
             <div class="col-md-6">
               <div class="form-group mb-3">
                 <label for="coffee_species_id" class="col-form-label required">Coffee Species:</label>
-                <select [(ngModel)]="item.coffee_species_id" formControlName="coffee_species_id" [ngClass]="{'is-invalid': itemForm.get('coffee_species_id')?.invalid && (itemForm.get('coffee_species_id')?.dirty || itemForm.get('coffee_species_id')?.touched)}" type="text" class="form-control">
+                <select formControlName="coffee_species_id" [ngClass]="{'is-invalid': itemForm.get('coffee_species_id')?.invalid && (itemForm.get('coffee_species_id')?.dirty || itemForm.get('coffee_species_id')?.touched)}" type="text" class="form-control">
                   <option value="" disabled="true" selected="true">--- Select species ---</option>
                   <option *ngFor="let item of mCoffeeSpecies" value="{{item.id}}">{{item.name}}</option>
                 </select>
@@ -44,7 +68,7 @@
             <div class="col-md-6">
               <div class="form-group mb-3">
                 <label for="coffee_form_id" class="col-form-label required">Coffee Form:</label>
-                <select [(ngModel)]="item.coffee_form_id" formControlName="coffee_form_id" [ngClass]="{'is-invalid': itemForm.get('coffee_form_id')?.invalid && (itemForm.get('coffee_form_id')?.dirty || itemForm.get('coffee_form_id')?.touched)}" type="text" class="form-control">
+                <select formControlName="coffee_form_id" [ngClass]="{'is-invalid': itemForm.get('coffee_form_id')?.invalid && (itemForm.get('coffee_form_id')?.dirty || itemForm.get('coffee_form_id')?.touched)}" type="text" class="form-control">
                   <option value="" disabled="true" selected="true">--- Select form ---</option>
                   <option *ngFor="let item of mCoffeeForms" value="{{item.id}}">{{item.name}}</option>
                 </select>
@@ -56,7 +80,7 @@
             <div class="col-md-6">
               <div class="form-group mb-3">
                 <label for="number_of_bags" class="col-form-label required">Number of Bags (60 Kg Bags):</label>
-                <input [(ngModel)]="item.number_of_bags" formControlName="number_of_bags" [ngClass]="{'is-invalid': itemForm.get('number_of_bags').invalid && (itemForm.get('number_of_bags').dirty || itemForm.get('number_of_bags').touched)}" type="number" class="form-control"/>
+                <input formControlName="number_of_bags" [ngClass]="{'is-invalid': itemForm.get('number_of_bags').invalid && (itemForm.get('number_of_bags').dirty || itemForm.get('number_of_bags').touched)}" type="number" class="form-control"/>
                 <div *ngIf="itemForm.get('number_of_bags').invalid && (itemForm.get('number_of_bags').dirty || itemForm.get('number_of_bags').touched)" class="invalid-feedback" role="alert">
                   <div *ngIf="itemForm.get('number_of_bags').errors?.['required']">This field is required.</div>
                 </div>
@@ -65,7 +89,7 @@
             <div class="col-md-6">
               <div class="form-group mb-3">
                 <label for="origin" class="col-form-label required">Moving From (Origin):</label>
-                <input [(ngModel)]="item.origin" formControlName="origin" [ngClass]="{'is-invalid': itemForm.get('origin').invalid && (itemForm.get('origin').dirty || itemForm.get('origin').touched)}" type="text" class="form-control"/>
+                <input formControlName="origin" [ngClass]="{'is-invalid': itemForm.get('origin').invalid && (itemForm.get('origin').dirty || itemForm.get('origin').touched)}" type="text" class="form-control"/>
                 <div *ngIf="itemForm.get('origin').invalid && (itemForm.get('origin').dirty || itemForm.get('origin').touched)" class="invalid-feedback" role="alert">
                   <div *ngIf="itemForm.get('origin').errors?.['required']">This field is required.</div>
                 </div>
@@ -74,7 +98,7 @@
             <div class="col-md-6">
               <div class="form-group mb-3">
                 <label for="destination" class="col-form-label required">To (Destination):</label>
-                <input [(ngModel)]="item.destination" formControlName="destination" [ngClass]="{'is-invalid': itemForm.get('destination').invalid && (itemForm.get('destination').dirty || itemForm.get('destination').touched)}" type="text" class="form-control"/>
+                <input formControlName="destination" [ngClass]="{'is-invalid': itemForm.get('destination').invalid && (itemForm.get('destination').dirty || itemForm.get('destination').touched)}" type="text" class="form-control"/>
                 <div *ngIf="itemForm.get('destination').invalid && (itemForm.get('destination').dirty || itemForm.get('destination').touched)" class="invalid-feedback" role="alert">
                   <div *ngIf="itemForm.get('destination').errors?.['required']">This field is required.</div>
                 </div>
@@ -83,7 +107,7 @@
             <div class="col-md-12">
               <div class="form-group mb-3">
                 <label for="distance" class="col-form-label required">Distance (KM):</label>
-                <input [(ngModel)]="item.distance" formControlName="distance" [ngClass]="{'is-invalid': itemForm.get('distance').invalid && (itemForm.get('distance').dirty || itemForm.get('distance').touched)}" type="number" class="form-control"/>
+                <input formControlName="distance" [ngClass]="{'is-invalid': itemForm.get('distance').invalid && (itemForm.get('distance').dirty || itemForm.get('distance').touched)}" type="number" class="form-control"/>
                 <div *ngIf="itemForm.get('distance').invalid && (itemForm.get('distance').dirty || itemForm.get('distance').touched)" class="invalid-feedback" role="alert">
                   <div *ngIf="itemForm.get('distance').errors?.['required']">This field is required.</div>
                 </div>
@@ -92,7 +116,7 @@
              <div class="col-md-12">
               <div class="form-group mb-3">
                 <label for="vehicle_registration_number" class="col-form-label required">Vehicle/Wagon Registration Number:</label>
-                <input [(ngModel)]="item.vehicle_registration_number" formControlName="vehicle_registration_number" [ngClass]="{'is-invalid': itemForm.get('vehicle_registration_number').invalid && (itemForm.get('vehicle_registration_number').dirty || itemForm.get('vehicle_registration_number').touched)}" type="text" class="form-control"/>
+                <input formControlName="vehicle_registration_number" [ngClass]="{'is-invalid': itemForm.get('vehicle_registration_number').invalid && (itemForm.get('vehicle_registration_number').dirty || itemForm.get('vehicle_registration_number').touched)}" type="text" class="form-control"/>
                 <div *ngIf="itemForm.get('vehicle_registration_number').invalid && (itemForm.get('vehicle_registration_number').dirty || itemForm.get('vehicle_registration_number').touched)" class="invalid-feedback" role="alert">
                   <div *ngIf="itemForm.get('vehicle_registration_number').errors?.['required']">This field is required.</div>
                 </div>
@@ -101,7 +125,7 @@
             <div class="col-md-6">
               <div class="form-group mb-3">
                 <label for="driver_name" class="col-form-label required">Driver(s) Name:</label>
-                <input [(ngModel)]="item.driver_name" formControlName="driver_name" [ngClass]="{'is-invalid': itemForm.get('driver_name').invalid && (itemForm.get('driver_name').dirty || itemForm.get('driver_name').touched)}" type="text" class="form-control"/>
+                <input formControlName="driver_name" [ngClass]="{'is-invalid': itemForm.get('driver_name').invalid && (itemForm.get('driver_name').dirty || itemForm.get('driver_name').touched)}" type="text" class="form-control"/>
                 <div *ngIf="itemForm.get('driver_name').invalid && (itemForm.get('driver_name').dirty || itemForm.get('driver_name').touched)" class="invalid-feedback" role="alert">
                   <div *ngIf="itemForm.get('driver_name').errors?.['required']">This field is required.</div>
                 </div>
@@ -110,24 +134,33 @@
             <div class="col-md-6">
               <div class="form-group mb-3">
                 <label for="driver_id_number" class="col-form-label required">Driver(s) ID Number:</label>
-                <input [(ngModel)]="item.driver_id_number" formControlName="driver_id_number" [ngClass]="{'is-invalid': itemForm.get('driver_id_number').invalid && (itemForm.get('driver_id_number').dirty || itemForm.get('driver_id_number').touched)}" type="text" class="form-control"/>
+                <input formControlName="driver_id_number" [ngClass]="{'is-invalid': itemForm.get('driver_id_number').invalid && (itemForm.get('driver_id_number').dirty || itemForm.get('driver_id_number').touched)}" type="text" class="form-control"/>
                 <div *ngIf="itemForm.get('driver_id_number').invalid && (itemForm.get('driver_id_number').dirty || itemForm.get('driver_id_number').touched)" class="invalid-feedback" role="alert">
                   <div *ngIf="itemForm.get('driver_id_number').errors?.['required']">This field is required.</div>
                 </div>
               </div>
             </div>
-             <div class="col-md-12">
+            <div class="col-md-6">
               <div class="form-group mb-3">
-                <label for="warehouse_receipt_number" class="col-form-label required">Warehouse Receipt Number:</label>
-                <input [(ngModel)]="item.warehouse_receipt_number" formControlName="warehouse_receipt_number" [ngClass]="{'is-invalid': itemForm.get('warehouse_receipt_number').invalid && (itemForm.get('warehouse_receipt_number').dirty || itemForm.get('warehouse_receipt_number').touched)}" type="text" class="form-control"/>
-                <div *ngIf="itemForm.get('warehouse_receipt_number').invalid && (itemForm.get('warehouse_receipt_number').dirty || itemForm.get('warehouse_receipt_number').touched)" class="invalid-feedback" role="alert">
-                  <div *ngIf="itemForm.get('warehouse_receipt_number').errors?.['required']">This field is required.</div>
+                <label for="booking_slip" class="col-form-label required">Booking Slip:</label>
+                <input (change)="onBookingSlipChange($event)" formControlName="booking_slip" [ngClass]="{'is-invalid': itemForm.get('booking_slip').invalid && (itemForm.get('booking_slip').dirty || itemForm.get('booking_slip').touched)}" type="file" class="form-control"/>
+                <div *ngIf="itemForm.get('booking_slip').invalid && (itemForm.get('booking_slip').dirty || itemForm.get('booking_slip').touched)" class="invalid-feedback" role="alert">
+                  <div *ngIf="itemForm.get('booking_slip').errors?.['required']">This field is required.</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group mb-3">
+                <label for="booking_slip_number" class="col-form-label required">Booking Slip Number:</label>
+                <input formControlName="booking_slip_number" [ngClass]="{'is-invalid': itemForm.get('booking_slip_number').invalid && (itemForm.get('booking_slip_number').dirty || itemForm.get('booking_slip_number').touched)}" type="text" class="form-control"/>
+                <div *ngIf="itemForm.get('booking_slip_number').invalid && (itemForm.get('booking_slip_number').dirty || itemForm.get('booking_slip_number').touched)" class="invalid-feedback" role="alert">
+                  <div *ngIf="itemForm.get('booking_slip_number').errors?.['required']">This field is required.</div>
                 </div>
               </div>
             </div>
           </div>
           <div class="mt-3 text-end">
-            <button routerLink="/permits" type="button" class="btn btn-light">Cancel</button>
+            <button routerLink="/movement-permits" type="button" class="btn btn-light">Cancel</button>
             <button [disabled]="itemForm.invalid" type="submit" class="btn btn-warning">Submit</button>
           </div>
         </form>

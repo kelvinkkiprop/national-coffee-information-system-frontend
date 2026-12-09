@@ -62,19 +62,29 @@ constructor(
     const url = `${environment.base_url}/filter-batches-and-deliveries-coffee-operations`;
     return this.http.post<CoffeeOperation>(url, item, this.mAppContextService.getHttpOptions());
   }
-  filterProcessingMethodTypes(id:number){
+  filterProcessingMethodTypes(id:any){
     const url = `${environment.base_url}/filter-coffee-processing-method-types/${id}`;
     return this.http.get<CoffeeOperation[]>(url, this.mAppContextService.getHttpOptions());
   }
+  filterBulkingMillingBatches(item:any){
+    const url = `${environment.base_url}/filter-coffee-bulking-milling-batches/${item.id}`;
+    return this.http.post<CoffeeOperation[]>(url, item, this.mAppContextService.getHttpOptions());
+  }
 
+  aggregationItem(item:any, id:any){
+    const url = `${environment.base_url}/aggregation-coffee-operations/${id}`;
+    return this.http.post<CoffeeOperation[]>(url, item, this.mAppContextService.getHttpOptions());
+  }
   processingItem(item:any, id:any){
     const url = `${environment.base_url}/processing-coffee-operations/${id}`;
     return this.http.post<CoffeeOperation[]>(url, item, this.mAppContextService.getHttpOptions());
   }
   millingItem(item:any, id:any){
     const url = `${environment.base_url}/milling-coffee-operations/${id}`;
-    return this.http.post<CoffeeOperation[]>(url, item, this.mAppContextService.getHttpOptions());
+    // return this.http.post<CoffeeOperation[]>(url, item, this.mAppContextService.getHttpOptions());
+    return this.http.post<CoffeeOperation>(url, item);
   }
+
   warehousingItem(item:any, id:any){
     const url = `${environment.base_url}/warehousing-coffee-operations/${id}`;
     return this.http.post<CoffeeOperation[]>(url, item, this.mAppContextService.getHttpOptions());

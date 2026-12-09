@@ -46,7 +46,11 @@ export class ProcessingComponent {
       clean_coffee:['', Validators.nullValidator],
       total_processed_coffee:['', Validators.nullValidator],
       moisture_content:['', Validators.required],
-      processed_at:['', Validators.required],
+      // Other
+      fermentation_start_date:['', Validators.required],
+      fermentation_end_date:['', Validators.nullValidator],
+      drying_start_at:['', Validators.nullValidator],
+      drying_end_at:['', Validators.nullValidator],
     });
   }
 
@@ -164,10 +168,7 @@ export class ProcessingComponent {
       'clean_coffee'
     ];
     const mValues = this.itemForm.getRawValue();
-    const mTotal = mGradeFields.reduce(
-      (total, field) => total + (Number(mValues[field]) || 0),
-      0
-    );
+    const mTotal = mGradeFields.reduce((total, field) => total+(Number(mValues[field]) || 0), 0);
     this.itemForm.patchValue({
       total_processed_coffee: mTotal
     });

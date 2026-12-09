@@ -1,4 +1,4 @@
-export interface Permit {
+export interface MovementPermit {
   id?: any,
   user_id?: any,
 
@@ -14,7 +14,7 @@ export interface Permit {
   vehicle_registration_number?: any,
   driver_name?: any,
   driver_id_number?: any,
-  warehouse_receipt_number?: any,
+  booking_slip?: any,
   date_of_issue?: any,
   effective_date?: any,
   duration?: any,

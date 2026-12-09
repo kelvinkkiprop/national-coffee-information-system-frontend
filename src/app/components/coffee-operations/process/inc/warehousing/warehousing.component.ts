@@ -31,8 +31,7 @@ export class WarehousingComponent {
   ) {
     // validation
     this.itemForm = this.fb.group({
-      // Warehouse
-      booking_slip_number:['', Validators.nullValidator],
+      warehouse_booking_slip_number:['', Validators.nullValidator],
       warehoused_at:['', Validators.required],
     });
   }

@@ -22,8 +22,8 @@
             </div>
             <div class="col-md-6">
               <div class="mb-3">
-                <label for="investor_id">Weight:</label>
-                <div *ngIf="item.batch?.input_weight" class="text-muted">{{ item.batch?.input_weight }} kg</div>
+                <label for="investor_id">Created At:</label>
+                <div *ngIf="item.created_at" class="text-muted">{{ item?.created_at | date }}</div>
               </div>
             </div>
             <div class="col-md-6">
@@ -34,7 +34,10 @@
             </div>
             <div class="col-md-12">
               <fieldset class="border p-4 mb-3">
-                <legend class="float-none w-auto"><h6 class="text-bold1">{{ item.stage?.name }} Details</h6></legend>
+                <legend class="float-none w-auto"><h6 class="text-bold1">{{ item.stage?.name }} Execution</h6></legend>
+                  <div *ngIf="item.stage_id==1">
+                    <app-aggregation/>
+                  </div>
                   <div *ngIf="item.stage_id==2">
                     <app-processing/>
                   </div>

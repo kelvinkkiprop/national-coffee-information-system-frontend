@@ -29,7 +29,8 @@ export class CreateComponent {
   mProcessingTypes:any
   mCoffeeMillers:any
   mWarehouses:any
-  mMovementPermits:any
+  mMillMovementPermits:any
+  mWarehouseMovementPermits:any
 
   mSelectedDeliveries:any[] = []
   mSelectedBatches:any[] = []
@@ -54,9 +55,10 @@ export class CreateComponent {
       factory_id:['', Validators.nullValidator],
       // Milling
       miller_id:['', Validators.nullValidator],
+      mill_movement_permit_id:['', Validators.nullValidator],
       // Warehouse
       warehouse_id:['', Validators.nullValidator],
-      movement_permit_id:['', Validators.nullValidator],
+      warehouse_movement_permit_id:['', Validators.nullValidator],
     });
   }
 
@@ -103,7 +105,8 @@ export class CreateComponent {
           this.mProcessingMethods = (response as any).data.processing_methods
           this.mCoffeeMillers = (response as any).data.coffee_millers
           this.mWarehouses = (response as any).data.warehouses
-          this.mMovementPermits = (response as any).data.movement_permits
+          this.mMillMovementPermits = (response as any).data.mill_movement_permits
+          this.mWarehouseMovementPermits = (response as any).data.warehouse_movement_permits
           this.mProgress.set(false)
         }
       },

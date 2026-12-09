@@ -4,7 +4,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from '@iqx-limited/ngx-toastr';
 import swal from 'sweetalert2';
 import { AppContextService } from '../../../core/app-context.service';
-import { PermitService } from 'src/app/services/permit.service';
+import { MovementPermitService } from '../../../services/movement-permit.service';
 
 
 @Component({
@@ -17,7 +17,7 @@ import { PermitService } from 'src/app/services/permit.service';
 export class IndexComponent {
 
   // variables
-  mPermits: any = {}
+  mMovementPermits: any = {}
   links:any= []
   mPageFrom: any
 
@@ -27,7 +27,7 @@ export class IndexComponent {
   itemForm:any
 
   constructor(
-    private mPermitService: PermitService,
+    private mMovementPermitService: MovementPermitService,
     public mToastrService: ToastrService,
     public mAppContextService: AppContextService
   ) { }
@@ -47,11 +47,11 @@ export class IndexComponent {
   // index
   index(){
     this.mProgress.set(true)
-    this.mPermitService.allItems().subscribe({
+    this.mMovementPermitService.allItems().subscribe({
       next: (response) => {
         if(response){
           this.mPageFrom = (response as any).from
-          this.mPermits = (response as any).data
+          this.mMovementPermits = (response as any).data
           this.links = (response as any).links
         }
         this.mProgress.set(false)
@@ -70,11 +70,11 @@ export class IndexComponent {
   onChangePage(item:any){
 
     this.mProgress.set(true)
-    this.mPermitService.paginateItems(item).subscribe({
+    this.mMovementPermitService.paginateItems(item).subscribe({
       next: (response) => {
         if(response){
           this.mPageFrom = (response as any).from
-          this.mPermits = (response as any).data
+          this.mMovementPermits = (response as any).data
           this.links = (response as any).links
           this.mProgress.set(false)
         }
@@ -115,11 +115,11 @@ export class IndexComponent {
           //Delete
           if (result.isConfirmed) {
             this.mProgress.set(true)
-            this.mPermitService.deleteItem(item).subscribe({
+            this.mMovementPermitService.deleteItem(item).subscribe({
               next: (response) => {
                 if(response){
                   // console.log(response)
-                  this.mPermits = this.mPermits.filter((items: { id: any })=>items.id !== item.id)
+                  this.mMovementPermits = this.mMovementPermits.filter((items: { id: any })=>items.id !== item.id)
                   this.mToastrService.warning((response as any).message)
                   this.mProgress.set(false)
                 }
@@ -141,10 +141,10 @@ export class IndexComponent {
   // onSubmit
   onSubmit(formValues: any){
     this.mProgress.set(true)
-    this.mPermitService.searchItems(formValues).subscribe({
+    this.mMovementPermitService.searchItems(formValues).subscribe({
       next: (response) => {
         if(response){
-          this.mPermits = (response as any).salutations
+          this.mMovementPermits = (response as any).salutations
           this.mToastrService.success((response as any).message)
           this.mProgress.set(false)
         }
@@ -161,10 +161,10 @@ export class IndexComponent {
   // onSearch
   onSearch(formValues: any){
     this.mProgress.set(true)
-    this.mPermitService.searchItems(formValues).subscribe({
+    this.mMovementPermitService.searchItems(formValues).subscribe({
       next: (response) => {
         if(response){
-          this.mPermits = (response as any).data
+          this.mMovementPermits = (response as any).data
           this.mToastrService.success((response as any).message)
           this.mProgress.set(false)
         }
@@ -182,7 +182,7 @@ export class IndexComponent {
   // onDownloadPermit
   onDownloadPermit(item: any){
     this.mProgress.set(true);
-    this.mPermitService.onDownloadPermit(item).subscribe({
+    this.mMovementPermitService.onDownloadPermit(item).subscribe({
       next: (response) => {
         if(response){
           this.mToastrService.success((response as any).message)

@@ -133,13 +133,13 @@ ng generate component components/licenses/process
 ng generate component components/licenses/process/inc/review
 ng generate component components/licenses/process/inc/approve
 
-ng generate component components/permits/index
-ng generate component components/permits/create
-ng generate component components/permits/edit
-ng generate component components/permits/show
-ng generate module components/permits/permit
-ng generate module components/permits/permitRouting
-ng generate component components/permits/process
+ng generate component components/movement-permits/index
+ng generate component components/movement-permits/create
+ng generate component components/movement-permits/edit
+ng generate component components/movement-permits/show
+ng generate module components/movement-permits/permit
+ng generate module components/movement-permits/permitRouting
+ng generate component components/movement-permits/process
 
 ng generate component components/coffeePlots/index
 ng generate component components/coffeePlots/create
@@ -167,6 +167,7 @@ ng generate component components/coffeeOperations/process/inc/processing
 ng generate component components/coffeeOperations/process/inc/milling
 ng generate component components/coffeeOperations/process/inc/warehousing
 ng generate component components/coffeeOperations/process/inc/dispatching
+ng generate component components/coffeeOperations/process/inc/aggregation
 
 ng generate component components/formsAndResources/index
 ng generate component components/formsAndResources/show
