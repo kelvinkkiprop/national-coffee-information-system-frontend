@@ -6,6 +6,7 @@ import { EditComponent } from './edit/edit.component';
 import { IndexComponent } from './index/index.component';
 import { ProcessComponent } from './process/process.component';
 import { ShowComponent } from './show/show.component';
+import { ImportComponent } from './create/import/import.component';
 
 
 // Routes
@@ -49,6 +50,13 @@ const routes: Routes = [
     component: ProcessComponent,
     data: {
       title: 'Dealer Registrations / Process'
+    }
+  },
+  {
+    path: 'import',
+    component: ImportComponent,
+    data: {
+      title: 'Dealer Registrations / Import'
     }
   }
 ];

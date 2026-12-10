@@ -10,6 +10,9 @@
             <a routerLink="/dealer-registrations/create" class="btn btn-warning btn-sm text-light1">
               <i class="fa-solid fa-plus-circle" aria-hidden="true"></i> Add
             </a>
+            <a *ngIf="(mAppContextService.hasRoles([1]))" routerLink="/dealer-registrations/import" class="btn btn-light btn-sm text-light1">
+              <i class="fa-solid fa-upload" aria-hidden="true"></i> Import
+            </a>
           </div>
           <div>
             <form [formGroup]="itemForm" (ngSubmit)="onSearch(itemForm.value)">

@@ -11,6 +11,7 @@ import { IndexComponent } from './index/index.component';
 import { ReviewComponent } from './process/inc/review/review.component';
 import { ProcessComponent } from './process/process.component';
 import { ShowComponent } from './show/show.component';
+import { ImportComponent } from './create/import/import.component';
 
 
 
@@ -21,6 +22,8 @@ import { ShowComponent } from './show/show.component';
     EditComponent,
     ShowComponent,
 
+    // Add
+    ImportComponent,
     ProcessComponent,
     ReviewComponent,
   ],

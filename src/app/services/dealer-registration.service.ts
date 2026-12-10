@@ -61,12 +61,14 @@ constructor(
   }
 
 
-
+  importRegisteredDealersItem(item: any): Observable<DealerRegistration[]>{
+    const url = `${environment.base_url}/import-registered-dealers-dealer-registrations`;
+    return this.http.post<DealerRegistration[]>(url, item);
+  }
   filterLicenseTypes(id:number){
     const url = `${environment.base_url}/filter-license-types/${id}`;
     return this.http.get<DealerRegistration[]>(url, this.mAppContextService.getHttpOptions());
   }
-
 
   nextPreviousStatusItem(id:any){
     const url = `${environment.base_url}/next-previous-status-process-dealer-registrations/${id}`;

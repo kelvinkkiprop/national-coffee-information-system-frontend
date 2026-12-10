@@ -32,6 +32,7 @@ export class CreateComponent {
   mMillMovementPermits:any
   mWarehouseMovementPermits:any
   mTradingMethods:any
+  mBuyers:any
   mTradingMovementPermits:any
 
   mSelectedDeliveries:any[] = []
@@ -63,6 +64,7 @@ export class CreateComponent {
       warehouse_movement_permit_id:['', Validators.nullValidator],
       // Dispatch
       trading_method_id:['', Validators.nullValidator],
+      buyer_id:['', Validators.nullValidator],
       trading_movement_permit_id:['', Validators.nullValidator],
     });
   }
@@ -113,6 +115,7 @@ export class CreateComponent {
           this.mMillMovementPermits = (response as any).data.mill_movement_permits
           this.mWarehouseMovementPermits = (response as any).data.warehouse_movement_permits
           this.mTradingMethods = (response as any).data.coffee_trading_methods
+          this.mBuyers = (response as any).data.buyers
           this.mTradingMovementPermits = (response as any).data.trading_movement_permits
           this.mProgress.set(false)
         }
