@@ -68,7 +68,7 @@ const routes: Routes = [
         }
       },
       {
-        path: 'trace/:traceability_mark',
+        path: 'trace/:traceability_mark_or_outturn_number',
         component: TraceComponent,
         data: {
           title: 'Traceability'

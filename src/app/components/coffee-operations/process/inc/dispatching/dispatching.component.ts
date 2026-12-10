@@ -32,8 +32,7 @@ export class DispatchingComponent {
   ) {
     // validation
     this.itemForm = this.fb.group({
-      // Warehouse
-      trading_method_id:['', Validators.required],
+      // Dispatch
       dispatched_at:['', Validators.required],
     });
   }
@@ -41,7 +40,6 @@ export class DispatchingComponent {
   ngOnInit(): void {
     // Call
     this.getItem()
-    this.loadUnpaginatedItems()
   }
 
   // getItem
@@ -79,23 +77,6 @@ export class DispatchingComponent {
         if(error.error.message){
           this.mToastrService.warning(error.error.message)
         }
-        this.mProgress.set(false)
-      }
-    });
-  }
-
-  // loadUnpaginatedItems
-  loadUnpaginatedItems(){
-    this.mProgress.set(true);
-    this.mCoffeeOperationService.unpaginatedItems().subscribe({
-      next: (response) => {
-        if(response){
-          this.mTradingMethods = (response as any).data.coffee_trading_methods
-          this.mProgress.set(false)
-        }
-      },
-      error: (error) => {
-        this.mToastrService.warning(error.error.message)
         this.mProgress.set(false)
       }
     });

@@ -21,7 +21,7 @@ export class TraceComponent {
   item:any ={}
   mProgress = signal(false)
 
-  mTraceabilityMark:any
+  mTraceabilityMarkOrOutturnNumber:any
   mPlots: any = {}
   mBatches:any
 
@@ -35,7 +35,7 @@ export class TraceComponent {
   ngOnInit(): void {
     // Call
     // this.getItem()
-    this.mTraceabilityMark = this.route.snapshot.paramMap.get(decodeURIComponent('traceability_mark')) || '';
+    this.mTraceabilityMarkOrOutturnNumber = this.route.snapshot.paramMap.get(decodeURIComponent('traceability_mark_or_outturn_number')) || '';
   }
 
   ngAfterViewInit(): void {
@@ -47,7 +47,7 @@ export class TraceComponent {
     }).addTo(this.map);
 
     const item: any = {
-      traceability_mark: this.mTraceabilityMark,
+      traceability_mark_or_outturn_number: this.mTraceabilityMarkOrOutturnNumber,
     }
     this.mProgress.set(true);
     this.mCoffeeOperationService.traceItem(item).subscribe({

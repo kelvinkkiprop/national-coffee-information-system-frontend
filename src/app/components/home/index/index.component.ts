@@ -18,7 +18,7 @@ export class IndexComponent {
 
   item:any
 
-  traceability_mark:any
+  traceability_mark_or_outturn_number:any
   itemForm:any
 
   constructor(
@@ -29,9 +29,9 @@ export class IndexComponent {
 
   ngOnInit(): void {
     // validation
-    this.traceability_mark = new FormControl('', Validators.required)
+    this.traceability_mark_or_outturn_number = new FormControl('', Validators.required)
     this.itemForm = new FormGroup({
-      traceability_mark: this.traceability_mark,
+      traceability_mark_or_outturn_number: this.traceability_mark_or_outturn_number,
     })
   }
 
@@ -44,7 +44,7 @@ export class IndexComponent {
           if((response as any).status === 'success'){
             this.item = (response as any).data
             this.mToastrService.success((response as any).message)
-            this.router.navigateByUrl(`/home/details/trace/${encodeURIComponent(formValues.traceability_mark)}`)
+            this.router.navigateByUrl(`/home/details/trace/${encodeURIComponent(formValues.traceability_mark_or_outturn_number)}`)
           }else{
             this.mToastrService.warning((response as any).message)
           }

@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
+import { FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from '@iqx-limited/ngx-toastr';
 import { CoffeeOperationService } from '../../../../../services/coffee-operation.service';
-import { FormBuilder, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-warehousing',
@@ -20,8 +20,6 @@ export class WarehousingComponent {
   item:any ={}
   id:any
 
-  mMillingTypes:any
-
   constructor(
     private mCoffeeOperationService: CoffeeOperationService,
     private mToastrService: ToastrService,
@@ -31,15 +29,16 @@ export class WarehousingComponent {
   ) {
     // validation
     this.itemForm = this.fb.group({
-      warehouse_booking_slip_number:['', Validators.nullValidator],
+      moisture_content:['', Validators.required],
+      warehouse_charges :['', Validators.required],
       warehoused_at:['', Validators.required],
+      remarks:['', Validators.nullValidator],
     });
   }
 
   ngOnInit(): void {
     // Call
     this.getItem()
-    this.loadUnpaginatedItems()
   }
 
   // getItem
@@ -77,23 +76,6 @@ export class WarehousingComponent {
         if(error.error.message){
           this.mToastrService.warning(error.error.message)
         }
-        this.mProgress.set(false)
-      }
-    });
-  }
-
-  // loadUnpaginatedItems
-  loadUnpaginatedItems(){
-    this.mProgress.set(true);
-    this.mCoffeeOperationService.unpaginatedItems().subscribe({
-      next: (response) => {
-        if(response){
-          this.mMillingTypes = (response as any).data.milling_types
-          this.mProgress.set(false)
-        }
-      },
-      error: (error) => {
-        this.mToastrService.warning(error.error.message)
         this.mProgress.set(false)
       }
     });

@@ -52,7 +52,7 @@
                 <td><a routerLink="/movement-permits/show/{{item.id}}" class="small fw-bold">{{ item.application_number }}</a></td>
                 <td>{{ item.user?.name }}</td>
                 <td>{{ item.type?.name }}</td>
-                <td><span [routerLink]="mAppContextService.hasTypes([1]) ? ['/movement-permits/process', item.id] : null" class="badge rounded-pill" [ngClass]="{'bg-secondary':item.status_id==1,'bg-warning':item.status_id==2, 'bg-dark':item.status_id==3, 'bg-info':item.status_id==4, 'bg-success':item.status_id==5, 'bg-primary':item.status_id==6, 'bg-danger':item.status_id==7}">{{ item?.status?.name }}</span></td>
+                <td><span [routerLink]="mAppContextService.hasTypes([1]) ? ['/movement-permits/process', item.id] : null" class="badge rounded-pill" [ngClass]="{'bg-secondary':item.status_id==1,'bg-info':item.status_id==2, 'bg-dark':item.status_id==3, 'bg-warning':item.status_id==4, 'bg-success':item.status_id==5, 'bg-primary':item.status_id==6, 'bg-danger':item.status_id==7}">{{ item?.status?.name }}</span></td>
                 <td>{{ item.issuing_body?.alias }}</td>
                 <td><span *ngIf="item.payment" routerLink="/payments/show/{{item.payment_id}}" class="chip chip-clickable" [ngClass]="item.payment?.status_id===1 ? 'chip-danger':'chip-success'">{{ item.payment?.status.name }}</span></td>
                 <td>

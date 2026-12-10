@@ -45,13 +45,13 @@
                             <form [formGroup]="itemForm" (ngSubmit)="onSearch(itemForm.value)">
                               <div class="form-group mb-3">
                                 <div class="input-group">
-                                  <input type="text" formControlName="traceability_mark" [ngClass]="{'is-invalid': traceability_mark.invalid && (traceability_mark.dirty || traceability_mark.touched)}" class="form-control form-control-lg" placeholder="Traceability Mark...">
+                                  <input type="text" formControlName="traceability_mark_or_outturn_number" [ngClass]="{'is-invalid': traceability_mark_or_outturn_number.invalid && (traceability_mark_or_outturn_number.dirty || traceability_mark_or_outturn_number.touched)}" class="form-control form-control-lg" placeholder="Traceability mark or Outturn Number...">
                                   <button [disabled]="itemForm.invalid" type="submit" class="input-group-text bg-body1 bg-danger1 bg-warning text-white border-light">
                                     <span *ngIf="!mProgress()"><i class="fa-solid fa-search fa-fw" aria-hidden="true"></i>Search</span>
                                     <span *ngIf="mProgress()"><i class="fa fa-spinner fa-spin fa-fw" aria-hidden="true"></i>Search..</span>
                                   </button>
-                                  <div *ngIf="traceability_mark.invalid && (traceability_mark.dirty || traceability_mark.touched)" class="invalid-feedback" type="chip">
-                                    <div *ngIf="traceability_mark.errors?.['required']">This field is required.</div>
+                                  <div *ngIf="traceability_mark_or_outturn_number.invalid && (traceability_mark_or_outturn_number.dirty || traceability_mark_or_outturn_number.touched)" class="invalid-feedback" type="chip">
+                                    <div *ngIf="traceability_mark_or_outturn_number.errors?.['required']">This field is required.</div>
                                   </div>
                                 </div>
                               </div>

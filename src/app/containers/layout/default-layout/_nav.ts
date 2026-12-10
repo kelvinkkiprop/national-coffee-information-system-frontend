@@ -65,6 +65,7 @@ export function getNavItems(): INavData[] {
       name: 'Movement Permits',
       url: '/movement-permits',
       icon: 'fa-solid fa-stamp'
+      // icon: 'fa-solid fa-truck-fast'
     },
 
     {

@@ -44,7 +44,7 @@ export class EditComponent {
     this.itemForm = this.fb.group({
       issuing_body_id: ['', Validators.required],
       type_id: ['', Validators.required],
-      county_id: ['', Validators.required],
+      county_id: ['', Validators.nullValidator],
       mark: ['', Validators.nullValidator],
       coffee_species_id: ['', Validators.required],
       coffee_form_id: ['', Validators.required],
