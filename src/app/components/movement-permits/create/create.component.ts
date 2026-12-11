@@ -52,7 +52,7 @@ export class CreateComponent {
       driver_name: ['', Validators.required],
       driver_id_number: ['', Validators.required],
       booking_slip: ['', Validators.nullValidator],
-      booking_slip_number: ['', Validators.required],
+      booking_slip_number: ['', Validators.nullValidator],
     });
   }
 
@@ -77,7 +77,12 @@ export class CreateComponent {
     formData.append('vehicle_registration_number', formValues.vehicle_registration_number)
     formData.append('driver_name', formValues.driver_name)
     formData.append('driver_id_number', formValues.driver_id_number)
-    formData.append('booking_slip', this.booking_slip_file, this.booking_slip_file.name)
+    // formData.append('booking_slip', this.booking_slip_file, this.booking_slip_file.name)
+    if(this.booking_slip_file) {
+      formData.append('booking_slip', this.booking_slip_file)
+    }else {
+      formData.append('booking_slip', '')
+    }
     formData.append('booking_slip_number', formValues.booking_slip_number)
     formData.append('_method', 'POST')
 

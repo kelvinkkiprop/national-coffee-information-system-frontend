@@ -21,6 +21,7 @@ export class CreateComponent {
   mProgress = signal(false)
 
   mGrowers:any
+  mFactories:any
   mFarmers:any
   mPlots:any
   // mCoffeeSpecies:any
@@ -86,8 +87,8 @@ export class CreateComponent {
     this.mCoffeeDeliveryService.unpaginatedItems().subscribe({
       next: (response) => {
         if(response){
-          this.mGrowers = (response as any).data.growers
-          // this.mFarmers = (response as any).data.growers
+          // this.mGrowers = (response as any).data.growers
+          this.mFactories = (response as any).data.factories
           this.mPlots = (response as any).data.plots
           // this.mCoffeeSpecies = (response as any).data.coffee_species
           this.mCoffeeForms = (response as any).data.coffee_forms

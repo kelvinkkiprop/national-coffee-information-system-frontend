@@ -152,7 +152,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-md-6">
+            <div *ngIf="itemForm.get('issuing_body_id')?.value==2" class="col-md-6">
               <div class="form-group mb-3">
                 <label for="booking_slip" class="col-form-label required">Booking Slip:</label>
                 <input (change)="onBookingSlipChange($event)" [(ngModel)]="item.booking_slip" formControlName="booking_slip" [ngClass]="{'is-invalid': itemForm.get('booking_slip').invalid && (itemForm.get('booking_slip').dirty || itemForm.get('booking_slip').touched)}" type="file" class="form-control"/>
@@ -161,7 +161,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-md-6">
+            <div *ngIf="itemForm.get('issuing_body_id')?.value==2" class="col-md-6">
               <div class="form-group mb-3">
                 <label for="booking_slip_number" class="col-form-label required">Booking Slip Number:</label>
                 <input formControlName="booking_slip_number" [ngClass]="{'is-invalid': itemForm.get('booking_slip_number').invalid && (itemForm.get('booking_slip_number').dirty || itemForm.get('booking_slip_number').touched)}" type="text" class="form-control"/>

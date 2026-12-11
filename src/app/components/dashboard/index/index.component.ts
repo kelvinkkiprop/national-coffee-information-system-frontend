@@ -27,6 +27,12 @@ export class IndexComponent {
   myExams:any
   myRecentMovementPermits?:any[] = []
 
+  mTotalPlots:any
+  mTotalFarmers:any
+  mTotalDeliveries:any
+  mTotalDealers:any
+  mTotalFactories:any
+
   mCurrentUser:any
   mProgress = signal(false)
 
@@ -62,6 +68,12 @@ export class IndexComponent {
           this.myPayments = (response as any).data.my_payments
           this.myExams = (response as any).data.my_exams
           this.myRecentMovementPermits = (response as any).data.my_recent_movement_permits
+
+          this.mTotalPlots = (response as any).data.total_plots
+          this.mTotalFarmers = (response as any).data.total_farmers
+          this.mTotalDeliveries = (response as any).data.total_deliveries
+          this.mTotalDealers = (response as any).data.total_dealers
+          this.mTotalFactories = (response as any).data.total_factories
         }
         this.mProgress.set(false);
       },

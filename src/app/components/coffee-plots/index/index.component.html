@@ -95,7 +95,7 @@
                   <!-- <div class="progress">
                     <div class="progress-bar progress-bar-striped" role="progressbar" [style.width.%]="item.risk_level_percentage" [ngClass]="{'bg-success':item.risk_level_id<=2,'bg-warning':item.risk_level_id===3,'bg-danger':item.risk_level_id >= 4}" [attr.aria-valuenow]="item.risk_level_percentage" aria-valuemin="0" aria-valuemax="100">{{ item.risk_level_percentage }}%</div>
                   </div> -->
-                  <span class="badge rounded-pill" [ngClass]="{'bg-success':(item.risk_level_id==1 || item.risk_level_id==2),'bg-warning':item.risk_level_id==3, 'bg-danger':(item.risk_level_id==4 || item.risk_level_id==5)}">{{ item?.risk_level?.name }}</span>
+                  <span class="badge rounded-pill" [ngClass]="{'bg-danger':(item.risk_level_id==1 || item.risk_level_id==2),'bg-warning':item.risk_level_id==3, 'bg-success':(item.risk_level_id==4 || item.risk_level_id==5)}">{{ item?.risk_level?.name }}</span>
                 </td>
                 <td>{{ item.tree_count }}</td>
                 <td>{{ item.created_at|date }}

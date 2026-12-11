@@ -137,12 +137,13 @@ export class LocationsComponent {
     this.map.addLayer(markerCluster as any)
 
     this.mProgress.set(true)
-    this.mCoffeePlotService.unpaginatedItems().subscribe({
+    this.mCoffeePlotService.locationsItem().subscribe({
       next: (response) => {
         if (!response) {
           this.mProgress.set(false)
           return
         }
+        // this.mPlots = (response as any) ?? []
         this.mPlots = (response as any).data.coffee_plots ?? []
         // console.log('mPlots', this.mPlots)
         const bounds = L.latLngBounds([]);
@@ -191,9 +192,9 @@ export class LocationsComponent {
             style: (feature: any) => {
               const riskId = Number(feature.properties.risk_level_id);
               return {
-                color: riskId <= 4 ? '#224326' : '#E2251D',
+                color: riskId >= 4 ? '#224326' : '#E2251D',
                 weight: 2,
-                fillColor: riskId <= 4 ? '#62a66b' : '#F5B6B3',
+                fillColor: riskId >= 4 ? '#62a66b' : '#F5B6B3',
                 fillOpacity: 0.5
               };
             },
