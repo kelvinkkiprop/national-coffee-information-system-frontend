@@ -40,7 +40,8 @@ export class CreateComponent {
   ) {
     // validation
     this.itemForm = this.fb.group({
-      user_id:['', Validators.required],
+      grower_id:['', Validators.required],
+      factory_id:['', Validators.required],
       farmer_id:['', Validators.required],
       delivery_date:['', Validators.required],
     });
@@ -87,8 +88,8 @@ export class CreateComponent {
     this.mCoffeeDeliveryService.unpaginatedItems().subscribe({
       next: (response) => {
         if(response){
-          // this.mGrowers = (response as any).data.growers
-          this.mFactories = (response as any).data.factories
+          this.mGrowers = (response as any).data.growers
+          // this.mFactories = (response as any).data.factories
           this.mPlots = (response as any).data.plots
           // this.mCoffeeSpecies = (response as any).data.coffee_species
           this.mCoffeeForms = (response as any).data.coffee_forms
@@ -122,8 +123,28 @@ export class CreateComponent {
     });
   }
 
-  // onDealerChange
-  onDealerChange($event: any){
+  // onGrowerChange
+  onGrowerChange($event: any){
+    let id = $event.value
+    this.mProgress.set(true)
+    this.mCoffeeDeliveryService.filterFactories(id).subscribe({
+      next: (response) => {
+        if(response){
+          this.mFactories = response
+          this.mProgress.set(false)
+        }
+      },
+      error: (error) => {
+        if(error.error.message){
+          this.mToastrService.warning(error.error.message)
+        }
+        this.mProgress.set(false)
+      }
+    });
+  }
+
+  // onFactoryChange
+  onFactoryChange($event: any){
     let id = $event.value
     this.mProgress.set(true)
     this.mCoffeeDeliveryService.filterFarmers(id).subscribe({

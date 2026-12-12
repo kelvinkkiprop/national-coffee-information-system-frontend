@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 // import
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { AppContextService } from '../core/app-context.service';
@@ -59,6 +59,10 @@ constructor(
 
 
 
+  filterFactories(id:any){
+    const url = `${environment.base_url}/filter-factories-coffee-deliveries/${id}`;
+    return this.http.get<CoffeeDelivery[]>(url, this.mAppContextService.getHttpOptions());
+  }
   filterFarmerPlots(id:any){
     const url = `${environment.base_url}/filter-farmer-plots-coffee-deliveries/${id}`;
     return this.http.get<CoffeeDelivery[]>(url, this.mAppContextService.getHttpOptions());
@@ -68,5 +72,12 @@ constructor(
     return this.http.get<CoffeeDelivery[]>(url, this.mAppContextService.getHttpOptions());
   }
 
+
+  onDownloadReceipt(item: any): Observable<any>{
+    let headers = new HttpHeaders();
+    headers = headers.set('Accept', 'application/pdf');
+    const url = `${environment.base_url}/receipt-in-pdf-coffee-deliveries/${item.id}`;
+    return this.http.get(url, { headers: headers, responseType: 'blob' });
+  }
 
 }

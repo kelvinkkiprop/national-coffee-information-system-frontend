@@ -52,6 +52,28 @@ export class ShowComponent {
   }
 
 
+  // onDownloadReceipt
+  onDownloadReceipt(item: any){
+    this.mProgress.set(true);
+    this.mCoffeeDeliveryService.onDownloadReceipt(item).subscribe({
+      next: (response) => {
+        if(response){
+          this.mToastrService.success((response as any).message)
+          const file = response;
+          var fileURL = URL.createObjectURL(file)
+          window.open(fileURL, "_blank")
+          this.mProgress.set(false)
+        }
+      },
+      error: (error) => {
+        if(error.error.message){
+          this.mToastrService.error(error.error.message)
+        }
+        this.mProgress.set(false)
+      }
+    });
+  }
+
 }
 
 

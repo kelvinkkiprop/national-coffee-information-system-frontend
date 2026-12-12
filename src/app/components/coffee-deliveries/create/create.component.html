@@ -16,15 +16,27 @@
         <form [formGroup]="itemForm" (ngSubmit)="onSubmit(itemForm.value)">
 
           <div class="row">
-            <div class="col-md-12">
+            <div class="col-md-6">
               <div class="form-group mb-3">
-                <label for="user_id" class="col-form-label required">Dealer/Grower:</label>
-                <select (change)="onDealerChange($event.target)" formControlName="user_id" [ngClass]="{'is-invalid': itemForm.get('user_id')?.invalid && (itemForm.get('user_id')?.dirty || itemForm.get('user_id')?.touched)}" type="text" class="form-control">
-                  <option value="" disabled="true" selected="true">--- Select facility ---</option>
+                <label for="grower_id" class="col-form-label required">Grower:</label>
+                <select (change)="onGrowerChange($event.target)" formControlName="grower_id" [ngClass]="{'is-invalid': itemForm.get('grower_id')?.invalid && (itemForm.get('grower_id')?.dirty || itemForm.get('grower_id')?.touched)}" type="text" class="form-control">
+                  <option value="" disabled="true" selected="true">--- Select grower ---</option>
+                  <option *ngFor="let item of mGrowers" value="{{item.id}}">{{item.name}}</option>
+                </select>
+                <div *ngIf="itemForm.get('grower_id')?.invalid && (itemForm.get('grower_id')?.dirty || itemForm.get('grower_id')?.touched)" class="invalid-feedback" role="alert">
+                  <div *ngIf="itemForm.get('grower_id')?.errors?.['required']">This field is required.</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group mb-3">
+                <label for="factory_id" class="col-form-label required">Factory:</label>
+                <select (change)="onFactoryChange($event.target)" formControlName="factory_id" [ngClass]="{'is-invalid': itemForm.get('factory_id')?.invalid && (itemForm.get('factory_id')?.dirty || itemForm.get('factory_id')?.touched)}" type="text" class="form-control">
+                  <option value="" disabled="true" selected="true">--- Select factory ---</option>
                   <option *ngFor="let item of mFactories" value="{{item.id}}">{{item.name}}</option>
                 </select>
-                <div *ngIf="itemForm.get('user_id')?.invalid && (itemForm.get('user_id')?.dirty || itemForm.get('user_id')?.touched)" class="invalid-feedback" role="alert">
-                  <div *ngIf="itemForm.get('user_id')?.errors?.['required']">This field is required.</div>
+                <div *ngIf="itemForm.get('factory_id')?.invalid && (itemForm.get('factory_id')?.dirty || itemForm.get('factory_id')?.touched)" class="invalid-feedback" role="alert">
+                  <div *ngIf="itemForm.get('factory_id')?.errors?.['required']">This field is required.</div>
                 </div>
               </div>
             </div>
@@ -118,7 +130,7 @@
             <div class="col-md-12">
               <div class="form-group mb-3">
                 <label for="delivery_date" class="col-form-label required">Delivery Date:</label>
-                <input formControlName="delivery_date" [ngClass]="{'is-invalid': itemForm.get('delivery_date').invalid && (itemForm.get('delivery_date').dirty || itemForm.get('delivery_date').touched)}" type="date" class="form-control"/>
+                <input formControlName="delivery_date" [ngClass]="{'is-invalid': itemForm.get('delivery_date').invalid && (itemForm.get('delivery_date').dirty || itemForm.get('delivery_date').touched)}" type="datetime-local" class="form-control"/>
                 <div *ngIf="itemForm.get('delivery_date').invalid && (itemForm.get('delivery_date').dirty || itemForm.get('delivery_date').touched)" class="invalid-feedback" role="alert">
                   <div *ngIf="itemForm.get('delivery_date').errors?.['required']">This field is required.</div>
                 </div>

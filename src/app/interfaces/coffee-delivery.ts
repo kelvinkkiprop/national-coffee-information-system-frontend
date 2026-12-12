@@ -2,11 +2,10 @@ export interface CoffeeDelivery {
   id?: string,
   number?:any,
 
-  user_id?:any,
+  grower_id?:any,
+  factory_id?:any,
   farmer_id?:any,
   plot_id?:any,
-  // cooperative_society_id?:any,
-  // collection_centre_id?:any,
   coffee_species_id?:any,
   harvest_date?:any,
   harvest_season?:any,

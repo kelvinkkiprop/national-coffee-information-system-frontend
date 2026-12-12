@@ -20,10 +20,15 @@ export class EditComponent {
   itemForm:any
   mProgress = signal(false)
 
-  mRoleTypes:any
+  mGrowers:any
+  mFactories:any
+  mFarmers:any
+  mPlots:any
+  // mCoffeeSpecies:any
+  mCoffeeForms:any
 
   id:any
-  item:Role = {}
+  item:any = {}
 
   constructor(
     private mCoffeeDeliveryService: CoffeeDeliveryService,
@@ -35,9 +40,13 @@ export class EditComponent {
   ) {
     // validation
     this.itemForm = this.fb.group({
-      id: ['', Validators.required],
-      name: ['', Validators.required],
-      type_id: ['', Validators.required],
+      grower_id:['', Validators.required],
+      factory_id:['', Validators.required],
+      farmer_id:['', Validators.required],
+      plot_id:['', Validators.required],
+      coffee_form_id:['', Validators.required],
+      weight: ['', Validators.required],
+      delivery_date:['', Validators.required],
     });
   }
 
@@ -70,12 +79,10 @@ export class EditComponent {
 
   // onSubmit
   onSubmit(formValues: any){
-    const item: Role = {
+    const item: any = {
+      ...formValues,
       id: this.item.id,
-      name: formValues.name,
-      type_id: formValues.type_id,
     }
-
     this.mProgress.set(true);
     this.mCoffeeDeliveryService.updateItem(item).subscribe({
       next: (response) => {
@@ -101,12 +108,77 @@ export class EditComponent {
     this.mCoffeeDeliveryService.unpaginatedItems().subscribe({
       next: (response) => {
         if(response){
-          this.mRoleTypes = (response as any).data.role_types
+          this.mGrowers = (response as any).data.growers
+          this.mFactories = (response as any).data.factories
+          // this.mPlots = (response as any).data.plots
+          // this.mCoffeeSpecies = (response as any).data.coffee_species
+          this.mCoffeeForms = (response as any).data.coffee_forms
           this.mProgress.set(false)
         }
       },
       error: (error) => {
         this.mToastrService.warning(error.error.message)
+        this.mProgress.set(false)
+      }
+    });
+  }
+
+
+    // onFarmerChange
+  onFarmerChange($event: any){
+    let id = $event.value
+    this.mProgress.set(true)
+    this.mCoffeeDeliveryService.filterFarmerPlots(id).subscribe({
+      next: (response) => {
+        if(response){
+          this.mPlots = response
+          this.mProgress.set(false)
+        }
+      },
+      error: (error) => {
+        if(error.error.message){
+          this.mToastrService.warning(error.error.message)
+        }
+        this.mProgress.set(false)
+      }
+    });
+  }
+
+  // onGrowerChange
+  onGrowerChange($event: any){
+    let id = $event.value
+    this.mProgress.set(true)
+    this.mCoffeeDeliveryService.filterFactories(id).subscribe({
+      next: (response) => {
+        if(response){
+          this.mFactories = response
+          this.mProgress.set(false)
+        }
+      },
+      error: (error) => {
+        if(error.error.message){
+          this.mToastrService.warning(error.error.message)
+        }
+        this.mProgress.set(false)
+      }
+    });
+  }
+
+  // onFactoryChange
+  onFactoryChange($event: any){
+    let id = $event.value
+    this.mProgress.set(true)
+    this.mCoffeeDeliveryService.filterFarmers(id).subscribe({
+      next: (response) => {
+        if(response){
+          this.mFarmers = response
+          this.mProgress.set(false)
+        }
+      },
+      error: (error) => {
+        if(error.error.message){
+          this.mToastrService.warning(error.error.message)
+        }
         this.mProgress.set(false)
       }
     });
