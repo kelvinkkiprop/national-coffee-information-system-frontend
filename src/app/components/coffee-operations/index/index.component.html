@@ -47,8 +47,8 @@
             </thead>
             <tbody>
               <tr *ngFor="let item of mTransactions; index as i">
-                <td>{{ this.mPageFrom+i }}.</td>
-                <td><a routerLink="/coffee-operations/show/{{item.id}}" class="small fw-bold">{{ item.transaction_number }}</a></td>
+                <td>{{ this.mPageFrom+i | number }}.</td>
+                <td><a routerLink="/coffee-operations/show/{{item.id}}" class="small fw-bold">{{ item.operation_number }}</a></td>
                 <td><span class="chip chip-sm" [ngClass]="{'chip-dark':item.stage_id==1,'chip-warning':item.stage_id==2, 'chip-info':item.stage_id==3, 'chip-secondary':item.stage_id==4, 'chip-success':item.stage_id==5}">{{ item.stage?.name }}</span></td>
                 <td>{{ item.user?.name }}</td>
                 <td>{{ item.traceability_mark }}</td>

@@ -46,7 +46,7 @@
             </thead>
             <tbody>
               <tr *ngFor="let item of mPayments; index as i">
-                <td>{{ this.mPageFrom+i }}.</td>
+                <td>{{ this.mPageFrom+i | number }}.</td>
                 <td><a routerLink="/payments/show/{{item.id}}" class="text-sm">{{ item.invoice_number }}</a></td>
                 <td>{{ item.service?.name }} <span class="text-muted">({{ item.tariff?.name }})</span></td>
                 <td>{{ item.user?.name }}</td>

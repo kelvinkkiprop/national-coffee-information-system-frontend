@@ -55,7 +55,7 @@
             </thead>
             <tbody>
               <tr *ngFor="let item of mUsers; index as i">
-                <td>{{ this.mPageFrom+i }}.</td>
+                <td>{{ this.mPageFrom+i | number }}.</td>
                 <td>{{ item.name }}</td>
                 <td>{{ item.email }}</td>
                 <td>{{ item.role?.name }}</td>

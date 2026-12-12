@@ -20,7 +20,7 @@ export class CreateComponent {
   itemForm:any
   mProgress = signal(false)
 
-  mDealers:any
+  mGrowers:any
   mOperationStages:any
   mFactories:any
   mDeliveries:any
@@ -47,7 +47,8 @@ export class CreateComponent {
   ) {
     // validation
     this.itemForm = this.fb.group({
-      user_id:['', Validators.required],
+      grower_id:['', Validators.required],
+      factory_id:['', Validators.required],
       stage_id:['', Validators.required],
       deliveries: [[]],
       batches: [[]],
@@ -55,7 +56,7 @@ export class CreateComponent {
       input_weight:['', Validators.required],
       coffee_form_id:['', Validators.nullValidator],
       // Processing
-      factory_id:['', Validators.nullValidator],
+      // factory_id:['', Validators.nullValidator],
       // Milling
       miller_id:['', Validators.nullValidator],
       mill_movement_permit_id:['', Validators.nullValidator],
@@ -104,7 +105,7 @@ export class CreateComponent {
     this.mCoffeeOperationService.unpaginatedItems().subscribe({
       next: (response) => {
         if(response){
-          this.mDealers = (response as any).data.dealers
+          this.mGrowers = (response as any).data.dealers
           this.mOperationStages = (response as any).data.operation_stages
           // this.mOperationPhases = (response as any).data.operation_phases
           // this.mDeliveries = (response as any).data.coffee_deliveries

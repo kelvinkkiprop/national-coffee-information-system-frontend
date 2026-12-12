@@ -124,7 +124,7 @@ export class EditComponent {
   }
 
 
-    // onFarmerChange
+  // onFarmerChange
   onFarmerChange($event: any){
     let id = $event.value
     this.mProgress.set(true)

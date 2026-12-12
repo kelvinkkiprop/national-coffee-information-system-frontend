@@ -49,7 +49,7 @@
             </thead>
             <tbody>
               <tr *ngFor="let item of mUsers; index as i">
-                <td>{{ this.mPageFrom+i }}.</td>
+                <td>{{ this.mPageFrom+i | number }}.</td>
                 <td><a routerLink="/dealer-registrations/show/{{item.id}}" class="small fw-bold">{{ item.application_number }}</a></td>
                 <td>{{ item.user?.name }}</td>
                 <td>{{ item.dealership_services.length }}</td>

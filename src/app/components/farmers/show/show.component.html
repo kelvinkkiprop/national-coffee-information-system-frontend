@@ -1,1 +1,94 @@
-<p>show works!</p>
+
+<app-progress *ngIf="mProgress()" />
+
+<c-row ngPreserveWhitespaces>
+  <c-col xs="12">
+    <c-card class="mb-4 shadow-sm border-0">
+      <c-card-body>
+
+        <div>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="name">Name:</label>
+                <div *ngIf="item.name" class="text-muted">{{ item.name }}</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="name">ID Number:</label>
+                <div *ngIf="item.id_number" class="text-muted">{{ item.id_number }}</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="role_id">Phone Number:</label>
+                <div *ngIf="item.phone_number" class="text-muted">{{ item.phone_number }}</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="investor_id">Gender:</label>
+                <div *ngIf="item.gender" class="text-muted">
+                  <span class="badge rounded-pill" [ngClass]="item?.gender_id===1 ? 'bg-success':'bg-warning'">{{ item?.gender?.name }}</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="role_id">Grower:</label>
+                <div *ngIf="item.grower" class="text-muted">{{ item.grower?.name }}</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="role_id">Grower Type:</label>
+                <div *ngIf="item.grower_type" class="text-muted">{{ item.grower_type?.name }}</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="role_id">Grower Code:</label>
+                <div *ngIf="item.grower_code" class="text-muted">{{ item.grower_code }}</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="role_id">Factory:</label>
+                <div *ngIf="item.factory" class="text-muted">{{ item.factory?.name }}</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="role_id">Country:</label>
+                <div *ngIf="item.country" class="text-muted">{{ item.country?.name }}</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="role_id">Region:</label>
+                <div *ngIf="item.region" class="text-muted">{{ item.region?.name }}</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="role_id">County:</label>
+                <div *ngIf="item.county" class="text-muted">{{ item.county?.name }}</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="role_id">Ward:</label>
+                <div *ngIf="item.ward" class="text-muted">{{ item.ward?.name }}</div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 text-end">
+            <button routerLink="/farmers" type="button" class="btn btn-light">Cancel</button>
+          </div>
+        </div>
+
+      </c-card-body>
+    </c-card>
+  </c-col>
+</c-row>

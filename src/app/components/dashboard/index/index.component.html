@@ -230,16 +230,24 @@
                     <tr>
                       <th>#</th>
                       <th>Number</th>
+                      <th>Issued By</th>
                       <th>Status</th>
                       <th>Created</th>
+                      <th>Action</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr *ngFor="let item of myRecentMovementPermits; let i=index">
                       <td>{{ i+1 }}.</td>
                       <td>{{ item.application_number }}</td>
+                      <td>{{ item.issuing_body?.name }}</td>
                       <td><span class="badge rounded-pill" [ngClass]="{'bg-secondary':item.status_id==1,'bg-warning':item.status_id==2, 'bg-dark':item.status_id==3, 'bg-info':item.status_id==4, 'bg-success':item.status_id==5, 'bg-primary':item.status_id==6, 'bg-danger':item.status_id==7}">{{ item?.status?.name }}</span></td>
                       <td>{{ item.created_at | date }}</td>
+                      <td>
+                        <div class="text-nowrap">
+                          <button routerLink="/movement-permits/show/{{item.id}}" class="btn btn-dark btn-sm me-1"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>More</button>
+                        </div>
+                      </td>
                     </tr>
                   </tbody>
                 </table>

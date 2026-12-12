@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ToastrService } from '@iqx-limited/ngx-toastr';
-import { UserService } from 'src/app/services/user.service';
+import { UserService } from '../../../services/user.service';
 import { AppContextService } from '../../../core/app-context.service';
 
 @Component({
@@ -20,7 +20,7 @@ export class ShowComponent {
   id:any
 
   constructor(
-   private mUserService: UserService,
+    private mUserService: UserService,
     private mToastrService: ToastrService,
     public mAppContextService: AppContextService,
     private route: ActivatedRoute,

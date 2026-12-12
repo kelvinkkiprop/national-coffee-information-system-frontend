@@ -49,7 +49,7 @@
             </thead>
             <tbody>
               <tr *ngFor="let item of mLicenses; index as i">
-                <td>{{ this.mPageFrom+i }}.</td>
+                <td>{{ this.mPageFrom+i | number }}.</td>
                 <td><a routerLink="/licenses/show/{{item.id}}" class="small fw-bold">{{ item.application_number }}</a></td>
                 <td>{{ item.user?.name }}</td>
                 <td><span class="badge" [ngClass]="item.category_id===1 ? 'bg-success':'bg-warning'">{{ item.category?.name }}</span></td>
