@@ -1,8 +1,9 @@
-import { Component, signal } from '@angular/core';
+import { Component, Input, signal } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from '@iqx-limited/ngx-toastr';
 import { CoffeeOperationService } from '../../../services/coffee-operation.service';
+import { HomeService } from '../../../services/home.service';
 
 @Component({
   selector: 'app-index',
@@ -15,14 +16,20 @@ export class IndexComponent {
 
   // variables
   mProgress = signal(false)
-
   item:any
+
+  @Input() mValue = 1000
+  @Input() mDuration = 2000
+  mTotalFarmers = 0
+  mTotalPlots = 0
+  mTotalDealers = 0
 
   traceability_mark_or_outturn_number:any
   itemForm:any
 
   constructor(
     private mCoffeeOperationService: CoffeeOperationService,
+    private mHomeService: HomeService,
     public mToastrService: ToastrService,
     private router: Router
   ) { }
@@ -33,6 +40,32 @@ export class IndexComponent {
     this.itemForm = new FormGroup({
       traceability_mark_or_outturn_number: this.traceability_mark_or_outturn_number,
     })
+    // call
+    this.index()
+  }
+
+  // index
+  index(){
+    this.mProgress.set(true)
+    this.mHomeService.allItems().subscribe({
+      next: (response) => {
+        if(response){
+          this.mTotalFarmers = (response as any).data.total_farmers
+          this.mTotalPlots = (response as any).data.total_plots
+          this.mTotalDealers = (response as any).data.total_dealers
+          // call
+          this.onAnimateCount()
+        }
+        this.mProgress.set(false)
+      },
+      error: (error) => {
+        if(error.error.message){
+          this.mToastrService.warning(error.error.message)
+        }
+        this.mProgress.set(false)
+      }
+    })
+
   }
 
   // onChange
@@ -58,6 +91,31 @@ export class IndexComponent {
         this.mProgress.set(false)
       }
     })
+  }
+
+  // onAnimateCount
+  onAnimateCount(): void {
+    // set
+    const mTotalFarmersStart = 0
+    const mTotalFarmersEnd = Number(this.mTotalFarmers)
+    const mTotalPlotsStart = 0
+    const mTotalPlotsEnd = Number(this.mTotalPlots)
+    const mTotalDealersStart = 0
+    const mTotalDealersEnd = Number(this.mTotalDealers)
+
+    const mStartTime = performance.now()
+    const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
+    const update = (mCurrentTime: number) => {
+      const elapsed = mCurrentTime-mStartTime;
+      const progress = Math.min(elapsed/this.mDuration, 1)
+      this.mTotalFarmers = Math.round(mTotalFarmersStart+(mTotalFarmersEnd)*easeOut(progress))
+      this.mTotalPlots = Math.round(mTotalPlotsStart+(mTotalPlotsEnd)*easeOut(progress))
+      this.mTotalDealers = Math.round(mTotalDealersStart+(mTotalDealersEnd)*easeOut(progress))
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      }
+    };
+    requestAnimationFrame(update);
   }
 
 }
