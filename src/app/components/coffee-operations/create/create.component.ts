@@ -48,7 +48,7 @@ export class CreateComponent {
     // validation
     this.itemForm = this.fb.group({
       grower_id:['', Validators.required],
-      factory_id:['', Validators.required],
+      // factory_id:['', Validators.required],
       stage_id:['', Validators.required],
       deliveries: [[]],
       batches: [[]],
@@ -56,7 +56,7 @@ export class CreateComponent {
       input_weight:['', Validators.required],
       coffee_form_id:['', Validators.nullValidator],
       // Processing
-      // factory_id:['', Validators.nullValidator],
+      factory_id:['', Validators.nullValidator],
       // Milling
       miller_id:['', Validators.nullValidator],
       mill_movement_permit_id:['', Validators.nullValidator],

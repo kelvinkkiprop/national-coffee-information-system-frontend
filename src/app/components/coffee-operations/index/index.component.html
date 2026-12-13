@@ -37,7 +37,7 @@
                 <th scope="col">#</th>
                 <th scope="col">Batch No.</th>
                 <th scope="col">Stage</th>
-                <th scope="col">Dealer</th>
+                <th scope="col">Grower</th>
                 <th scope="col">Traceability Mark</th>
                 <th scope="col">Form</th>
                 <th scope="col">Status</th>
@@ -50,7 +50,7 @@
                 <td>{{ this.mPageFrom+i | number }}.</td>
                 <td><a routerLink="/coffee-operations/show/{{item.id}}" class="small fw-bold">{{ item.operation_number }}</a></td>
                 <td><span class="chip chip-sm" [ngClass]="{'chip-dark':item.stage_id==1,'chip-warning':item.stage_id==2, 'chip-info':item.stage_id==3, 'chip-secondary':item.stage_id==4, 'chip-success':item.stage_id==5}">{{ item.stage?.name }}</span></td>
-                <td>{{ item.user?.name }}</td>
+                <td>{{ item.grower?.name }}</td>
                 <td>{{ item.traceability_mark }}</td>
                 <td>{{ item.coffee_form?.name }}</td>
                 <td><span routerLink="/coffee-operations/process/{{item.id}}" class="badge rounded-pill" [ngClass]="{'bg-warning':item.batch?.status_id==1,'bg-success':item.batch?.status_id==2}">{{ item.batch?.status?.name }}</span></td>
