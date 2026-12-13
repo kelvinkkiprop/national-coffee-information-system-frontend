@@ -94,7 +94,7 @@
                 <div *ngIf="item.driver_id_number" class="text-muted">{{ item.driver_id_number }}</div>
               </div>
             </div>
-            <div class="col-md-6">
+            <div *ngIf="item.booking_slip" class="col-md-6">
               <div class="form-group mb-3">
                 <label for="booking_slip">Booking Slip:</label>
                 <div *ngIf="item.booking_slip" class="text-muted1">
@@ -102,7 +102,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-md-6">
+            <div *ngIf="item.booking_slip" class="col-md-6">
               <div class="form-group mb-3">
                 <label for="booking_slip">Booking Slip Number:</label>
                 <div *ngIf="item.booking_slip_number" class="text-muted">{{item.booking_slip_number}}</div>
