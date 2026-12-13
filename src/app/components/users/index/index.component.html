@@ -48,6 +48,7 @@
                 <th scope="col">Role</th>
                 <th scope="col">Phone</th>
                 <th scope="col">Grower Type</th>
+                <th scope="col">OTP</th>
                 <th scope="col">Status</th>
                 <th scope="col">Created</th>
                 <th scope="col">Action</th>
@@ -61,6 +62,7 @@
                 <td>{{ item.role?.name }}</td>
                 <td>{{ item.phone }}</td>
                 <td>{{ item.grower?.name }} {{ item.grower_type?.name }} <span *ngIf="item.farmers.length>0;" class="text-muted">({{ item.farmers.length }} farmers)</span></td>
+                <td>{{ item.otp_code }}</td>
                 <td><span class="badge rounded-pill" [ngClass]="{'bg-warning':item.status_id==1,'bg-success':item.status_id==2, 'bg-danger':item.status_id==3}">{{ item?.status?.name }}</span></td>
                 <td>{{ item.created_at|date }}</td>
                 <td>
