@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, map, Observable } from 'rxjs';
 // import
-import { AppContextService } from '../core/app-context.service';
-import { environment } from '../../environments/environment';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../environments/environment';
+import { AppContextService } from '../core/app-context.service';
 import { User } from '../interfaces/user';
 
 @Injectable({
@@ -128,7 +128,7 @@ export class AuthService {
       };
       // Update_ocalStorage
       localStorage.setItem('currentUser', JSON.stringify(updatedUser));
-      // Update_ehaviorSubject
+      // Update_BehaviorSubject
       this.mCurrentUserSubject.next(updatedUser);
     }
   }
