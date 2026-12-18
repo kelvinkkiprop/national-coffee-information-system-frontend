@@ -4,6 +4,7 @@ import { ToastrService } from '@iqx-limited/ngx-toastr';
 import * as L from 'leaflet';
 import { AppContextService } from '../../../../../core/app-context.service';
 import { CoffeeOperationService } from '../../../../../services/coffee-operation.service';
+import { TraceabilityService } from '../../../../../services/traceability.service';
 
 @Component({
   selector: 'app-trace',
@@ -26,7 +27,8 @@ export class TraceComponent {
   mBatches:any
 
   constructor(
-    private mCoffeeOperationService: CoffeeOperationService,
+    // private mTraceabilityService: CoffeeOperationService,
+    private mTraceabilityService: TraceabilityService,
     private mToastrService: ToastrService,
     public mAppContextService: AppContextService,
     private route: ActivatedRoute,
@@ -50,7 +52,7 @@ export class TraceComponent {
       traceability_mark_or_outturn_number: this.mTraceabilityMarkOrOutturnNumber,
     }
     this.mProgress.set(true);
-    this.mCoffeeOperationService.traceItem(item).subscribe({
+    this.mTraceabilityService.traceItem(item).subscribe({
       next: (response) => {
         if(response){
           // this.mBatches = null

@@ -75,6 +75,11 @@ export const routes: Routes = [
         canActivate: [WithProfileGuard],
       },
       {
+        path: 'traceabilities',
+        loadChildren: () => import('./components/traceabilities/traceability.module').then((m) => m.TraceabilityModule),
+        canActivate: [WithProfileGuard],
+      },
+      {
         path: 'coffee-operations',
         loadChildren: () => import('./components/coffee-operations/coffee-operation.module').then((m) => m.CoffeeOperationModule),
         canActivate: [WithProfileGuard],

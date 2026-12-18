@@ -29,6 +29,11 @@ export function getNavItems(): INavData[] {
       icon: 'fa-solid fa-route',
       children: [
         {
+          name: 'Traceabilities',
+          url: '/traceabilities',
+          icon: 'nav-icon-bullet'
+        },
+        {
           name: 'Operations',
           url: '/coffee-operations',
           icon: 'nav-icon-bullet'

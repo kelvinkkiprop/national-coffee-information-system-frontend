@@ -9,6 +9,14 @@ import { EditComponent } from './edit/edit.component';
 import { IndexComponent } from './index/index.component';
 import { ShowComponent } from './show/show.component';
 import { TraceabilityRoutingModule } from './traceability-routing.module';
+import { ProcessComponent } from './process/process.component';
+import { AggregationComponent } from './process/inc/aggregation/aggregation.component';
+import { MillingComponent } from './process/inc/milling/milling.component';
+import { ProcessingComponent } from './process/inc/processing/processing.component';
+import { WarehousingComponent } from './process/inc/warehousing/warehousing.component';
+import { DispatchingComponent } from './process/inc/dispatching/dispatching.component';
+import { MillingSchedulingComponent } from './process/inc/milling-scheduling/milling-scheduling.component';
+import { WarehousingSchedulingComponent } from './process/inc/warehousing-scheduling/warehousing-scheduling.component';
 
 
 
@@ -17,7 +25,17 @@ import { TraceabilityRoutingModule } from './traceability-routing.module';
     IndexComponent,
     CreateComponent,
     EditComponent,
-    ShowComponent
+    ShowComponent,
+
+    // Add
+    ProcessComponent,
+    AggregationComponent,
+    ProcessingComponent,
+    MillingComponent,
+    MillingSchedulingComponent,
+    WarehousingSchedulingComponent,
+    WarehousingComponent,
+    DispatchingComponent,
   ],
   imports: [
     CommonModule,

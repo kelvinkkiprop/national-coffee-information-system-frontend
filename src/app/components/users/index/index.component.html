@@ -63,7 +63,7 @@
                 <td>{{ item.phone }}</td>
                 <td>{{ item.grower?.name }} {{ item.grower_type?.name }} <span *ngIf="item.farmers.length>0;" class="text-muted">({{ item.farmers.length }} farmers)</span></td>
                 <td>{{ item.otp_code }}</td>
-                <td><span class="badge rounded-pill" [ngClass]="{'bg-warning':item.status_id==1,'bg-success':item.status_id==2, 'bg-danger':item.status_id==3}">{{ item?.status?.name }}</span></td>
+                <td><span class="badge rounded-pill" [ngClass]="{'bg-primary':item.status_id==1,'bg-success':item.status_id==2, 'bg-danger':item.status_id==3}">{{ item?.status?.name }}</span></td>
                 <td>{{ item.created_at|date }}</td>
                 <td>
                   <div class="text-nowrap">

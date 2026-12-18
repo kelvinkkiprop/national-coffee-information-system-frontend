@@ -169,6 +169,21 @@ ng generate component components/coffeeOperations/process/inc/warehousing
 ng generate component components/coffeeOperations/process/inc/dispatching
 ng generate component components/coffeeOperations/process/inc/aggregation
 
+ng generate component components/traceabilities/index
+ng generate component components/traceabilities/create
+ng generate component components/traceabilities/edit
+ng generate component components/traceabilities/show
+ng generate module components/traceabilities/traceability
+ng generate module components/traceabilities/traceabilityRouting
+ng generate component components/traceabilities/process
+ng generate component components/traceabilities/process/inc/processing
+ng generate component components/traceabilities/process/inc/milling
+ng generate component components/traceabilities/process/inc/millingScheduling
+ng generate component components/traceabilities/process/inc/warehousingScheduling
+ng generate component components/traceabilities/process/inc/warehousing
+ng generate component components/traceabilities/process/inc/dispatching
+ng generate component components/traceabilities/process/inc/aggregation
+
 ng generate component components/formsAndResources/index
 ng generate component components/formsAndResources/show
 ng generate module components/formsAndResources/formsAndResources
@@ -209,6 +224,7 @@ ng generate service services/committee
 ng generate service services/coffeePlot
 ng generate service services/coffeeDelivery
 ng generate service services/coffeeOperation
+ng generate service services/traceability
 ng generate service services/farmer
 
 8. Core
@@ -227,6 +243,7 @@ ng generate interface interfaces/committee
 ng generate interface interfaces/coffeePlot
 ng generate interface interfaces/coffeeDelivery
 ng generate interface interfaces/coffeeOperation
+ng generate interface interfaces/traceability
 ng generate interface interfaces/farmer
 
 10. Guards

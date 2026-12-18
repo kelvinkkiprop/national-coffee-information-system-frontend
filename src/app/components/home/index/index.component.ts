@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { ToastrService } from '@iqx-limited/ngx-toastr';
 import { CoffeeOperationService } from '../../../services/coffee-operation.service';
 import { HomeService } from '../../../services/home.service';
+import { TraceabilityService } from '../../../services/traceability.service';
 
 @Component({
   selector: 'app-index',
@@ -28,7 +29,8 @@ export class IndexComponent {
   itemForm:any
 
   constructor(
-    private mCoffeeOperationService: CoffeeOperationService,
+    // private mTraceabilityService: CoffeeOperationService,
+    private mTraceabilityService: TraceabilityService,
     private mHomeService: HomeService,
     public mToastrService: ToastrService,
     private router: Router
@@ -71,7 +73,7 @@ export class IndexComponent {
   // onChange
   onSearch(formValues: any){
     this.mProgress.set(true)
-    this.mCoffeeOperationService.traceItem(formValues).subscribe({
+    this.mTraceabilityService.traceItem(formValues).subscribe({
       next: (response) => {
         if(response){
           if((response as any).status === 'success'){

@@ -1,13 +1,8 @@
-// import
-import {
-  Component,
-  ElementRef,
-  ViewChild,
-  AfterViewInit,
-  OnDestroy
-} from '@angular/core';
-
-import * as L from 'leaflet'
+import { Component, signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { ToastrService } from '@iqx-limited/ngx-toastr';
+import { AppContextService } from '../../../core/app-context.service';
+import { TraceabilityService } from '../../../services/traceability.service';
 
 @Component({
   selector: 'app-show',
@@ -16,53 +11,47 @@ import * as L from 'leaflet'
   templateUrl: './show.component.html',
   styleUrl: './show.component.scss',
 })
-export class ShowComponent   implements AfterViewInit, OnDestroy {
+export class ShowComponent {
 
-  @ViewChild('mapContainer') mapContainer!: ElementRef<HTMLDivElement>;
+  // variables
+  mProgress = signal(false)
 
-  private map!: L.Map;
+  item:any ={}
+  id:any
 
-  ngAfterViewInit(): void {
-    this.map = L.map(this.mapContainer.nativeElement, {
-      preferCanvas: true
-    });
+  constructor(
+    private mTraceabilityService: TraceabilityService,
+    private mToastrService: ToastrService,
+    public mAppContextService: AppContextService,
+    private route: ActivatedRoute,
+  ) {  }
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors'
-    }).addTo(this.map);
+  ngOnInit(): void {
+    // Call
+    this.getItem()
+  }
 
-    // fetch('assets/coffee_farms_datasets/kericho_county_greater_than_4ha_joined_copy.geojson')
-    fetch('assets/coffee_farms_datasets/kericho_county_greater_than_4ha_joined.geojson')
-      .then(response => response.json())
-      .then(data => {
-        const parcels = L.geoJSON(data, {
-          style: {
-            color: '#224326',
-            weight: 1,
-            fillColor: '#62a66b',
-            fillOpacity: 0.5
-          },
-          // onEachFeature: (feature, layer) => {
-          //   const label = feature.properties?.area_ha
-          //     ? `${feature.properties.area_ha} ha`
-          //     : 'Coffee Farm';
-
-          //   layer.bindTooltip(label, {
-          //     permanent: true,
-          //     direction: 'center',
-          //     className: 'parcel-label'
-          //   });
-          // }
-        }).addTo(this.map);
-
-        if (parcels.getBounds().isValid()) {
-          this.map.fitBounds(parcels.getBounds());
+  // getItem
+  getItem(): void{
+    this.id = this.route.snapshot.paramMap.get('id')
+    this.mProgress.set(true);
+    this.mTraceabilityService.getOneItem(this.id).subscribe({
+      next: (response) => {
+        if(response){
+          this.item = response as any
+          this.mProgress.set(false)
         }
-      })
-      .catch(error => console.error('GeoJSON error:', error));
+      },
+      error: (error) => {
+        if(error.error.message){
+          this.mToastrService.warning(error.error.message)
+        }
+        this.mProgress.set(false);
+      }
+    });
   }
 
-  ngOnDestroy(): void {
-    this.map?.remove();
-  }
+
 }
+
+
