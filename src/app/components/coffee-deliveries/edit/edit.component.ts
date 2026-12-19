@@ -24,7 +24,7 @@ export class EditComponent {
   mFactories:any
   mFarmers:any
   mPlots:any
-  // mCoffeeSpecies:any
+  mCoffeeSpecies:any
   mCoffeeForms:any
 
   id:any
@@ -44,6 +44,7 @@ export class EditComponent {
       factory_id:['', Validators.required],
       farmer_id:['', Validators.required],
       plot_id:['', Validators.required],
+      coffee_species_id:['', Validators.required],
       coffee_form_id:['', Validators.required],
       weight: ['', Validators.required],
       delivery_date:['', Validators.required],
@@ -111,7 +112,7 @@ export class EditComponent {
           this.mGrowers = (response as any).data.growers
           this.mFactories = (response as any).data.factories
           // this.mPlots = (response as any).data.plots
-          // this.mCoffeeSpecies = (response as any).data.coffee_species
+          this.mCoffeeSpecies = (response as any).data.coffee_species
           this.mCoffeeForms = (response as any).data.coffee_forms
           this.mProgress.set(false)
         }

@@ -43,11 +43,11 @@ export class ProcessingComponent {
       parchment_light:['', Validators.nullValidator],
       naturals:['', Validators.nullValidator],
       mbuni:['', Validators.nullValidator],
-      clean_coffee:['', Validators.nullValidator],
+      estate_cured:['', Validators.nullValidator],
       total_processed_coffee:['', Validators.nullValidator],
       moisture_content:['', Validators.required],
       // Other
-      fermentation_start_date:['', Validators.required],
+      fermentation_start_date:['', Validators.nullValidator],
       fermentation_end_date:['', Validators.nullValidator],
       drying_start_at:['', Validators.nullValidator],
       drying_end_at:['', Validators.nullValidator],
@@ -150,7 +150,7 @@ export class ProcessingComponent {
         parchment_light: '',
         naturals: '',
         mbuni: '',
-        clean_coffee: '',
+        estate_cured: '',
         total_processed_coffee: '',
     });
   }
@@ -165,7 +165,7 @@ export class ProcessingComponent {
       'parchment_light',
       'naturals',
       'mbuni',
-      'clean_coffee'
+      'estate_cured'
     ];
     const mValues = this.itemForm.getRawValue();
     const mTotal = mGradeFields.reduce((total, field) => total+(Number(mValues[field]) || 0), 0);

@@ -24,7 +24,7 @@ export class CreateComponent {
   mFactories:any
   mFarmers:any
   mPlots:any
-  // mCoffeeSpecies:any
+  mCoffeeSpecies:any
   mCoffeeForms:any
 
   mDeliveries?:any=[]
@@ -49,6 +49,7 @@ export class CreateComponent {
     // mItemForm
     this.mItemForm = this.fb.group({
       plot_id:['', Validators.required],
+      coffee_species:['', Validators.required],
       coffee_form:['', Validators.required],
       weight: ['', Validators.required],
     });
@@ -91,7 +92,7 @@ export class CreateComponent {
           this.mGrowers = (response as any).data.growers
           // this.mFactories = (response as any).data.factories
           this.mPlots = (response as any).data.plots
-          // this.mCoffeeSpecies = (response as any).data.coffee_species
+          this.mCoffeeSpecies = (response as any).data.coffee_species
           this.mCoffeeForms = (response as any).data.coffee_forms
           this.mProgress.set(false)
         }
@@ -167,7 +168,8 @@ export class CreateComponent {
   addItem() {
     const newItem = this.mItemForm.value;
     const exists = this.mDeliveries.some((item: any) =>
-      item !== this.mEditingItem && item.coffee_form === newItem.coffee_form
+      // item !== this.mEditingItem && item.coffee_form === newItem.coffee_form
+      item !== this.mEditingItem && (item.coffee_form === newItem.coffee_form && item.plot_id === newItem.plot_id)
     );
     if(exists){
       this.mToastrService.warning(newItem.coffee_form + ' already exists')

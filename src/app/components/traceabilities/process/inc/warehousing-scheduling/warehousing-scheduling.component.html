@@ -23,7 +23,7 @@
             </div>
             <div class="col-md-12">
               <div class="form-group mb-3">
-                <label for="warehouse_movement_permit_id" class="col-form-label required">Movement Permit:</label>
+                <label for="warehouse_movement_permit_id" class="col-form-label required">Warehouse Movement Permit:</label>
                 <select formControlName="warehouse_movement_permit_id" [ngClass]="{'is-invalid': itemForm.get('warehouse_movement_permit_id')?.invalid && (itemForm.get('warehouse_movement_permit_id')?.dirty || itemForm.get('warehouse_movement_permit_id')?.touched)}" type="text" class="form-control">
                   <option value="" disabled="true" selected="true">--- Select permit ---</option>
                   <option *ngFor="let item of mMovementPermits" value="{{item.id}}">{{item.application_number}} ({{item.issuing_body?.name}})</option>

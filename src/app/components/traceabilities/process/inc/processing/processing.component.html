@@ -46,7 +46,7 @@
                         <th scope="col">PL</th>
                         <th scope="col">Naturals</th>
                         <th scope="col">Mbuni</th>
-                        <th scope="col">Clean Coffee</th>
+                        <th scope="col">Estate Cured</th>
                         <th scope="col">Total</th>
                       </tr>
                     </thead>
@@ -90,9 +90,9 @@
                           </div>
                         </td>
                         <td>
-                          <input [(ngModel)]="item.batch.clean_coffee" (change)="onGradeChange($event.target)" formControlName="clean_coffee" [ngClass]="{'is-invalid': itemForm.get('clean_coffee')?.invalid && (itemForm.get('clean_coffee')?.dirty || itemForm.get('clean_coffee')?.touched)}" type="number" class="form-control" [readonly]="itemForm.get('processing_type_id')?.value==2"/>
-                          <div *ngIf="itemForm.get('clean_coffee')?.invalid && (itemForm.get('clean_coffee')?.dirty || itemForm.get('clean_coffee')?.touched)" class="invalid-feedback" role="alert">
-                            <div *ngIf="itemForm.get('clean_coffee')?.errors?.['required']">This field is required.</div>
+                          <input [(ngModel)]="item.batch.estate_cured" (change)="onGradeChange($event.target)" formControlName="estate_cured" [ngClass]="{'is-invalid': itemForm.get('estate_cured')?.invalid && (itemForm.get('estate_cured')?.dirty || itemForm.get('estate_cured')?.touched)}" type="number" class="form-control" [readonly]="itemForm.get('processing_type_id')?.value==2"/>
+                          <div *ngIf="itemForm.get('estate_cured')?.invalid && (itemForm.get('estate_cured')?.dirty || itemForm.get('estate_cured')?.touched)" class="invalid-feedback" role="alert">
+                            <div *ngIf="itemForm.get('estate_cured')?.errors?.['required']">This field is required.</div>
                           </div>
                         </td>
                         <td>
@@ -116,39 +116,38 @@
                 </div>
               </div>
             </div>
-            <div class="col-md-6">
-              <div class="form-group mb-3">
-                <label for="fermentation_start_date" class="col-form-label required">Fermentation Start:</label>
-                <input [(ngModel)]="item.batch.fermentation_start_date" formControlName="fermentation_start_date" [ngClass]="{'is-invalid': itemForm.get('fermentation_start_date')?.invalid && (itemForm.get('fermentation_start_date')?.dirty || itemForm.get('fermentation_start_date')?.touched)}" type="datetime-local" class="form-control"/>
-                <div *ngIf="itemForm.get('fermentation_start_date')?.invalid && (itemForm.get('fermentation_start_date')?.dirty || itemForm.get('fermentation_start_date')?.touched)" class="invalid-feedback" role="alert">
-                  <div *ngIf="itemForm.get('fermentation_start_date')?.errors?.['required']">This field is required.</div>
+            <!-- Naturals  -->
+            <div *ngIf="itemForm.get('processing_type_id')?.value!=2" class="col-md-12">
+              <div class="mb-3">
+                <label class="col-form-label required">Fermentation:</label>
+                <div class="input-group">
+                  <span class="input-group-text">From</span>
+                  <input [(ngModel)]="item.batch.fermentation_start_date" formControlName="fermentation_start_date" [ngClass]="{'is-invalid': itemForm.get('fermentation_start_date')?.invalid && (itemForm.get('fermentation_start_date')?.dirty || itemForm.get('fermentation_start_date')?.touched)}" type="datetime-local" class="form-control"/>
+                  <div *ngIf="itemForm.get('fermentation_start_date')?.invalid && (itemForm.get('fermentation_start_date')?.dirty || itemForm.get('fermentation_start_date')?.touched)" class="invalid-feedback" role="alert">
+                    <div *ngIf="itemForm.get('fermentation_start_date')?.errors?.['required']">This field is required.</div>
+                  </div>
+                  <span class="input-group-text">To</span>
+                  <input [(ngModel)]="item.batch.fermentation_end_date" formControlName="fermentation_end_date" [ngClass]="{'is-invalid': itemForm.get('fermentation_end_date').invalid && (itemForm.get('fermentation_end_date').dirty || itemForm.get('fermentation_end_date').touched)}" type="datetime-local" class="form-control"/>
+                  <div *ngIf="itemForm.get('fermentation_end_date').invalid && (itemForm.get('fermentation_end_date').dirty || itemForm.get('fermentation_end_date').touched)" class="invalid-feedback" role="alert">
+                    <div *ngIf="itemForm.get('fermentation_end_date').errors?.['required']">This field is required.</div>
+                  </div>
                 </div>
               </div>
             </div>
-            <div class="col-md-6">
-              <div class="form-group mb-3">
-                <label for="fermentation_end_date" class="col-form-label required1">Fermentation End:</label>
-                <input [(ngModel)]="item.batch.fermentation_end_date" formControlName="fermentation_end_date" [ngClass]="{'is-invalid': itemForm.get('fermentation_end_date').invalid && (itemForm.get('fermentation_end_date').dirty || itemForm.get('fermentation_end_date').touched)}" type="datetime-local" class="form-control"/>
-                <div *ngIf="itemForm.get('fermentation_end_date').invalid && (itemForm.get('fermentation_end_date').dirty || itemForm.get('fermentation_end_date').touched)" class="invalid-feedback" role="alert">
-                  <div *ngIf="itemForm.get('fermentation_end_date').errors?.['required']">This field is required.</div>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="form-group mb-3">
-                <label for="drying_start_at" class="col-form-label required1">Drying Start:</label>
-                <input [(ngModel)]="item.batch.drying_start_at" formControlName="drying_start_at" [ngClass]="{'is-invalid': itemForm.get('drying_start_at').invalid && (itemForm.get('drying_start_at').dirty || itemForm.get('drying_start_at').touched)}" type="datetime-local" class="form-control"/>
-                <div *ngIf="itemForm.get('drying_start_at').invalid && (itemForm.get('drying_start_at').dirty || itemForm.get('drying_start_at').touched)" class="invalid-feedback" role="alert">
-                  <div *ngIf="itemForm.get('drying_start_at').errors?.['required']">This field is required.</div>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="form-group mb-3">
-                <label for="drying_end_at" class="col-form-label required1">Drying End:</label>
-                <input [(ngModel)]="item.batch.drying_end_at" formControlName="drying_end_at" [ngClass]="{'is-invalid': itemForm.get('drying_end_at').invalid && (itemForm.get('drying_end_at').dirty || itemForm.get('drying_end_at').touched)}" type="datetime-local" class="form-control"/>
-                <div *ngIf="itemForm.get('drying_end_at').invalid && (itemForm.get('drying_end_at').dirty || itemForm.get('drying_end_at').touched)" class="invalid-feedback" role="alert">
-                  <div *ngIf="itemForm.get('drying_end_at').errors?.['required']">This field is required.</div>
+             <div class="col-md-12">
+              <div class="mb-3">
+                <label class="col-form-label required">Drying:</label>
+                <div class="input-group">
+                  <span class="input-group-text">Start</span>
+                  <input [(ngModel)]="item.batch.drying_start_at" formControlName="drying_start_at" [ngClass]="{'is-invalid': itemForm.get('drying_start_at')?.invalid && (itemForm.get('drying_start_at')?.dirty || itemForm.get('drying_start_at')?.touched)}" type="datetime-local" class="form-control"/>
+                  <div *ngIf="itemForm.get('drying_start_at')?.invalid && (itemForm.get('drying_start_at')?.dirty || itemForm.get('drying_start_at')?.touched)" class="invalid-feedback" role="alert">
+                    <div *ngIf="itemForm.get('drying_start_at')?.errors?.['required']">This field is required.</div>
+                  </div>
+                  <span class="input-group-text">End</span>
+                  <input [(ngModel)]="item.batch.drying_end_at" formControlName="drying_end_at" [ngClass]="{'is-invalid': itemForm.get('drying_end_at').invalid && (itemForm.get('drying_end_at').dirty || itemForm.get('drying_end_at').touched)}" type="datetime-local" class="form-control"/>
+                  <div *ngIf="itemForm.get('drying_end_at').invalid && (itemForm.get('drying_end_at').dirty || itemForm.get('drying_end_at').touched)" class="invalid-feedback" role="alert">
+                    <div *ngIf="itemForm.get('drying_end_at').errors?.['required']">This field is required.</div>
+                  </div>
                 </div>
               </div>
             </div>
