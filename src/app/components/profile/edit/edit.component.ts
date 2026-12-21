@@ -190,8 +190,11 @@ export class EditComponent {
     });
     // Set_existing_phone
     const phone = this.itemForm.get('phone')?.value;
-    if (phone) {
+    if(phone) {
       this.iti.setNumber(phone);
+    }else{
+      // Remove placeholder
+      this.phoneInput.nativeElement.placeholder = '';
     }
   }
 

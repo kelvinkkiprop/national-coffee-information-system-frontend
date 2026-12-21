@@ -5,7 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from '@iqx-limited/ngx-toastr';
 import { AppContextService } from '../../../core/app-context.service';
 import { Role } from '../../../interfaces/role';
-import { CoffeeOperationService } from '../../../services/coffee-operation.service';
+import { TraceabilityService } from '../../../services/traceability.service';
 
 @Component({
   selector: 'app-edit',
@@ -26,7 +26,7 @@ export class EditComponent {
   item:Role = {}
 
   constructor(
-    private mCoffeeOperationService: CoffeeOperationService,
+    private mTraceabilityService: TraceabilityService,
     private mToastrService: ToastrService,
     public mAppContextService: AppContextService,
     private router: Router,
@@ -52,7 +52,7 @@ export class EditComponent {
   getItem(): void{
     this.id = this.route.snapshot.paramMap.get('id')
     this.mProgress.set(true);
-    this.mCoffeeOperationService.getOneItem(this.id).subscribe({
+    this.mTraceabilityService.getOneItem(this.id).subscribe({
       next: (response) => {
         if(response){
           this.item = response as any
@@ -77,7 +77,7 @@ export class EditComponent {
     }
 
     this.mProgress.set(true);
-    this.mCoffeeOperationService.updateItem(item).subscribe({
+    this.mTraceabilityService.updateItem(item).subscribe({
       next: (response) => {
         if(response){
           this.mToastrService.success((response as any).message)
@@ -98,7 +98,7 @@ export class EditComponent {
   // loadUnpaginatedItems
   loadUnpaginatedItems(){
     this.mProgress.set(true);
-    this.mCoffeeOperationService.unpaginatedItems().subscribe({
+    this.mTraceabilityService.unpaginatedItems().subscribe({
       next: (response) => {
         if(response){
           this.mRoleTypes = (response as any).data.role_types

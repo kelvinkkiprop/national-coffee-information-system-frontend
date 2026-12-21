@@ -2,7 +2,6 @@ import { Component, Input, signal } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from '@iqx-limited/ngx-toastr';
-import { CoffeeOperationService } from '../../../services/coffee-operation.service';
 import { HomeService } from '../../../services/home.service';
 import { TraceabilityService } from '../../../services/traceability.service';
 

@@ -80,11 +80,6 @@ export const routes: Routes = [
         canActivate: [WithProfileGuard],
       },
       {
-        path: 'coffee-operations',
-        loadChildren: () => import('./components/coffee-operations/coffee-operation.module').then((m) => m.CoffeeOperationModule),
-        canActivate: [WithProfileGuard],
-      },
-      {
         path: 'coffee-deliveries',
         loadChildren: () => import('./components/coffee-deliveries/coffee-delivery.module').then((m) => m.CoffeeDeliveryModule),
         canActivate: [WithProfileGuard],

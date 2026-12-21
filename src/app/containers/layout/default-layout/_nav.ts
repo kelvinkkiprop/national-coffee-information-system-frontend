@@ -34,11 +34,6 @@ export function getNavItems(): INavData[] {
           icon: 'nav-icon-bullet'
         },
         {
-          name: 'Operations',
-          url: '/coffee-operations',
-          icon: 'nav-icon-bullet'
-        },
-        {
           name: 'Deliveries',
           url: '/coffee-deliveries',
           icon: 'nav-icon-bullet'

@@ -3,7 +3,6 @@ import { ActivatedRoute } from '@angular/router';
 import { ToastrService } from '@iqx-limited/ngx-toastr';
 import * as L from 'leaflet';
 import { AppContextService } from '../../../../../core/app-context.service';
-import { CoffeeOperationService } from '../../../../../services/coffee-operation.service';
 import { TraceabilityService } from '../../../../../services/traceability.service';
 
 @Component({

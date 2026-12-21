@@ -3,5 +3,13 @@
 }
 
 .iti input {
+  display: block !important;
   width: 100% !important;
+  width: 100%;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+input[type="tel"]::placeholder {
+  color: transparent !important;
 }
