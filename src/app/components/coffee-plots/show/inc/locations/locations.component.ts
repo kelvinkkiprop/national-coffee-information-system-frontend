@@ -358,7 +358,7 @@ export class LocationsComponent {
 
     // default
     const item: any = {
-      category_id: 'size >=4',
+      category_id: 1,
       plot_risk_level_id: null,
     }
     this.loadPlots(item)
