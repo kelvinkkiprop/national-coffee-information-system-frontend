@@ -78,7 +78,9 @@ export class IndexComponent {
           if((response as any).status === 'success'){
             this.item = (response as any).data
             this.mToastrService.success((response as any).message)
-            this.router.navigateByUrl(`/home/details/trace/${encodeURIComponent(formValues.traceability_mark_or_outturn_number)}`)
+            // this.router.navigateByUrl(`/home/details/trace/${encodeURIComponent(formValues.traceability_mark_or_outturn_number)}`)
+            const mTraceabilityMarkOrOutturnNumber = encodeURIComponent(formValues.traceability_mark_or_outturn_number).replace(/\(/g, '%28').replace(/\)/g, '%29')
+            this.router.navigateByUrl(`/home/details/trace/${mTraceabilityMarkOrOutturnNumber}`)
           }else{
             this.mToastrService.warning((response as any).message)
           }

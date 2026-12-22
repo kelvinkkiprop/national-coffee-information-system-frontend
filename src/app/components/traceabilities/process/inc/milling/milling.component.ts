@@ -44,10 +44,7 @@ export class MillingComponent {
       // Milling
       miller_id:['', Validators.required],
       milling_type_id:['', Validators.required],
-      outturn_number:['', Validators.required],
       batches: [[]],
-      bulk_outturn_number:['', Validators.nullValidator],
-      bulk_milling_consent:['', Validators.nullValidator],
 
       // Totals
       AA_total_weight:['', Validators.required],
@@ -134,11 +131,9 @@ export class MillingComponent {
     let formData:any = new FormData()
     formData.append('milling_type_id', formValues.milling_type_id)
     formData.append('miller_id', formValues.miller_id)
-    formData.append('outturn_number', formValues.outturn_number)
     formData.append('milled_at', formValues.milled_at)
     // formData.append('batches', this.mSelectedBatches)
     formData.append('batches', JSON.stringify(this.mSelectedBatches))
-    formData.append('bulk_outturn_number', formValues.bulk_outturn_number)
     // formData.append('bulk_milling_consent', this.bulk_milling_consent_file, this.bulk_milling_consent_file.name)
     if(this.bulk_milling_consent_file) {
       formData.append('bulk_milling_consent', this.bulk_milling_consent_file)

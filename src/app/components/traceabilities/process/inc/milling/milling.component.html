@@ -32,15 +32,6 @@
                   </div>
                 </div>
               </div>
-              <div class="col-md-12">
-                <div class="form-group mb-3">
-                  <label for="outturn_number" class="col-form-label required">Outurn Number:</label>
-                  <input [(ngModel)]="item.batch.outturn_number" formControlName="outturn_number" [ngClass]="{'is-invalid': itemForm.get('outturn_number').invalid && (itemForm.get('outturn_number').dirty || itemForm.get('outturn_number').touched)}" type="text" class="form-control"/>
-                  <div *ngIf="itemForm.get('outturn_number').invalid && (itemForm.get('outturn_number').dirty || itemForm.get('outturn_number').touched)" class="invalid-feedback" role="alert">
-                    <div *ngIf="itemForm.get('outturn_number').errors?.['required']">This field is required.</div>
-                  </div>
-                </div>
-              </div>
               <div *ngIf="itemForm.get('milling_type_id')?.value==2" class="col-md-12 row">
                 <div class="col-md-12">
                   <div class="form-group mb-3">
@@ -53,16 +44,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="col-md-6">
-                  <div class="form-group mb-3">
-                    <label for="bulk_outturn_number" class="col-form-label required">Bulk Outurn Number:</label>
-                    <input [(ngModel)]="item.batch.bulk_outturn_number" formControlName="bulk_outturn_number" [ngClass]="{'is-invalid': itemForm.get('bulk_outturn_number').invalid && (itemForm.get('bulk_outturn_number').dirty || itemForm.get('bulk_outturn_number').touched)}" type="text" class="form-control"/>
-                    <div *ngIf="itemForm.get('bulk_outturn_number').invalid && (itemForm.get('bulk_outturn_number').dirty || itemForm.get('bulk_outturn_number').touched)" class="invalid-feedback" role="alert">
-                      <div *ngIf="itemForm.get('bulk_outturn_number').errors?.['required']">This field is required.</div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6">
+                <div class="col-md-12">
                   <div class="form-group mb-3">
                     <label for="bulk_milling_consent" class="col-form-label required">Bulk Milling Consent (Evidence):</label>
                     <input [(ngModel)]="item.batch.bulk_milling_consent" (change)="onMillingConsentChange($event)" formControlName="bulk_milling_consent" [ngClass]="{'is-invalid': itemForm.get('bulk_milling_consent').invalid && (itemForm.get('bulk_milling_consent').dirty || itemForm.get('bulk_milling_consent').touched)}" type="file" class="form-control"/>
