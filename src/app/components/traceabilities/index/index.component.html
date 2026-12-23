@@ -39,6 +39,7 @@
                 <th scope="col">Stage</th>
                 <th scope="col">Grower</th>
                 <th scope="col">Outturn Number</th>
+                <th scope="col">Species</th>
                 <th scope="col">Status</th>
                 <th scope="col">Created</th>
                 <th scope="col">Action</th>
@@ -51,6 +52,7 @@
                 <td><span class="chip chip-sm" [ngClass]="{'chip-dark':item.stage_id==1,'chip-success':item.stage_id==2, 'chip-info':item.stage_id==3, 'chip-secondary':item.stage_id==4, 'chip-warning':item.stage_id==5}">{{ item.stage?.name }}</span></td>
                 <td>{{ item.grower?.name }}</td>
                 <td>{{ item.outturn_number }}</td>
+                <td>{{ item.coffee_species?.name }}</td>
                 <td><span routerLink="/traceabilities/process/{{item.id}}" class="badge rounded-pill" [ngClass]="{'bg-primary':item.status_id==1,'bg-secondary':item.status_id==2,'bg-dark':item.status_id==3,'bg-danger':item.status_id==4,'bg-light text-dark':item.status_id==5,'bg-info':item.status_id==6,'bg-warning':item.status_id==7,'bg-success':item.status_id==8}">{{ item?.status?.alias }}</span></td>
                 <td>{{ item.created_at|date }}</td>
                 <td>

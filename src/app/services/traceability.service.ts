@@ -73,6 +73,10 @@ constructor(
     const url = `${environment.base_url}/filter-coffee-bulking-milling-batches/${item.id}`;
     return this.http.post<Traceability[]>(url, item, this.mAppContextService.getHttpOptions());
   }
+  filterMarketDestinations(id:any){
+    const url = `${environment.base_url}/filter-coffee-market-destinations/${id}`;
+    return this.http.get<Traceability[]>(url, this.mAppContextService.getHttpOptions());
+  }
 
   aggregationItem(item:any, id:any){
     const url = `${environment.base_url}/aggregation-traceabilities/${id}`;

@@ -53,9 +53,9 @@
               <div class="form-group mb-3">
                 <label class="col-form-label required">Deliveries:</label>
                 <div class="row container">
-                  <div *ngFor="let item of mDeliveries" class="col-md-4 form-check">
+                  <div *ngFor="let item of mDeliveries" class="col-md-3 form-check">
                     <input class="form-check-input" type="checkbox" [id]="'delivery_'+item.id" [checked]="mSelectedDeliveries.includes(item.id)" (change)="onDeliveryChange(item, $event)"/>
-                    <label class="form-check-label" [for]="'delivery_'+item.id">{{ item.delivery_date|date }} <span class="text-muted">({{ item.delivery_number }}/{{ item.coffee_form?.name }})</span></label>
+                    <label class="form-check-label" [for]="'delivery_'+item.id">{{ item.delivery_date|date }} <span class="text-muted">({{ item.delivery_number }}/{{item.coffee_species?.name }}/{{ item.coffee_form?.name }})</span></label>
                   </div>
                 </div>
               </div>
@@ -64,9 +64,9 @@
               <div class="form-group mb-3">
                 <label class="col-form-label required">Batches:</label>
                 <div class="row container">
-                  <div *ngFor="let item of mBatches" class="col-md-4 form-check">
+                  <div *ngFor="let item of mBatches" class="col-md-3 form-check">
                     <input class="form-check-input" type="checkbox" [id]="'batch_'+item.id" [checked]="mSelectedBatches.some(batch => batch.id === item.id)" (change)="onBatchChange(item, $event)"/>
-                    <label class="form-check-label" [for]="'batch_'+item.id">{{ item.created_at|date }} <span *ngIf="item.coffee_form" class="text-muted">({{ item.batch_number }}/{{ item.coffee_form?.name }})</span></label>
+                    <label class="form-check-label" [for]="'batch_'+item.id">{{ item.created_at|date }} <span *ngIf="item.coffee_form" class="text-muted">({{ item.batch_number }}/{{ item.coffee_species?.name }}/{{ item.coffee_form?.name }})</span></label>
                   </div>
                 </div>
               </div>

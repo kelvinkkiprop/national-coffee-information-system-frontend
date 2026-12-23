@@ -44,6 +44,7 @@ export class CreateComponent {
       deliveries: [[]],
       batches: [[]],
       coffee_form_id:['', Validators.nullValidator],
+      coffee_species_id:['', Validators.nullValidator],
       input_weight:['', Validators.required],
     });
   }
@@ -161,10 +162,18 @@ export class CreateComponent {
     if(checked) {
       // Ensure all selected deliveries have the same coffee form
       const mDifferentForm = this.mSelectedDeliveries.some(item =>
-        String(item.coffee_form_id) !== String(element.coffee_form_id)
+        String(item.coffee_form_id)!==String(element.coffee_form_id)
       );
-      if(mDifferentForm) {
+      if(mDifferentForm){
         this.mToastrService.warning(`Select deliveries with the same form i.e., ${this.mSelectedDeliveries[0].coffee_form?.name}`);
+        (event.target as HTMLInputElement).checked = false
+        return;
+      }
+      const mDifferentSpecies=this.mSelectedDeliveries.some(item =>
+        String(item.coffee_species_id)!==String(element.coffee_species_id)
+      );
+      if(mDifferentSpecies){
+        this.mToastrService.warning(`Select deliveries of the same species i.e., ${this.mSelectedDeliveries[0].coffee_species?.name}`);
         (event.target as HTMLInputElement).checked = false
         return;
       }
@@ -182,7 +191,8 @@ export class CreateComponent {
     // Patch selected delivery IDs into the form
     this.itemForm.patchValue({
       delivery_id: this.mSelectedDeliveries.map(item => item.id),
-      coffee_form_id: this.mSelectedDeliveries[0].coffee_form?.id
+      coffee_form_id: this.mSelectedDeliveries[0].coffee_form?.id,
+      coffee_species_id: this.mSelectedDeliveries[0].coffee_species.id
     });
     // Sum selected delivery weights
     let mTotalWeight = this.mSelectedDeliveries.reduce((total, item) => total+Number(item.weight || 0),0)
@@ -219,13 +229,21 @@ export class CreateComponent {
   onBatchChange(element: any, event: Event): void {
     const checked = (event.target as HTMLInputElement).checked
     // console.log(element);
-    if(checked) {
+    if(checked){
       // Ensure all selected deliveries have the same coffee form
       const mDifferentForm = this.mSelectedBatches.some(item =>
         String(item.coffee_form_id) !== String(element.coffee_form_id)
       );
-      if(mDifferentForm) {
+      if(mDifferentForm){
         this.mToastrService.warning(`Select deliveries with the same form i.e., ${this.mSelectedBatches[0].coffee_form?.name}`);
+        (event.target as HTMLInputElement).checked = false
+        return;
+      }
+      const mDifferentSpecies=this.mSelectedBatches.some(item =>
+        String(item.coffee_species_id)!==String(element.coffee_species_id)
+      );
+      if(mDifferentSpecies){
+        this.mToastrService.warning(`Select deliveries of the same species i.e., ${this.mSelectedBatches[0].coffee_species?.name}`);
         (event.target as HTMLInputElement).checked = false
         return;
       }
@@ -243,6 +261,7 @@ export class CreateComponent {
     // Patch selected delivery IDs into the form
     this.itemForm.patchValue({
       batch_id: this.mSelectedBatches.map(item => item.id),
+      coffee_species_id: this.mSelectedBatches[0].coffee_species.id,
       coffee_form_id: this.mSelectedBatches[0].coffee_form?.id
     });
     // Sum selected delivery weights

@@ -22,6 +22,7 @@ export class DispatchingComponent {
   id:any
 
   mTradingMethods:any
+  mMarketDestinations:any
   mBuyers:any
   mTradingMovementPermits:any
 
@@ -34,9 +35,10 @@ export class DispatchingComponent {
   ) {
     // validation
     this.itemForm = this.fb.group({
-      trading_method_id:['', Validators.nullValidator],
+      trading_method_id:['', Validators.required],
+      market_destination_id:['', Validators.required],
       buyer_id:['', Validators.nullValidator],
-      trading_movement_permit_id:['', Validators.nullValidator],
+      trading_movement_permit_id:['', Validators.required],
       dispatched_at:['', Validators.required],
     });
   }
@@ -106,6 +108,26 @@ export class DispatchingComponent {
     });
   }
 
+  // onTradingMethodChange
+  onTradingMethodChange($event:any){
+    let id = $event.value
+    console.log(id)
+    this.mProgress.set(true)
+    this.mTraceabilityService.filterMarketDestinations(id).subscribe({
+      next: (response) => {
+        if(response){
+          this.mMarketDestinations = (response as any)
+          this.mProgress.set(false)
+        }
+      },
+      error: (error) => {
+        if(error.error.message){
+          this.mToastrService.warning(error.error.message)
+        }
+        this.mProgress.set(false)
+      }
+    });
+  }
 
 }
 
